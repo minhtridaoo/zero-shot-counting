@@ -179,8 +179,9 @@
 <h1 class="title">Cẩm nang ôn tập chi tiết — Đồ án CS331: đếm đúng class
 trong ảnh nhiều class với CountGD++</h1>
 <p class="subtitle">Mỗi bước giải thích theo thứ tự Vì sao → Là gì → Làm
-thế nào → Số liệu từ đâu · Bản 27/11/2026 (số trang khớp slide 48 trang
-trên main, 01/12), đi theo đúng thứ tự slide (phiếu chấm mục 1 → 7)</p>
+thế nào → Số liệu từ đâu · Bản 27/11/2026, sửa 01/12: số trang khớp
+slide 47 trang (bản Trí sửa ngày 01/12), đi theo đúng thứ tự slide
+(phiếu chấm mục 1 → 7)</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <h2 id="toc-title">Mục lục</h2>
@@ -190,9 +191,9 @@ trên main, 01/12), đi theo đúng thứ tự slide (phiếu chấm mục 1 →
 <li><a href="#phần-0.-cả-đồ-án-trong-một-trang"
 id="toc-phần-0.-cả-đồ-án-trong-một-trang">Phần 0. Cả đồ án trong một
 trang</a></li>
-<li><a href="#mục-1.-lý-do-và-cơ-sở-thực-hiện-đề-tài-slide-35"
-id="toc-mục-1.-lý-do-và-cơ-sở-thực-hiện-đề-tài-slide-35">Mục 1. Lý do và
-cơ sở thực hiện đề tài (slide 3–5)</a>
+<li><a href="#mục-1.-lý-do-và-cơ-sở-thực-hiện-đề-tài-slide-36"
+id="toc-mục-1.-lý-do-và-cơ-sở-thực-hiện-đề-tài-slide-36">Mục 1. Lý do và
+cơ sở thực hiện đề tài (slide 3–6)</a>
 <ul>
 <li><a href="#vì-sao-bài-toán-đếm-theo-tên-class-đáng-làm"
 id="toc-vì-sao-bài-toán-đếm-theo-tên-class-đáng-làm">1.1 Vì sao bài toán
@@ -201,42 +202,42 @@ id="toc-vì-sao-bài-toán-đếm-theo-tên-class-đáng-làm">1.1 Vì sao bài 
 id="toc-vì-sao-chạy-lại-benchmark-fscd-147-trước-tiên">1.2 Vì sao chạy
 lại benchmark FSCD-147 trước tiên</a></li>
 <li><a
-href="#khoảng-trống-benchmark-quen-thuộc-không-kiểm-việc-đếm-đúng-class"
-id="toc-khoảng-trống-benchmark-quen-thuộc-không-kiểm-việc-đếm-đúng-class">1.3
-Khoảng trống: benchmark quen thuộc không kiểm việc đếm đúng
-class</a></li>
+href="#khoảng-trống-gap-benchmark-quen-thuộc-không-kiểm-việc-đếm-đúng-class-slide-5"
+id="toc-khoảng-trống-gap-benchmark-quen-thuộc-không-kiểm-việc-đếm-đúng-class-slide-5">1.3
+Khoảng trống (gap): benchmark quen thuộc không kiểm việc đếm đúng class
+(slide 5)</a></li>
 <li><a
-href="#related-work-và-vị-trí-của-đồ-án-không-có-slide-riêng-so-sánh-nằm-ở-slide-22"
-id="toc-related-work-và-vị-trí-của-đồ-án-không-có-slide-riêng-so-sánh-nằm-ở-slide-22">1.4
-Related work và vị trí của đồ án (không có slide riêng; so sánh nằm ở
-slide 22)</a></li>
+href="#related-work-và-vị-trí-của-đồ-án-slide-6-so-sánh-chi-tiết-ở-slide-21"
+id="toc-related-work-và-vị-trí-của-đồ-án-slide-6-so-sánh-chi-tiết-ở-slide-21">1.4
+Related work và vị trí của đồ án (slide 6; so sánh chi tiết ở slide
+21)</a></li>
 </ul></li>
-<li><a href="#mục-2.-phát-biểu-bài-toán-slide-69"
-id="toc-mục-2.-phát-biểu-bài-toán-slide-69">Mục 2. Phát biểu bài toán
-(slide 6–9)</a>
+<li><a href="#mục-2.-phát-biểu-bài-toán-slide-710"
+id="toc-mục-2.-phát-biểu-bài-toán-slide-710">Mục 2. Phát biểu bài toán
+(slide 7–10)</a>
 <ul>
-<li><a href="#input-output-và-ba-yêu-cầu-slide-7"
-id="toc-input-output-và-ba-yêu-cầu-slide-7">2.1 Input, output và ba yêu
-cầu (slide 7)</a></li>
+<li><a href="#input-output-và-ba-yêu-cầu-slide-8"
+id="toc-input-output-và-ba-yêu-cầu-slide-8">2.1 Input, output và ba yêu
+cầu (slide 8)</a></li>
 <li><a href="#vì-sao-mỗi-ảnh-có-đúng-3-query-và-vì-sao-z-phải-khó"
 id="toc-vì-sao-mỗi-ảnh-có-đúng-3-query-và-vì-sao-z-phải-khó">2.2 Vì sao
 mỗi ảnh có đúng 3 query, và vì sao Z phải “khó”</a></li>
 <li><a
-href="#ba-câu-hỏi-nghiên-cứu-slide-9-trên-slide-nằm-sau-hình-minh-họa"
-id="toc-ba-câu-hỏi-nghiên-cứu-slide-9-trên-slide-nằm-sau-hình-minh-họa">2.3
-Ba câu hỏi nghiên cứu (slide 9; trên slide nằm sau hình minh
+href="#ba-câu-hỏi-nghiên-cứu-slide-9-trên-slide-nằm-trước-hình-minh-họa"
+id="toc-ba-câu-hỏi-nghiên-cứu-slide-9-trên-slide-nằm-trước-hình-minh-họa">2.3
+Ba câu hỏi nghiên cứu (slide 9; trên slide nằm trước hình minh
 họa)</a></li>
-<li><a href="#hình-minh-họa-mcac_12-slide-8"
-id="toc-hình-minh-họa-mcac_12-slide-8">2.4 Hình minh họa: mcac_12 (slide
-8)</a></li>
+<li><a href="#hình-minh-họa-mcac_12-slide-10"
+id="toc-hình-minh-họa-mcac_12-slide-10">2.4 Hình minh họa: mcac_12
+(slide 10)</a></li>
 </ul></li>
-<li><a href="#mục-3.-phương-pháp-giải-quyết-slide-1022"
-id="toc-mục-3.-phương-pháp-giải-quyết-slide-1022">Mục 3. Phương pháp
-giải quyết (slide 10–22)</a>
+<li><a href="#mục-3.-phương-pháp-giải-quyết-slide-1121"
+id="toc-mục-3.-phương-pháp-giải-quyết-slide-1121">Mục 3. Phương pháp
+giải quyết (slide 11–21)</a>
 <ul>
-<li><a href="#countgd-một-lượt-b0-slide-11"
-id="toc-countgd-một-lượt-b0-slide-11">3.1 CountGD++ một lượt: B0 (slide
-11)</a></li>
+<li><a href="#countgd-một-lượt-b0-slide-12-b0-và-b2-chung-một-slide"
+id="toc-countgd-một-lượt-b0-slide-12-b0-và-b2-chung-một-slide">3.1
+CountGD++ một lượt: B0 (slide 12; B0 và B2 chung một slide)</a></li>
 <li><a href="#countgd-hai-lượt-b2-slide-12"
 id="toc-countgd-hai-lượt-b2-slide-12">3.2 CountGD++ hai lượt: B2 (slide
 12)</a></li>
@@ -250,92 +251,92 @@ thử T: phép max giải thích được bao nhiêu? (slide 16)</a></li>
 href="#cải-tiến-p-clip-kiểm-pseudo-exemplar-trước-lượt-2-slide-17"
 id="toc-cải-tiến-p-clip-kiểm-pseudo-exemplar-trước-lượt-2-slide-17">3.5
 Cải tiến P: CLIP kiểm pseudo-exemplar trước lượt 2 (slide 17)</a></li>
-<li><a href="#cải-tiến-f-lọc-từng-box-bằng-điểm-kết-hợp-slide-18"
-id="toc-cải-tiến-f-lọc-từng-box-bằng-điểm-kết-hợp-slide-18">3.6 Cải tiến
-F: lọc từng box bằng điểm kết hợp (slide 18)</a></li>
-<li><a href="#bản-v1-vì-sao-không-dừng-ở-đó-slide-dự-phòng-48"
-id="toc-bản-v1-vì-sao-không-dừng-ở-đó-slide-dự-phòng-48">3.7 Bản v1: vì
-sao không dừng ở đó (slide dự phòng 48)</a></li>
-<li><a href="#tổng-thể-các-biến-thể-và-vai-trò-từng-cái-slide-1921"
-id="toc-tổng-thể-các-biến-thể-và-vai-trò-từng-cái-slide-1921">3.8 Tổng
-thể các biến thể và vai trò từng cái (slide 19–21)</a></li>
-<li><a href="#điểm-khác-biệt-so-với-các-phương-pháp-khác-slide-22"
-id="toc-điểm-khác-biệt-so-với-các-phương-pháp-khác-slide-22">3.9 Điểm
-khác biệt so với các phương pháp khác (slide 22)</a></li>
+<li><a href="#cải-tiến-f-lọc-từng-box-bằng-điểm-kết-hợp-slide-1819"
+id="toc-cải-tiến-f-lọc-từng-box-bằng-điểm-kết-hợp-slide-1819">3.6 Cải
+tiến F: lọc từng box bằng điểm kết hợp (slide 18–19)</a></li>
+<li><a href="#bản-v1-vì-sao-không-dừng-ở-đó-slide-dự-phòng-41"
+id="toc-bản-v1-vì-sao-không-dừng-ở-đó-slide-dự-phòng-41">3.7 Bản v1: vì
+sao không dừng ở đó (slide dự phòng 41)</a></li>
+<li><a href="#tổng-thể-các-biến-thể-và-vai-trò-từng-cái-slide-20"
+id="toc-tổng-thể-các-biến-thể-và-vai-trò-từng-cái-slide-20">3.8 Tổng thể
+các biến thể và vai trò từng cái (slide 20)</a></li>
+<li><a href="#điểm-khác-biệt-so-với-các-phương-pháp-khác-slide-21"
+id="toc-điểm-khác-biệt-so-với-các-phương-pháp-khác-slide-21">3.9 Điểm
+khác biệt so với các phương pháp khác (slide 21)</a></li>
 <li><a href="#vì-sao-không-huấn-luyện-lại"
 id="toc-vì-sao-không-huấn-luyện-lại">3.10 Vì sao không huấn luyện
 lại</a></li>
 </ul></li>
-<li><a href="#mục-4.-thực-nghiệm-slide-2334"
-id="toc-mục-4.-thực-nghiệm-slide-2334">Mục 4. Thực nghiệm (slide
-23–34)</a>
+<li><a href="#mục-4.-thực-nghiệm-slide-2232"
+id="toc-mục-4.-thực-nghiệm-slide-2232">Mục 4. Thực nghiệm (slide
+22–32)</a>
 <ul>
-<li><a href="#dữ-liệu-chính-mucca-và-bốn-tập-không-trùng-ảnh-slide-2425"
-id="toc-dữ-liệu-chính-mucca-và-bốn-tập-không-trùng-ảnh-slide-2425">4.1
-Dữ liệu chính: MUCCA và bốn tập không trùng ảnh (slide 24–25)</a></li>
-<li><a href="#tổng-hợp-mọi-bộ-dữ-liệu-và-lần-đánh-giá-slide-26"
-id="toc-tổng-hợp-mọi-bộ-dữ-liệu-và-lần-đánh-giá-slide-26">4.2 Tổng hợp
-mọi bộ dữ liệu và lần đánh giá (slide 26)</a></li>
-<li><a href="#độ-đo-mỗi-chỉ-số-đo-cái-gì-vì-sao-cần-slide-2728"
-id="toc-độ-đo-mỗi-chỉ-số-đo-cái-gì-vì-sao-cần-slide-2728">4.3 Độ đo: mỗi
-chỉ số đo cái gì, vì sao cần (slide 27–28)</a></li>
-<li><a href="#giao-thức-chọn-trước-xem-sau-slide-29"
-id="toc-giao-thức-chọn-trước-xem-sau-slide-29">4.4 Giao thức “chọn
-trước, xem sau” (slide 29)</a></li>
-<li><a href="#kết-quả-dev-và-vì-sao-số-dev-lạc-quan-slide-dự-phòng-47"
-id="toc-kết-quả-dev-và-vì-sao-số-dev-lạc-quan-slide-dự-phòng-47">4.5 Kết
-quả dev và vì sao số dev “lạc quan” (slide dự phòng 47)</a></li>
-<li><a href="#kết-quả-test-trả-lời-rq3-slide-3031"
-id="toc-kết-quả-test-trả-lời-rq3-slide-3031">4.6 Kết quả test — trả lời
-RQ3 (slide 30–31)</a></li>
-<li><a href="#phân-rã-cải-thiện-đến-từ-f-không-đến-từ-p-slide-32"
-id="toc-phân-rã-cải-thiện-đến-từ-f-không-đến-từ-p-slide-32">4.7 Phân rã:
-cải thiện đến từ F, không đến từ P (slide 32)</a></li>
-<li><a href="#f-thật-sự-làm-gì-với-từng-box-slide-dự-phòng-42"
-id="toc-f-thật-sự-làm-gì-với-từng-box-slide-dự-phòng-42">4.8 F thật sự
-làm gì với từng box (slide dự phòng 42)</a></li>
-<li><a href="#theo-loại-cặp-cải-thiện-đến-từ-đâu-slide-dự-phòng-43"
-id="toc-theo-loại-cặp-cải-thiện-đến-từ-đâu-slide-dự-phòng-43">4.9 Theo
-loại cặp: cải thiện đến từ đâu (slide dự phòng 43)</a></li>
-<li><a href="#bốn-ví-dụ-slide-dự-phòng-4445"
-id="toc-bốn-ví-dụ-slide-dự-phòng-4445">4.10 Bốn ví dụ (slide dự phòng
-44–45)</a></li>
+<li><a href="#dữ-liệu-chính-mucca-và-bốn-tập-không-trùng-ảnh-slide-23"
+id="toc-dữ-liệu-chính-mucca-và-bốn-tập-không-trùng-ảnh-slide-23">4.1 Dữ
+liệu chính: MUCCA và bốn tập không trùng ảnh (slide 23)</a></li>
+<li><a href="#tổng-hợp-mọi-bộ-dữ-liệu-và-lần-đánh-giá-slide-24"
+id="toc-tổng-hợp-mọi-bộ-dữ-liệu-và-lần-đánh-giá-slide-24">4.2 Tổng hợp
+mọi bộ dữ liệu và lần đánh giá (slide 24)</a></li>
+<li><a href="#độ-đo-metric-mỗi-chỉ-số-đo-cái-gì-vì-sao-cần-slide-25"
+id="toc-độ-đo-metric-mỗi-chỉ-số-đo-cái-gì-vì-sao-cần-slide-25">4.3 Độ đo
+(metric): mỗi chỉ số đo cái gì, vì sao cần (slide 25)</a></li>
+<li><a href="#giao-thức-chọn-trước-xem-sau-slide-26"
+id="toc-giao-thức-chọn-trước-xem-sau-slide-26">4.4 Giao thức “chọn
+trước, xem sau” (slide 26)</a></li>
+<li><a href="#kết-quả-dev-và-vì-sao-số-dev-lạc-quan-slide-dự-phòng-4344"
+id="toc-kết-quả-dev-và-vì-sao-số-dev-lạc-quan-slide-dự-phòng-4344">4.5
+Kết quả dev và vì sao số dev “lạc quan” (slide dự phòng 43–44)</a></li>
 <li><a
-href="#khảo-sát-300-ảnh-fsc-147-cải-tiến-áp-dụng-được-tới-đâu-slide-34"
-id="toc-khảo-sát-300-ảnh-fsc-147-cải-tiến-áp-dụng-được-tới-đâu-slide-34">4.11
+href="#kết-quả-test-trả-lời-rq3-slide-27-bảng-đủ-có-rmse-ở-dự-phòng-40"
+id="toc-kết-quả-test-trả-lời-rq3-slide-27-bảng-đủ-có-rmse-ở-dự-phòng-40">4.6
+Kết quả test — trả lời RQ3 (slide 27; bảng đủ có RMSE ở dự phòng
+40)</a></li>
+<li><a href="#phân-rã-cải-thiện-đến-từ-f-không-đến-từ-p-slide-28"
+id="toc-phân-rã-cải-thiện-đến-từ-f-không-đến-từ-p-slide-28">4.7 Phân rã:
+cải thiện đến từ F, không đến từ P (slide 28)</a></li>
+<li><a href="#f-thật-sự-làm-gì-với-từng-box-slide-29"
+id="toc-f-thật-sự-làm-gì-với-từng-box-slide-29">4.8 F thật sự làm gì với
+từng box (slide 29)</a></li>
+<li><a href="#theo-loại-cặp-cải-thiện-đến-từ-đâu-slide-dự-phòng-47"
+id="toc-theo-loại-cặp-cải-thiện-đến-từ-đâu-slide-dự-phòng-47">4.9 Theo
+loại cặp: cải thiện đến từ đâu (slide dự phòng 47)</a></li>
+<li><a href="#bốn-ví-dụ-slide-19-dự-phòng-4546"
+id="toc-bốn-ví-dụ-slide-19-dự-phòng-4546">4.10 Bốn ví dụ (slide 19, dự
+phòng 45–46)</a></li>
+<li><a
+href="#khảo-sát-300-ảnh-fsc-147-cải-tiến-áp-dụng-được-tới-đâu-slide-30"
+id="toc-khảo-sát-300-ảnh-fsc-147-cải-tiến-áp-dụng-được-tới-đâu-slide-30">4.11
 Khảo sát 300 ảnh FSC-147: cải tiến áp dụng được tới đâu (slide
-34)</a></li>
-<li><a
-href="#hướng-thử-thêm-trên-dev-và-bài-học-chọn-cấu-hình-slide-dự-phòng-4647"
-id="toc-hướng-thử-thêm-trên-dev-và-bài-học-chọn-cấu-hình-slide-dự-phòng-4647">4.12
-Hướng thử thêm trên dev và bài học chọn cấu hình (slide dự phòng
-46–47)</a></li>
-<li><a href="#chi-phí-tính-toán-slide-dự-phòng-48"
-id="toc-chi-phí-tính-toán-slide-dự-phòng-48">4.13 Chi phí tính toán
-(slide dự phòng 48)</a></li>
-<li><a href="#demo-chạy-model-thật-trên-ảnh-mới-slide-33"
-id="toc-demo-chạy-model-thật-trên-ảnh-mới-slide-33">4.14 Demo: chạy
-model thật trên ảnh mới (slide 33)</a></li>
+30)</a></li>
+<li><a href="#hướng-thử-thêm-trên-dev-và-bài-học-chọn-cấu-hình-slide-31"
+id="toc-hướng-thử-thêm-trên-dev-và-bài-học-chọn-cấu-hình-slide-31">4.12
+Hướng thử thêm trên dev và bài học chọn cấu hình (slide 31)</a></li>
+<li><a href="#chi-phí-tính-toán-slide-dự-phòng-42"
+id="toc-chi-phí-tính-toán-slide-dự-phòng-42">4.13 Chi phí tính toán
+(slide dự phòng 42)</a></li>
+<li><a href="#demo-chạy-model-thật-trên-ảnh-mới-slide-32"
+id="toc-demo-chạy-model-thật-trên-ảnh-mới-slide-32">4.14 Demo: chạy
+model thật trên ảnh mới (slide 32)</a></li>
 </ul></li>
-<li><a href="#mục-5.-nhận-xét-và-kết-luận-slide-3539"
-id="toc-mục-5.-nhận-xét-và-kết-luận-slide-3539">Mục 5. Nhận xét và kết
-luận (slide 35–39)</a>
+<li><a href="#mục-5.-nhận-xét-và-kết-luận-slide-3338"
+id="toc-mục-5.-nhận-xét-và-kết-luận-slide-3338">Mục 5. Nhận xét và kết
+luận (slide 33–38)</a>
 <ul>
-<li><a href="#những-điều-kết-quả-chưa-trả-lời-được-slide-36"
-id="toc-những-điều-kết-quả-chưa-trả-lời-được-slide-36">5.1 Những điều
-kết quả chưa trả lời được (slide 36)</a></li>
-<li><a href="#kết-luận-theo-từng-câu-hỏi-nghiên-cứu-slide-37"
-id="toc-kết-luận-theo-từng-câu-hỏi-nghiên-cứu-slide-37">5.2 Kết luận
-theo từng câu hỏi nghiên cứu (slide 37)</a></li>
+<li><a href="#những-điều-kết-quả-chưa-trả-lời-được-slide-34"
+id="toc-những-điều-kết-quả-chưa-trả-lời-được-slide-34">5.1 Những điều
+kết quả chưa trả lời được (slide 34)</a></li>
+<li><a href="#kết-luận-theo-từng-câu-hỏi-nghiên-cứu-slide-35"
+id="toc-kết-luận-theo-từng-câu-hỏi-nghiên-cứu-slide-35">5.2 Kết luận
+theo từng câu hỏi nghiên cứu (slide 35)</a></li>
 <li><a
-href="#hướng-phát-triển-slide-38-mỗi-hướng-xuất-phát-từ-hạn-chế-nào"
-id="toc-hướng-phát-triển-slide-38-mỗi-hướng-xuất-phát-từ-hạn-chế-nào">5.3
-Hướng phát triển (slide 38) — mỗi hướng xuất phát từ hạn chế
+href="#hướng-phát-triển-slide-36-mỗi-hướng-xuất-phát-từ-hạn-chế-nào"
+id="toc-hướng-phát-triển-slide-36-mỗi-hướng-xuất-phát-từ-hạn-chế-nào">5.3
+Hướng phát triển (slide 36) — mỗi hướng xuất phát từ hạn chế
 nào</a></li>
 <li><a
-href="#phân-công-bản-slide-48-trang-không-có-slide-này-xem-reportsphan_cong_tri_trieu_bao_cao_slide.md"
-id="toc-phân-công-bản-slide-48-trang-không-có-slide-này-xem-reportsphan_cong_tri_trieu_bao_cao_slide.md">5.4
-Phân công (bản slide 48 trang không có slide này; xem
+href="#phân-công-công-việc-slide-37-nguồn-reportsphan_cong_tri_trieu_bao_cao_slide.md"
+id="toc-phân-công-công-việc-slide-37-nguồn-reportsphan_cong_tri_trieu_bao_cao_slide.md">5.4
+Phân công công việc (slide 37; nguồn:
 <code>reports/PHAN_CONG_TRI_TRIEU_BAO_CAO_SLIDE.md</code>)</a></li>
 </ul></li>
 <li><a href="#mục-6.-slide-đầy-đủ-có-đánh-số-trang"
@@ -471,8 +472,8 @@ những vật dù đổi tên class. Nhóm thêm CLIP làm “người kiểm th
 từng box, giảm 24% sai số trên tập test khóa trước. Bài X/Y mới giảm
 được một phần, chưa giải quyết xong.</em></p>
 <hr />
-<h1 id="mục-1.-lý-do-và-cơ-sở-thực-hiện-đề-tài-slide-35">Mục 1. Lý do và
-cơ sở thực hiện đề tài (slide 3–5)</h1>
+<h1 id="mục-1.-lý-do-và-cơ-sở-thực-hiện-đề-tài-slide-36">Mục 1. Lý do và
+cơ sở thực hiện đề tài (slide 3–6)</h1>
 <h2 id="vì-sao-bài-toán-đếm-theo-tên-class-đáng-làm">1.1 Vì sao bài toán
 “đếm theo tên class” đáng làm</h2>
 <p><strong>Vì sao.</strong> Đếm vật có rất nhiều ứng dụng: đếm người,
@@ -561,8 +562,9 @@ chính?” → Vì FSCD-147 mỗi ảnh chỉ có một class, nên không đo �
 hỏi của đồ án (đếm đúng class khi ảnh có nhiều class). Đó là lý do của
 mục 1.3.</p>
 <h2
-id="khoảng-trống-benchmark-quen-thuộc-không-kiểm-việc-đếm-đúng-class">1.3
-Khoảng trống: benchmark quen thuộc không kiểm việc đếm đúng class</h2>
+id="khoảng-trống-gap-benchmark-quen-thuộc-không-kiểm-việc-đếm-đúng-class-slide-5">1.3
+Khoảng trống (gap): benchmark quen thuộc không kiểm việc đếm đúng class
+(slide 5)</h2>
 <p><strong>Vì sao đây là khoảng trống.</strong> Trong FSC-147, gần như
 ảnh nào cũng chỉ có <strong>một class nổi bật</strong> (một đàn cừu, một
 rổ táo…), và class được hỏi luôn có trong ảnh. Một mô hình chỉ cần “đếm
@@ -578,8 +580,8 @@ số.</li>
 <strong>nhiều class trong cùng ảnh</strong>, mỗi vật có một điểm nhãn
 kèm tên class. Nhờ vậy đo được “hỏi X có đếm nhầm sang Y không”.</li>
 </ul>
-<p><strong>Bài toán X/Y</strong> (theo câu hỏi của thầy). Cùng một ảnh
-có X và Y:</p>
+<p><strong>Bài toán X/Y</strong> (theo câu hỏi của thầy; trên slide,
+khung này nằm ở đầu slide 8 “Định nghĩa”). Cùng một ảnh có X và Y:</p>
 <ul>
 <li>hỏi X thì đếm X;</li>
 <li>đổi sang hỏi Y thì đếm Y, <strong>không được đếm lại vật của
@@ -587,9 +589,9 @@ X</strong>;</li>
 <li>hỏi Z không có trong ảnh thì phải trả <strong>0</strong>.</li>
 </ul>
 <h2
-id="related-work-và-vị-trí-của-đồ-án-không-có-slide-riêng-so-sánh-nằm-ở-slide-22">1.4
-Related work và vị trí của đồ án (không có slide riêng; so sánh nằm ở
-slide 22)</h2>
+id="related-work-và-vị-trí-của-đồ-án-slide-6-so-sánh-chi-tiết-ở-slide-21">1.4
+Related work và vị trí của đồ án (slide 6; so sánh chi tiết ở slide
+21)</h2>
 <p><strong>Vì sao cần mục này.</strong> Để thầy thấy nhóm biết các hướng
 đã có, và đồ án đứng ở đâu so với chúng.</p>
 <table>
@@ -657,10 +659,10 @@ có sẵn.</p>
 <code>reports/RELATED_WORK_TRIEU_20261122.md</code>, đã đối chiếu lại
 tóm tắt arXiv ngày 25/11.</p>
 <hr />
-<h1 id="mục-2.-phát-biểu-bài-toán-slide-69">Mục 2. Phát biểu bài toán
-(slide 6–9)</h1>
-<h2 id="input-output-và-ba-yêu-cầu-slide-7">2.1 Input, output và ba yêu
-cầu (slide 7)</h2>
+<h1 id="mục-2.-phát-biểu-bài-toán-slide-710">Mục 2. Phát biểu bài toán
+(slide 7–10)</h1>
+<h2 id="input-output-và-ba-yêu-cầu-slide-8">2.1 Input, output và ba yêu
+cầu (slide 8)</h2>
 <p><strong>Vì sao phải định nghĩa chặt.</strong> “Đếm đúng” nghe đơn
 giản, nhưng một mô hình có thể sai theo nhiều kiểu khác nhau. Nếu chỉ đo
 một kiểu thì có thể bỏ sót kiểu khác. Ba yêu cầu dưới đây chặn ba kiểu
@@ -741,8 +743,8 @@ một vật có trong ảnh nhưng không được gán nhãn. Nếu Z thật ra
 vậy người kiểm (Trí với dev, Triệu với test) mở ảnh gốc, xác nhận Z thật
 sự không có. Nếu nhìn thấy Z thì đổi sang ứng viên kế tiếp.</p>
 <h2
-id="ba-câu-hỏi-nghiên-cứu-slide-9-trên-slide-nằm-sau-hình-minh-họa">2.3
-Ba câu hỏi nghiên cứu (slide 9; trên slide nằm sau hình minh họa)</h2>
+id="ba-câu-hỏi-nghiên-cứu-slide-9-trên-slide-nằm-trước-hình-minh-họa">2.3
+Ba câu hỏi nghiên cứu (slide 9; trên slide nằm trước hình minh họa)</h2>
 <p><strong>Vì sao chia thành ba câu.</strong> Ba câu đi theo đúng thứ tự
 logic: phải biết sai ở đâu (RQ1) thì mới sửa (RQ2), và sửa xong phải
 kiểm trên dữ liệu mới (RQ3).</p>
@@ -787,8 +789,8 @@ riêng để biết bước nào có ích.</li>
 <li>Giao thức “chọn trước, xem sau”.</li>
 <li>Báo cáo trung thực cả kết quả âm và phạm vi áp dụng.</li>
 </ol>
-<h2 id="hình-minh-họa-mcac_12-slide-8">2.4 Hình minh họa: mcac_12 (slide
-8)</h2>
+<h2 id="hình-minh-họa-mcac_12-slide-10">2.4 Hình minh họa: mcac_12
+(slide 10)</h2>
 <p><strong>Vì sao chọn ví dụ này.</strong> Thầy cần <strong>thấy tận
 mắt</strong> lỗi X/Y trước khi nghe giải thích. Một hình có ba query
 cạnh nhau nói nhanh hơn mọi bảng số.</p>
@@ -862,10 +864,10 @@ style="width:100.0%" /></td>
 đổi box. Mô hình đang “đếm thứ nổi bật trong ảnh” chứ không đọc prompt.
 Đây chính là lỗi X/Y.</p>
 <hr />
-<h1 id="mục-3.-phương-pháp-giải-quyết-slide-1022">Mục 3. Phương pháp
-giải quyết (slide 10–22)</h1>
-<h2 id="countgd-một-lượt-b0-slide-11">3.1 CountGD++ một lượt: B0 (slide
-11)</h2>
+<h1 id="mục-3.-phương-pháp-giải-quyết-slide-1121">Mục 3. Phương pháp
+giải quyết (slide 11–21)</h1>
+<h2 id="countgd-một-lượt-b0-slide-12-b0-và-b2-chung-một-slide">3.1
+CountGD++ một lượt: B0 (slide 12; B0 và B2 chung một slide)</h2>
 <p><strong>Vì sao cần hiểu kỹ.</strong> Muốn sửa thì phải biết chính xác
 mô hình đếm thế nào, và lỗi chen vào ở bước nào. Phần này mô tả đúng
 theo mã nguồn nhóm dùng,
@@ -1227,8 +1229,8 @@ khóa: <strong>τ = 0.20, M = 5</strong>.</p>
 <p><strong>Kết quả thực tế</strong> (giải thích ở mục 4.7): P chọn lại
 <strong>y hệt</strong> bộ mẫu của B2 ở 108/120 query test. P đúng hướng
 nhưng <strong>quá nhẹ tay</strong>.</p>
-<h2 id="cải-tiến-f-lọc-từng-box-bằng-điểm-kết-hợp-slide-18">3.6 Cải tiến
-F: lọc từng box bằng điểm kết hợp (slide 18)</h2>
+<h2 id="cải-tiến-f-lọc-từng-box-bằng-điểm-kết-hợp-slide-1819">3.6 Cải
+tiến F: lọc từng box bằng điểm kết hợp (slide 18–19)</h2>
 <p><strong>Vì sao.</strong> VĐ1 cho thấy box cuối cùng chứa nhiều vật
 sai class. CountGD++ tự chấm thì hay chấm nhầm (nó chính là nguồn lỗi).
 Cần thêm một ý kiến thứ hai cho <strong>từng box</strong>: CLIP.</p>
@@ -1384,9 +1386,11 @@ tròn.)</p>
 <p><strong>Đọc thế nào.</strong> F dọn được box rác (box 4), nhưng có
 thể bỏ nhầm vật đúng (box 2), và vẫn giữ vật sai class khi CLIP cũng
 nhầm (box 3). Ở query này, cấu hình chính giữ 8/65 box của lượt 2, GT 7.
-Một ví dụ cho thấy cả mặt mạnh lẫn mặt yếu, nên dùng nó trên slide.</p>
-<h2 id="bản-v1-vì-sao-không-dừng-ở-đó-slide-dự-phòng-48">3.7 Bản v1: vì
-sao không dừng ở đó (slide dự phòng 48)</h2>
+Một ví dụ cho thấy cả mặt mạnh lẫn mặt yếu, nên dùng nó trên slide:
+slide 18 là bảng 4 box, slide 19 là cả ảnh mcac_25 (B0 36 · B2 65 · P+F
+8 · C6 9).</p>
+<h2 id="bản-v1-vì-sao-không-dừng-ở-đó-slide-dự-phòng-41">3.7 Bản v1: vì
+sao không dừng ở đó (slide dự phòng 41)</h2>
 <p><strong>Vì sao kể lại v1.</strong> Nó giải thích vì sao bản cuối có
 hình dạng như hiện nay.</p>
 <p><strong>Là gì.</strong> Ngày 20–21/10, nhóm thử lọc box của B2 bằng
@@ -1459,8 +1463,8 @@ nguồn lỗi</strong> (mẫu giả).</li>
 chứng bắt buộc, không chỉnh trên tập này rồi báo như kết quả độc
 lập.</li>
 </ul>
-<h2 id="tổng-thể-các-biến-thể-và-vai-trò-từng-cái-slide-1921">3.8 Tổng
-thể các biến thể và vai trò từng cái (slide 19–21)</h2>
+<h2 id="tổng-thể-các-biến-thể-và-vai-trò-từng-cái-slide-20">3.8 Tổng thể
+các biến thể và vai trò từng cái (slide 20)</h2>
 <figure>
 <img src="figures/fig_pipeline.png" style="width:100.0%"
 alt="Sơ đồ pipeline: chỗ sinh lỗi và chỗ nhóm sửa" />
@@ -1520,8 +1524,8 @@ ra cải thiện. Mỗi đối chứng trả lời một câu hỏi riêng.</p>
 prompt và đổi mẫu mà box cuối gần như không đổi. Có thể lượt 2 hỏng nặng
 tới mức sửa mẫu cũng không cứu được. Nếu vậy thì cách đúng là bỏ lượt 2.
 Không có C6 thì nhóm không kiểm được khả năng này.</p>
-<h2 id="điểm-khác-biệt-so-với-các-phương-pháp-khác-slide-22">3.9 Điểm
-khác biệt so với các phương pháp khác (slide 22)</h2>
+<h2 id="điểm-khác-biệt-so-với-các-phương-pháp-khác-slide-21">3.9 Điểm
+khác biệt so với các phương pháp khác (slide 21)</h2>
 <p><strong>Vì sao cần slide này.</strong> Phiếu chấm mục 3 yêu cầu “nổi
 bật điểm khác biệt”. Nhưng nhóm <strong>chưa chạy</strong> PseCo,
 VA-Count, DAVE trên cùng dữ liệu, nên chỉ so được <strong>cách
@@ -1592,10 +1596,10 @@ lập để kiểm.</li>
 ai cũng kiểm lại được.</li>
 </ol>
 <hr />
-<h1 id="mục-4.-thực-nghiệm-slide-2334">Mục 4. Thực nghiệm (slide
-23–34)</h1>
-<h2 id="dữ-liệu-chính-mucca-và-bốn-tập-không-trùng-ảnh-slide-2425">4.1
-Dữ liệu chính: MUCCA và bốn tập không trùng ảnh (slide 24–25)</h2>
+<h1 id="mục-4.-thực-nghiệm-slide-2232">Mục 4. Thực nghiệm (slide
+22–32)</h1>
+<h2 id="dữ-liệu-chính-mucca-và-bốn-tập-không-trùng-ảnh-slide-23">4.1 Dữ
+liệu chính: MUCCA và bốn tập không trùng ảnh (slide 23)</h2>
 <p><strong>Vì sao MUCCA.</strong> MUCCA là bộ ảnh thật có <strong>nhãn
 điểm cho nhiều class trong cùng ảnh</strong>. Thiếu điều đó thì không đo
 được bài X/Y: phải biết trong ảnh có bao nhiêu đĩa <strong>và</strong>
@@ -1718,8 +1722,8 @@ có đáp án đúng rõ ràng. Vì vậy test còn <strong>119</strong> query.<
 ghi mã băm SHA-256. <em>Vì sao dùng hash:</em> hash là “dấu vân tay” của
 file, đổi một byte là hash đổi. Ai cũng kiểm được dữ liệu chưa bị sửa
 sau khi khóa.</p>
-<h2 id="tổng-hợp-mọi-bộ-dữ-liệu-và-lần-đánh-giá-slide-26">4.2 Tổng hợp
-mọi bộ dữ liệu và lần đánh giá (slide 26)</h2>
+<h2 id="tổng-hợp-mọi-bộ-dữ-liệu-và-lần-đánh-giá-slide-24">4.2 Tổng hợp
+mọi bộ dữ liệu và lần đánh giá (slide 24)</h2>
 <p><strong>Vì sao cần bảng này.</strong> Đồ án có nhiều lần chạy trên
 nhiều tập, dễ bị lẫn. Bảng giúp thầy thấy mỗi con số thuộc lần nào, điều
 kiện gì.</p>
@@ -1783,8 +1787,8 @@ phải hai bộ độc lập</strong>. FSCD-147 là FSC-147 có thêm box: cùng
 cùng split test. 300 ảnh khảo sát là tập con của 1.190 ảnh kiểm môi
 trường. Hai lần chỉ khác điều kiện chạy, nên hai con số (8.34 và 13.88)
 <strong>không so trực tiếp</strong> với nhau.</p>
-<h2 id="độ-đo-mỗi-chỉ-số-đo-cái-gì-vì-sao-cần-slide-2728">4.3 Độ đo: mỗi
-chỉ số đo cái gì, vì sao cần (slide 27–28)</h2>
+<h2 id="độ-đo-metric-mỗi-chỉ-số-đo-cái-gì-vì-sao-cần-slide-25">4.3 Độ đo
+(metric): mỗi chỉ số đo cái gì, vì sao cần (slide 25)</h2>
 <p>Mọi số trên test tính trên 119 query: <strong>79 present, 40
 absent</strong>.</p>
 <h3 id="mae-chỉ-số-chính">MAE — chỉ số chính</h3>
@@ -1904,8 +1908,8 @@ chứng để nói cách nào hơn. <strong>Không có nghĩa là hai cách bằ
 nhau.</strong> Muốn nói “bằng nhau” thì phải làm kiểm định tương đương,
 nhóm không làm.</li>
 </ul>
-<h2 id="giao-thức-chọn-trước-xem-sau-slide-29">4.4 Giao thức “chọn
-trước, xem sau” (slide 29)</h2>
+<h2 id="giao-thức-chọn-trước-xem-sau-slide-26">4.4 Giao thức “chọn
+trước, xem sau” (slide 26)</h2>
 <p><strong>Vì sao chặt như vậy.</strong> Dữ liệu ít (60 query dev), tham
 số nhiều (τ, M, bounds, θ, cộng khoảng 90 cấu hình). Thử đủ nhiều thì
 kiểu gì cũng có một cấu hình <strong>tình cờ</strong> hợp với 60 query
@@ -1979,8 +1983,8 @@ B0” vào Kiểm A.</li>
 5/15 query lệch 1 box ở lượt 1. So khác máy thì không biết chênh lệch do
 phương pháp hay do máy.</li>
 </ul>
-<h2 id="kết-quả-dev-và-vì-sao-số-dev-lạc-quan-slide-dự-phòng-47">4.5 Kết
-quả dev và vì sao số dev “lạc quan” (slide dự phòng 47)</h2>
+<h2 id="kết-quả-dev-và-vì-sao-số-dev-lạc-quan-slide-dự-phòng-4344">4.5
+Kết quả dev và vì sao số dev “lạc quan” (slide dự phòng 43–44)</h2>
 <p><strong>Số liệu</strong> (nguồn
 <code>reports/DEV_V2_D9_KET_QUA_20261111.md</code>; dev 20 ảnh, 60
 query: 40 present, 20 absent):</p>
@@ -2052,8 +2056,10 @@ khác nhau sau khi bỏ trùng. Nguồn:
 80 cấu hình sát nhau. Cả hai bước đều “khớp” với dev. Vì vậy 3.53
 <strong>không</strong> phải ước lượng cho ảnh mới. Số để báo cáo là số
 test.</p>
-<h2 id="kết-quả-test-trả-lời-rq3-slide-3031">4.6 Kết quả test — trả lời
-RQ3 (slide 30–31)</h2>
+<h2
+id="kết-quả-test-trả-lời-rq3-slide-27-bảng-đủ-có-rmse-ở-dự-phòng-40">4.6
+Kết quả test — trả lời RQ3 (slide 27; bảng đủ có RMSE ở dự phòng
+40)</h2>
 <p><strong>Nguồn:</strong>
 <code>results/countgdpp/p1_test_kaggle_t4_20261111_1430_eval/result.json</code>;
 báo cáo <code>reports/KET_QUA_TEST_CUOI_20261111.md</code>.</p>
@@ -2151,8 +2157,8 @@ không đổi C6 thành kết quả chính (mục 4.12 giải thích vì sao).</
 lại nhãn. Thay GT bằng số người đếm thì MAE đổi dưới 0.06 và thứ tự các
 cách không đổi (Triệu tính). Vậy kết luận không phụ thuộc vào mấy nhãn
 đáng ngờ đó.</p>
-<h2 id="phân-rã-cải-thiện-đến-từ-f-không-đến-từ-p-slide-32">4.7 Phân rã:
-cải thiện đến từ F, không đến từ P (slide 32)</h2>
+<h2 id="phân-rã-cải-thiện-đến-từ-f-không-đến-từ-p-slide-28">4.7 Phân rã:
+cải thiện đến từ F, không đến từ P (slide 28)</h2>
 <p><strong>Vì sao phân tích thêm.</strong> RQ2 hỏi “cách sửa nào có
 ích”. Bảng test cho biết P+F tốt hơn, nhưng chưa cho biết nhờ P hay nhờ
 F. Các phân tích sau là <strong>post-hoc</strong>: làm sau khi có kết
@@ -2213,8 +2219,8 @@ trong ví dụ việt quất).</li>
 <li>Tổng lỗi giảm (B0 657 → P+F 540 ở present query), nên MAE giảm.
 Nhưng xu hướng đếm thiếu là cái giá phải nói rõ.</li>
 </ul>
-<h2 id="f-thật-sự-làm-gì-với-từng-box-slide-dự-phòng-42">4.8 F thật sự
-làm gì với từng box (slide dự phòng 42)</h2>
+<h2 id="f-thật-sự-làm-gì-với-từng-box-slide-29">4.8 F thật sự làm gì với
+từng box (slide 29)</h2>
 <p><strong>Nguồn:</strong>
 <code>reports/PHAN_TICH_HAU_KIEM_TEST_20261111.md</code>; script
 <code>evaluation/test_xy_overlap_analysis.py</code>.</p>
@@ -2297,8 +2303,8 @@ absent query: B0 260 (trong đó 249 nằm trên vật có nhãn), C6 chỉ còn
 <p><strong>CI của shared box</strong> cũng tính bằng bootstrap theo ảnh,
 chỉ để mô tả. Hai ảnh của C6 không còn box nào ở cả X lẫn Y, nên mẫu số
 của C6 là 37 ảnh.</p>
-<h2 id="theo-loại-cặp-cải-thiện-đến-từ-đâu-slide-dự-phòng-43">4.9 Theo
-loại cặp: cải thiện đến từ đâu (slide dự phòng 43)</h2>
+<h2 id="theo-loại-cặp-cải-thiện-đến-từ-đâu-slide-dự-phòng-47">4.9 Theo
+loại cặp: cải thiện đến từ đâu (slide dự phòng 47)</h2>
 <p><strong>Vì sao xem.</strong> Test có hai loại cặp với bản chất khác
 nhau. Gộp chung có thể che mất việc phương pháp chỉ giúp một loại.
 Script <code>evaluation/test_stratified_posthoc.py</code>.</p>
@@ -2356,8 +2362,8 @@ P+F 6.12, C6 8.50). Bù lại, C6 giảm báo nhầm absent ở nhóm này (FPR 
 <li>Nhóm khác hẳn chỉ có 13 ảnh, <strong>thiếu lực thống kê</strong>.
 Đây là phân tích post-hoc, chỉ mang tính mô tả.</li>
 </ul>
-<h2 id="bốn-ví-dụ-slide-dự-phòng-4445">4.10 Bốn ví dụ (slide dự phòng
-44–45)</h2>
+<h2 id="bốn-ví-dụ-slide-19-dự-phòng-4546">4.10 Bốn ví dụ (slide 19, dự
+phòng 45–46)</h2>
 <p>Màu box: xanh = đúng class; đỏ = class khác; xám = không trúng điểm
 nhãn nào. Chấm trắng = điểm nhãn của class được hỏi. Hình trong
 <code>reports/figures/</code>, vẽ bằng
@@ -2430,8 +2436,8 @@ từng hạt của quả mâm xôi</td>
 </tbody>
 </table>
 <h2
-id="khảo-sát-300-ảnh-fsc-147-cải-tiến-áp-dụng-được-tới-đâu-slide-34">4.11
-Khảo sát 300 ảnh FSC-147: cải tiến áp dụng được tới đâu (slide 34)</h2>
+id="khảo-sát-300-ảnh-fsc-147-cải-tiến-áp-dụng-được-tới-đâu-slide-30">4.11
+Khảo sát 300 ảnh FSC-147: cải tiến áp dụng được tới đâu (slide 30)</h2>
 <p><strong>Vì sao làm.</strong> Kết luận “lượt 2 gây hại” và “F giúp”
 đều rút ra trên ảnh nhiều class. Thầy có thể hỏi: “bỏ lượt 2 hay thêm F
 có làm hỏng ảnh bình thường (một class) không?”. Không kiểm thì không
@@ -2578,10 +2584,8 @@ gốc.</li>
 <p><strong>Giới hạn khi nói:</strong> chỉ đúng cho mẫu 300 ảnh và điều
 kiện này, không phải benchmark đầy đủ; không nói gì về absent query;
 không so với 8.34 / 8.39.</p>
-<h2
-id="hướng-thử-thêm-trên-dev-và-bài-học-chọn-cấu-hình-slide-dự-phòng-4647">4.12
-Hướng thử thêm trên dev và bài học chọn cấu hình (slide dự phòng
-46–47)</h2>
+<h2 id="hướng-thử-thêm-trên-dev-và-bài-học-chọn-cấu-hình-slide-31">4.12
+Hướng thử thêm trên dev và bài học chọn cấu hình (slide 31)</h2>
 <h3 id="bước-a-gán-mỗi-box-cho-class-giống-nhất">Bước A: gán mỗi box cho
 class giống nhất</h3>
 <p><strong>Vì sao thử.</strong> F chưa tách được X với Y (59% shared
@@ -2687,8 +2691,9 @@ hạng đổi,</strong> xếp từ chắc nhất tới chỉ là giải thích:<
 dev +0.48 [−0.62, +1.63], test −1.19 [−3.32, +0.24]. Cả hai CI đều chứa
 0. “Đảo thứ hạng” không chứng minh C6 hơn P+F, chỉ cho thấy 60 query dev
 không đủ phân biệt các cách đứng đầu. Ở dev, 7 họ đứng đầu chỉ cách nhau
-khoảng 0.48 MAE (4.02 − 3.53; báo cáo chi tiết và slide ghi 0.49 do làm
-tròn từng số trước khi trừ), trong khi một CI điển hình rộng khoảng
+khoảng 0.48 MAE (4.02 − 3.53; trước đây báo cáo và slide ghi 0.49 do làm
+tròn từng số trước khi trừ; ngày 01/12 đã sửa thành 0.48 ở slide dự
+phòng 43–44 và báo cáo LaTeX), trong khi một CI điển hình rộng khoảng
 2.</li>
 <li><strong>“Lời nguyền người thắng”.</strong> Chọn cấu hình có MAE nhỏ
 nhất trong khoảng 80 cấu hình gần bằng nhau thì cấu hình thắng thường là
@@ -2708,8 +2713,8 @@ hơn. Nhóm <strong>không đổi</strong> kết quả chính sau khi xem test. 
 giao thức ngăn chặn. C6 là <strong>giả thuyết mạnh cho lần kiểm
 sau</strong>, kèm lưu ý: trên FSC-147 ảnh dày, C6 kém nhất (MAE
 25.11).</p>
-<h2 id="chi-phí-tính-toán-slide-dự-phòng-48">4.13 Chi phí tính toán
-(slide dự phòng 48)</h2>
+<h2 id="chi-phí-tính-toán-slide-dự-phòng-42">4.13 Chi phí tính toán
+(slide dự phòng 42)</h2>
 <p>Đo trên Kaggle T4, lần chạy test, bỏ query đầu vì khởi động mất 3.3 s
 (nguồn <code>reports/PHAN_TICH_HAU_KIEM_TEST_20261111.md</code> mục
 4):</p>
@@ -2765,8 +2770,8 @@ hình.</li>
 <li>C6 bỏ được lượt 2, nên tiết kiệm khoảng 40% thời gian
 CountGD++.</li>
 </ul>
-<h2 id="demo-chạy-model-thật-trên-ảnh-mới-slide-33">4.14 Demo: chạy
-model thật trên ảnh mới (slide 33)</h2>
+<h2 id="demo-chạy-model-thật-trên-ảnh-mới-slide-32">4.14 Demo: chạy
+model thật trên ảnh mới (slide 32)</h2>
 <p><strong>Vì sao cần demo chạy thật.</strong> Phiếu chấm mục 4.4 yêu
 cầu demo. App chỉ xem lại kết quả đã lưu thì không chứng minh được
 phương pháp chạy trên <strong>ảnh mới</strong>. Vì vậy demo chính phải
@@ -2853,10 +2858,10 @@ nghiên cứu. Đây là điểm “thực nghiệm khác tài liệu tham khả
 slide: bài báo không đo lỗi X/Y.</p>
 <p>Hướng dẫn đầy đủ: <code>demo/live/README.md</code>.</p>
 <hr />
-<h1 id="mục-5.-nhận-xét-và-kết-luận-slide-3539">Mục 5. Nhận xét và kết
-luận (slide 35–39)</h1>
-<h2 id="những-điều-kết-quả-chưa-trả-lời-được-slide-36">5.1 Những điều
-kết quả chưa trả lời được (slide 36)</h2>
+<h1 id="mục-5.-nhận-xét-và-kết-luận-slide-3338">Mục 5. Nhận xét và kết
+luận (slide 33–38)</h1>
+<h2 id="những-điều-kết-quả-chưa-trả-lời-được-slide-34">5.1 Những điều
+kết quả chưa trả lời được (slide 34)</h2>
 <p><strong>Vì sao tự nêu hạn chế.</strong> Thầy sẽ hỏi. Tự nói trước cho
 thấy nhóm hiểu giới hạn của mình, và giữ được thế chủ động. Mỗi hạn chế
 dưới đây có lý do và bằng chứng.</p>
@@ -2890,8 +2895,8 @@ test.</li>
 </ol>
 <p><strong>Câu chốt:</strong> “Nhóm không gọi đây là SOTA. Cải thiện có
 phạm vi, có điều kiện, và kèm xu hướng đếm thiếu.”</p>
-<h2 id="kết-luận-theo-từng-câu-hỏi-nghiên-cứu-slide-37">5.2 Kết luận
-theo từng câu hỏi nghiên cứu (slide 37)</h2>
+<h2 id="kết-luận-theo-từng-câu-hỏi-nghiên-cứu-slide-35">5.2 Kết luận
+theo từng câu hỏi nghiên cứu (slide 35)</h2>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -2942,8 +2947,8 @@ phần có ích là F. P với ngưỡng đã chọn gần như không đổi b�
 lượt, CI không chứa 0.</li>
 </ul>
 <h2
-id="hướng-phát-triển-slide-38-mỗi-hướng-xuất-phát-từ-hạn-chế-nào">5.3
-Hướng phát triển (slide 38) — mỗi hướng xuất phát từ hạn chế nào</h2>
+id="hướng-phát-triển-slide-36-mỗi-hướng-xuất-phát-từ-hạn-chế-nào">5.3
+Hướng phát triển (slide 36) — mỗi hướng xuất phát từ hạn chế nào</h2>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -2985,8 +2990,8 @@ FSC-147 ảnh dày</td>
 <p><strong>Lưu ý:</strong> mọi hướng trên đều cần một <strong>tập kiểm
 mới</strong>, vì tập test hiện tại đã dùng một lần.</p>
 <h2
-id="phân-công-bản-slide-48-trang-không-có-slide-này-xem-reportsphan_cong_tri_trieu_bao_cao_slide.md">5.4
-Phân công (bản slide 48 trang không có slide này; xem
+id="phân-công-công-việc-slide-37-nguồn-reportsphan_cong_tri_trieu_bao_cao_slide.md">5.4
+Phân công công việc (slide 37; nguồn:
 <code>reports/PHAN_CONG_TRI_TRIEU_BAO_CAO_SLIDE.md</code>)</h2>
 <table>
 <colgroup>
@@ -3033,13 +3038,13 @@ liệu</td>
 </tr>
 <tr>
 <td>Thực nghiệm</td>
-<td>Chọn và <strong>khóa cấu hình</strong></td>
+<td>Chọn và <strong>khóa cấu hình</strong> (freeze v2)</td>
 <td><strong>Chạy dev, chạy test một lần</strong>, chạy khảo sát
 FSC-147</td>
 </tr>
 <tr>
 <td>Viết, trình bày</td>
-<td>Báo cáo chi tiết, báo cáo LaTeX, slide</td>
+<td>Bản báo cáo chi tiết, bản gửi thầy, báo cáo LaTeX, slide</td>
 <td>Related Work, điểm yếu và hướng thử thêm, rà sửa slide</td>
 </tr>
 </tbody>
@@ -3047,10 +3052,268 @@ FSC-147</td>
 <hr />
 <h1 id="mục-6.-slide-đầy-đủ-có-đánh-số-trang">Mục 6. Slide đầy đủ, có
 đánh số trang</h1>
-<p>Slide <code>final/slides/main.pdf</code> (bản trên main, 01/12) có 48
-trang: 39 trang trình bày + 9 trang dự phòng. Mọi trang có số x/48. Thứ
-tự mục trên slide trùng phiếu chấm 1 → 7. Đối chiếu chi tiết:
-<code>reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md</code>.</p>
+<p>Slide <code>final/slides/main.pdf</code> (bản Trí sửa ngày 01/12) có
+<strong>47 trang</strong>: 38 trang trình bày (kể cả trang bìa, mục lục,
+trang chia mục và trang cảm ơn) + trang “Slide dự phòng” + 8 trang dự
+phòng. Mọi trang có số x/47. Kịch bản nói:
+<code>final/slides/notes.pdf</code> (37 trang). Bản cho web (đường dẫn
+<code>figures/</code>, <code>shared/</code>):
+<code>final/slides/web_upload/main.tex</code>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Trang</th>
+<th>Nội dung</th>
+<th>Mục trong cẩm nang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Bìa, mục lục</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Phần 1. Lý do thực hiện đề tài</strong></td>
+<td>Mục 1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bối cảnh: đếm vật chỉ bằng tên class; kiểm môi trường FSCD-147 (8.34
+so với 8.39)</td>
+<td>1.1–1.2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Gap: benchmark quen thuộc không kiểm việc đếm đúng class (FSC-147,
+PrACo, MUCCA)</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Related work và vị trí của đồ án</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Phần 2. Phát biểu bài toán</strong></td>
+<td>Mục 2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Định nghĩa: bài toán X/Y, input, output, ba yêu cầu Y1–Y3</td>
+<td>1.3, 2.1–2.2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Câu hỏi nghiên cứu và đóng góp</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Minh họa: mcac_12, ba query gần như cùng một tập box</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Phần 3. Phương pháp giải quyết</strong></td>
+<td>Mục 3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Baseline CountGD++: một lượt (B0) và hai lượt (B2)</td>
+<td>3.1–3.2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Chẩn đoán: ba vấn đề và hướng xử lý</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>VĐ1: đổi query, vẫn khoanh vật cũ (mcac_88; 64% shared box)</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>VĐ2: pseudo-exemplar rơi vào vật khác class (N4, pilot)</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>16</td>
+<td>VĐ3: phép max và phép thử T</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Cải tiến P</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Cải tiến F: công thức và bảng 4 box</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>19</td>
+<td>F trên một ảnh thật: “blueberries” (mcac_25)</td>
+<td>3.6, 4.10</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Tổng thể: các biến thể được so sánh</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Điểm khác biệt so với các phương pháp khác</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Phần 4. Thực nghiệm</strong></td>
+<td>Mục 4</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Dữ liệu MUCCA, bốn tập không trùng ảnh, cách rút ảnh</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Tổng hợp các bộ dữ liệu và lần đánh giá</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Metric: MAE, RMSE, MAE present, FPR_absent, shared box; CI
+bootstrap</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Giao thức “chọn trước, xem sau”</td>
+<td>4.4</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Kết quả test: giảm 24% so với B0</td>
+<td>4.6</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Phân rã: cải thiện đến từ F, không đến từ P</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>29</td>
+<td>F bỏ được box không chứa vật, nhưng chưa tách hẳn X với Y</td>
+<td>4.8</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Khảo sát 300 ảnh FSC-147</td>
+<td>4.11</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Các hướng đã thử thêm (chỉ trên dev): bước A, bài học C6</td>
+<td>4.12</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Demo chạy model thật</td>
+<td>4.14</td>
+</tr>
+<tr>
+<td>33</td>
+<td><strong>Phần 5. Nhận xét và kết luận</strong></td>
+<td>Mục 5</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Những điều kết quả chưa trả lời được</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Kết luận: vấn đề, cải tiến và kết quả</td>
+<td>5.2</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Hướng phát triển</td>
+<td>5.3</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Phân công công việc</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Cảm ơn, mời đặt câu hỏi</td>
+<td>Mục 7</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Trang “Slide dự phòng”</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>Dự phòng: kết quả test đầy đủ (có RMSE)</td>
+<td>4.6</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Dự phòng: cải tiến v1 trên 10 ảnh mới</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Dự phòng: chi phí tính toán và tái lập</td>
+<td>4.13</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Dự phòng: thứ hạng dev theo họ phương pháp</td>
+<td>4.5, 4.12</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Dự phòng: kết quả dev, luật D9 chọn P(τ 0.20, M 5) + F</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Dự phòng: ví dụ thất bại (“dogs”, “people”)</td>
+<td>4.10</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Dự phòng: ví dụ thành công và lỗi X/Y còn sót</td>
+<td>4.10</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Dự phòng: theo loại cặp</td>
+<td>4.9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đã sửa trên slide ngày 01/12</strong> (theo lần rà số liệu
+27/11): slide 35 ghi “kém CountGD++ gốc trên 300 ảnh (+4.69), chủ yếu ở
+ảnh dày” (trước ghi như thể +4.69 chỉ ở ảnh dày); slide 43–44 ghi 0.48
+thay 0.49. Bảng đối chiếu phiếu chấm cũ
+(<code>reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md</code>) viết cho
+bản 48 trang, số trang trong đó không còn khớp.</p>
 <hr />
 <h1 id="mục-7.-hỏi-đáp-câu-thầy-có-thể-hỏi-và-cách-trả-lời">Mục 7. Hỏi
 đáp: câu thầy có thể hỏi và cách trả lời</h1>
@@ -3063,46 +3326,46 @@ không còn đủ ảnh độc lập để kiểm. Sửa ở bước suy luận 
 trên Kaggle T4 miễn phí.</p>
 <p><strong>2. “MAE 8.34 thấp hơn bài báo, vậy nhóm làm tốt hơn
 à?”</strong> Không. Cùng checkpoint, chênh lệch nhỏ do khác máy và thư
-viện. Con số chỉ chứng minh môi trường chạy đúng (slide 26).</p>
+viện. Con số chỉ chứng minh môi trường chạy đúng (slide 4, 24).</p>
 <p><strong>3. “CI chứa 0 nghĩa là hai cách như nhau phải
 không?”</strong> Không. CI chứa 0 nghĩa là chưa đủ bằng chứng để nói
 cách nào hơn. Muốn nói “như nhau” phải làm kiểm định tương đương, nhóm
-không làm (slide 28, 31).</p>
+không làm (slide 25, 27).</p>
 <p><strong>4. “Sao không chọn C6 làm kết quả chính, nó tốt nhất
 mà?”</strong> Vì C6 chỉ tốt nhất <strong>sau khi đã xem test</strong>.
 Nếu đổi lúc này thì con số 4.63 là ước lượng thiên lệch, đúng loại lỗi
 giao thức muốn chặn. Thêm nữa C6 − P+F có CI [−3.32, +0.24], chứa 0, nên
 chưa chắc C6 hơn. Nhóm ghi C6 là giả thuyết cho lần kiểm sau (slide 31,
-dự phòng 47).</p>
+dự phòng 40).</p>
 <p><strong>5. “Bước P có tác dụng gì không?”</strong> Gần như không. P
 chọn y hệt bộ mẫu của B2 ở 108/120 query, vì τ = 0.20 quá dễ qua. B2+F
 so với P+F: −0.13, CI chứa 0. Thành phần có tác dụng là F (slide
-32).</p>
+28).</p>
 <p><strong>6. “Sao giảm 24% mà vẫn nói chưa giải quyết xong?”</strong>
 Vì MAE present vẫn 6.84 trong khi trung bình mỗi query chỉ có 12.4 vật,
 và 59% box vẫn dùng chung giữa X và Y. Giảm được một phần chứ chưa hết
-(slide 36).</p>
+(slide 29, 34).</p>
 <p><strong>7. “Sao lấy mẫu bootstrap theo ảnh?”</strong> Vì ba query
 trên cùng ảnh không độc lập: ảnh khó thì cả ba cùng sai. Lấy mẫu theo
-query sẽ làm CI hẹp giả tạo (slide 28).</p>
+query sẽ làm CI hẹp giả tạo (slide 25).</p>
 <p><strong>8. “Sao không so với DAVE, PseCo, VA-Count?”</strong> Ba
 phương pháp đó là framework riêng, phải huấn luyện, và chưa có kết quả
 trên MUCCA với cùng giao thức. Nhóm không đủ thời gian chạy lại công
 bằng, nên chỉ so cách làm và ghi rõ “không khẳng định tốt hơn” (slide
-22).</p>
+21).</p>
 <p><strong>9. “Ảnh một class thì sao, phương pháp có hại
 không?”</strong> Có, trên ảnh dày. Khảo sát 300 ảnh FSC-147: P+F kém B2
 +4.69, chủ yếu do đếm thiếu ở ảnh &gt; 40 vật. Vì vậy nhóm nói phạm vi
-là ảnh nhiều class, ít đến vừa vật (slide 34).</p>
+là ảnh nhiều class, ít đến vừa vật (slide 30, 35).</p>
 <p><strong>10. “Số dev 3.53 sao lên test thành 5.82?”</strong> Vì
 bounds, θ và cấu hình đều chọn ngay trên dev, nên số dev lạc quan. Test
 là ảnh mới, nên số test mới là ước lượng đúng. Cách thắng trên dev
-thường hụt nhiều nhất khi sang test (“lời nguyền người thắng”) (dự phòng
-47).</p>
+thường hụt nhiều nhất khi sang test (“lời nguyền người thắng”) (slide
+31, dự phòng 43).</p>
 <p><strong>11. “Demo có chạy model thật không, hay chỉ chiếu
 ảnh?”</strong> Chạy thật. Dán ảnh mới, model CountGD++ chạy trên GPU với
 đúng cấu hình đã khóa. Nhóm đã kiểm wrapper: trên 3 query test, số đếm
-cả bốn cách trùng kết quả chính thức (slide 33).</p>
+cả bốn cách trùng kết quả chính thức (slide 32).</p>
 <p><strong>12. “CLIP có đếm không?”</strong> Không. CLIP chỉ trả lời “ô
 ảnh này có giống class được hỏi không”. Mọi số đếm đến từ CountGD++.</p>
 <p><strong>13. “Vì sao trọng số F là 0.5/0.5?”</strong> Đặt cố định từ
