@@ -1,5 +1,16 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 27/11–01/12/2026 — cẩm nang ôn tập chi tiết (assistant)
+
+Trí nhận xét cẩm nang cũ chỉ liệt kê số, thiếu giải thích số từ đâu ra và vì sao làm từng bước.
+
+- **Bản mới:** `reports/CAM_NANG_ON_TAP_CHI_TIET.md` (+ `.html`, hình lấy từ `reports/figures/` và `final/shared/figures/`). Mỗi bước: vì sao làm, là gì, làm thế nào (dữ liệu, script, ai làm), số liệu từ file nào, tính bằng phép tính nào. Có 15 câu hỏi đáp, bảng thuật ngữ, bảng con số → nguồn, D1–D12 kèm lý do.
+- Phép tính tay để tự kiểm: MAE test = tổng sai số / 119 (B0 917, P+F 693); −24% = 1.882 / 7.706; T gỡ 21% = (B2 − T) / (B2 − B0); tính F của box 1 query t05_1; 12.4 vật mỗi present query (978 / 79).
+- Một agent rà độc lập số liệu; đã sửa 4 chỗ (0.48 thay 0.49; +4.69 là trên cả 300 ảnh FSC-147; 260 là tổng box absent của B0, 249 trên vật có nhãn; định nghĩa Kiểm A/C theo `TRIEU_P1_COLAB_T4_20261103.md`).
+- 01/12: số trang trong cẩm nang đổi cho khớp slide 48 trang trên main. Nhánh cũ `claude/work-progress-plan-7a66cd` (bản slide/demo cũ hơn main) chỉ giữ làm lưu trữ, không gộp.
+- **Còn lưu ý cho slide:** slide 37 ghi "kém ở ảnh đông vật (+4.69)" (+4.69 là trên cả 300 ảnh); dự phòng 47 ghi 0.49 (đúng là 0.48). Chưa sửa slide. Ai đề xuất nhánh P: slide/phân công ghi Triệu, `DEV_V2_D9_KET_QUA_20261111.md` ghi Trí; cần thống nhất.
+- Không chạy mô hình, không sửa dữ liệu hay kết quả.
+
 ## 25/11/2026 (tối) — sửa slide theo phiếu chấm, bản 3 (Claude, theo prompt của Trí)
 
 **Bản dùng làm gốc:** `final/slides/main.tex` của commit `880e5fa` (main, origin). Đã đối chiếu: checkout chính chỉ khác 3 dòng đường dẫn kiểu web chưa commit (thư mục đích không tồn tại, `main.pdf` bị xóa); mirror Overleaf (54.866 byte) là bản cũ, **không dùng**. Sao lưu trước khi sửa: `quá khứ/snapshots/2026-11-25_slide_truoc_sua_theo_prompt_claude/` ở checkout chính (bản HEAD, bản local đường dẫn web, WORKLOG, BAT_DAU).
