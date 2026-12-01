@@ -3,6 +3,8 @@ title: "Cẩm nang đồ án CS331 — Đếm đúng loại vật trong ảnh nh
 subtitle: "Mọi thứ cần biết để viết báo cáo, làm slide và trả lời thầy · Nhóm Đào Xuân Minh Trí, Triệu · bản 22/11/2026"
 ---
 
+> **Bản ôn tập chi tiết (27/11):** [CAM_NANG_ON_TAP_CHI_TIET.md](CAM_NANG_ON_TAP_CHI_TIET.md) giải thích từng bước theo thứ tự Vì sao → Là gì → Làm thế nào → Số liệu từ đâu, đi đúng thứ tự slide. File này giữ làm bảng tra nhanh.
+>
 > **Cách dùng:** đọc mục 0 và 1 trong 10 phút là kể được đồ án. Mục 2–8 là chi tiết để trả lời câu hỏi. Mục 10 là "bảng số" để tra nhanh khi thuyết trình.
 > Mọi con số trong file này lấy từ các báo cáo đã kiểm trong repo (nguồn ở mục 13). Chỗ nào chưa có kết quả thì ghi **"chờ"**, không đoán.
 > Kế hoạch slide, kịch bản nói và câu hỏi phản biện nằm ở file riêng: [KE_HOACH_SLIDE_THUYET_TRINH.md](KE_HOACH_SLIDE_THUYET_TRINH.md).

@@ -1,5 +1,7 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Cập nhật 01/12 — cẩm nang ôn tập chi tiết:** [reports/CAM_NANG_ON_TAP_CHI_TIET.md](reports/CAM_NANG_ON_TAP_CHI_TIET.md) (+ `.html`). Giải thích từng bước Vì sao → Là gì → Làm thế nào → số liệu từ đâu, số trang khớp slide 48 trang. Việc còn: sửa slide 37 (+4.69 là trên cả 300 ảnh) và dự phòng 47 (0.48); thống nhất ai đề xuất nhánh P.
+
 **Cập nhật 25/11 (tối, Claude) — slide bản 3 theo phiếu chấm, ở nhánh `claude/slide-rubric-20261125` (worktree Claude), CHƯA về checkout chính:**
 - Slide `final/slides/main.pdf` 48 trang (39 trình bày + 9 dự phòng), notes 34 trang, khoảng 23:50. Đối chiếu phiếu: [reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md](reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md).
 - Gốc sửa là commit `880e5fa`; checkout chính có 3 dòng đường dẫn web chưa commit (làm hỏng build) và đã xóa `main.pdf` — sao lưu ở `quá khứ/snapshots/2026-11-25_slide_truoc_sua_theo_prompt_claude/`.
