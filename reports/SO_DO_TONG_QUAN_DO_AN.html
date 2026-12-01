@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ tổng quan đồ án CS331</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#fff; --ink:#1d2330; --muted:#5b6475; --line:#d9dce3;
+  --model:#3b6fd8; --model-bg:#e8effc;
+  --ours:#1f9d6b; --ours-bg:#e3f5ec;
+  --err:#d4483b; --err-bg:#fdeceb;
+  --res:#7a4fd0; --res-bg:#efe9fb;
+  --warn:#c98a12; --warn-bg:#fdf4e1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{padding:28px 24px 8px;max-width:1180px;margin:auto}
+h1{margin:0 0 4px;font-size:28px}
+.sub{color:var(--muted);margin:0}
+nav{position:sticky;top:0;z-index:10;background:rgba(247,247,245,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1180px;margin:auto;display:flex;gap:6px;flex-wrap:wrap;padding:8px 24px}
+nav a{text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px}
+nav a:hover{border-color:var(--model);color:var(--model)}
+main{max-width:1180px;margin:auto;padding:8px 24px 60px}
+.key{background:var(--ink);color:#fff;border-radius:12px;padding:14px 18px;margin:18px 0 8px}
+.key b{color:#9fe3c4}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:22px 0;scroll-margin-top:60px}
+section h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;flex:none}
+.lead{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g6{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.g3,.g2,.g6{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.box h4{margin:0 0 4px;font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#eef0f4;color:var(--muted);margin-bottom:4px}
+.why{font-style:italic;color:var(--muted);margin:2px 0 6px}
+.out{margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--res-bg);color:#3f2a77;font-weight:600;font-size:14px}
+/* journey */
+.journey .box{position:relative}
+.journey .box .step{font-weight:700;color:var(--model)}
+/* problem */
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.flow .node{flex:1;min-width:170px;border-radius:10px;padding:12px;text-align:center;border:2px solid}
+.flow .arrow{align-self:center;font-size:22px;color:var(--muted)}
+.n-in{border-color:#9aa3b5;background:#f3f4f7}.n-model{border-color:var(--model);background:var(--model-bg)}.n-out{border-color:var(--res);background:var(--res-bg)}
+.q{border-left:4px solid}
+.q.x{border-color:var(--model)}.q.y{border-color:var(--warn)}.q.z{border-color:#888}
+.alert{background:var(--err-bg);border:1px solid #f3c2bd;color:#8a2219;border-radius:10px;padding:10px 14px;margin-top:12px}
+/* pipeline */
+.pipe-wrap{overflow-x:auto}
+svg text{font-family:"Segoe UI",system-ui,sans-serif}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:10px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--c);background:var(--b)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f3f4f7;font-weight:600}
+td.r,th.r{text-align:right}
+.good{color:var(--ours);font-weight:700}.bad{color:var(--err);font-weight:700}.meh{color:var(--warn);font-weight:700}
+/* data */
+.datarow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.ds{flex:1;min-width:150px;border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:#fff;font-size:14px}
+.ds h4{margin:0 0 2px;font-size:14px}
+.ds .role{font-weight:600;color:var(--model)}
+.ds.lock{background:var(--warn-bg);border-color:#ecd39b}
+.ds.test{background:var(--res-bg);border-color:#cdbaf0}
+.ds.side{background:#f3f4f7;border-style:dashed}
+.darrow{align-self:center;color:var(--muted);font-size:20px}
+.chips span{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--model-bg);color:#1f4aa3;font-size:13px;margin:2px 4px 2px 0}
+/* chart */
+.bars{margin-top:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 230px;gap:10px;align-items:center;padding:6px 4px;border-radius:8px}
+.bar:hover{background:#f3f4f7}
+.bar .lbl b{display:block}.bar .lbl small{color:var(--muted)}
+.track{position:relative;height:26px;background:#f0f1f4;border-radius:6px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-weight:700;font-size:13px}
+.b0line{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #222;}
+.delta{font-size:13px;color:var(--muted)}
+.axis{display:grid;grid-template-columns:150px 1fr 230px;gap:10px;font-size:12px;color:var(--muted)}
+.axis .ticks{display:flex;justify-content:space-between}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:8px 10px;border-radius:8px;font-size:13px;max-width:280px;display:none;z-index:50}
+details{margin-top:10px}summary{cursor:pointer;color:var(--model);font-weight:600}
+ul.tight{margin:4px 0;padding-left:18px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sơ đồ tổng quan đồ án CS331</h1>
+  <p class="sub">Đếm đúng class trong ảnh nhiều class với CountGD++. Vẽ lại từ <code>CAM_NANG_ON_TAP_CHI_TIET.md</code> (bản 27/11). Đọc từ trên xuống: câu chuyện → bài toán → pipeline → dữ liệu &amp; giao thức → kết quả → kết luận.</p>
+</header>
+<nav><div class="in">
+  <a href="#s1">1. Hành trình</a><a href="#s2">2. Bài toán</a><a href="#s3">3. Pipeline</a>
+  <a href="#s4">4. Dữ liệu &amp; giao thức</a><a href="#s5">5. Kết quả</a><a href="#s6">6. Kết luận</a>
+</div></nav>
+<main>
+
+<div class="key"><b>Câu chốt để nhớ:</b> CountGD++ thường khoanh cùng những vật dù đổi tên class. Nhóm thêm CLIP làm "người kiểm thứ hai" cho từng box, giảm <b>24%</b> sai số trên tập test khóa trước (MAE 7.71 → 5.82). Phần có ích là <b>bộ lọc F</b>, không phải bước P. Bài X/Y mới giảm được một phần.</div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>Hành trình đồ án trong 6 bước</h2>
+  <p class="lead">Mỗi bước trả lời một câu "vì sao", và kết quả của bước trước dẫn tới bước sau.</p>
+  <div class="grid g6 journey">
+    <div class="box"><span class="tag">Bước 1 · 15/10</span><h4>Kiểm môi trường</h4>
+      <p class="why">Chạy sai thì mọi kết luận sau vô nghĩa.</p>Chạy lại CountGD++ trên FSCD-147 (1.190 ảnh).
+      <div class="out">MAE 8.34 so với bài báo 8.39 → chạy đúng</div></div>
+    <div class="box"><span class="tag">Bước 2 · 14–20/10 · RQ1</span><h4>Pilot</h4>
+      <p class="why">Benchmark 1 class không kiểm việc đếm đúng class.</p>5 ảnh MUCCA, 15 query, xem từng box bằng mắt.
+      <div class="out">Đếm lẫn class; 2 lượt còn tệ hơn (chỉ là giả thuyết)</div></div>
+    <div class="box"><span class="tag">Bước 3 · 27–29/10 · RQ1</span><h4>Chẩn đoán</h4>
+      <p class="why">Phải biết lỗi ở đâu mới sửa đúng chỗ.</p>Blind review 117 box (N4), đọc mã nguồn, đo shared box, phép thử T.
+      <div class="out">3 vấn đề: box không đổi theo query; mẫu giả sai class; lượt 2 chấm bằng max</div></div>
+    <div class="box"><span class="tag">Bước 4 · RQ2</span><h4>Cải tiến</h4>
+      <p class="why">Không đủ dữ liệu huấn luyện lại → sửa lúc suy luận.</p>Hai bước dùng CLIP: P kiểm mẫu giả, F lọc từng box.
+      <div class="out">Ứng viên P(τ 0.20, M 5) + F</div></div>
+    <div class="box"><span class="tag">Bước 5 · 11/11 · RQ3</span><h4>Chọn trước, xem sau</h4>
+      <p class="why">Ít dữ liệu, nhiều tham số → dễ tự lừa mình.</p>Khóa dữ liệu, viết luật D9, chọn trên dev, khóa cấu hình, test chạy 1 lần.
+      <div class="out">Test: 7.71 → 5.82 (−24%, CI không chứa 0)</div></div>
+    <div class="box"><span class="tag">Bước 6 · 11–25/11</span><h4>Phân tích &amp; phạm vi</h4>
+      <p class="why">Cải thiện từ đâu? Áp dụng được tới đâu?</p>Phân rã post-hoc; khảo sát 300 ảnh FSC-147; thử bước A trên dev.
+      <div class="out">F có ích, P gần như không đổi gì; chỉ đúng cho ảnh nhiều class, ít–vừa vật</div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span>Bài toán: đếm theo tên class trên ảnh nhiều class</h2>
+  <p class="lead">Chỉ có tên class bằng chữ, không có khung mẫu. Mô hình không được huấn luyện lại.</p>
+  <div class="flow">
+    <div class="node n-in"><b>Input</b><br>Ảnh + tên class<br><small>vd: "bowls"</small></div>
+    <div class="arrow">➜</div>
+    <div class="node n-model"><b>Mô hình đếm</b><br>CountGD++ (+ CLIP kiểm)</div>
+    <div class="arrow">➜</div>
+    <div class="node n-out"><b>Output</b><br>Tập box + số đếm<br><small>số đếm = số box được giữ</small></div>
+  </div>
+  <div class="grid g3">
+    <div class="box"><span class="tag">Y1 · Present</span><h4>Hỏi class có trong ảnh → đếm gần đúng.</h4>Đo bằng <b>MAE present</b>.</div>
+    <div class="box"><span class="tag">Y2 · Absent</span><h4>Hỏi class không có → trả về 0.</h4>Đo bằng <b>FPR_absent</b> (tỉ lệ query vắng mặt bị đếm &gt; 0).</div>
+    <div class="box"><span class="tag">Y3 · Độc lập X/Y</span><h4>Đổi từ X sang Y thì tập box phải đổi; mỗi box chỉ thuộc 1 class.</h4>Đo bằng tỉ lệ <b>shared box</b> (IoU ≥ 0.5).</div>
+  </div>
+  <p style="margin:16px 0 8px"><b>Mỗi ảnh đánh giá có đúng 3 query</b>: ví dụ ảnh <code>mcac_12</code> (đĩa, bát, cốc, ly), chế độ B2.</p>
+  <div class="grid g3">
+    <div class="box q x"><b>X = "plates"</b> (có mặt)<br>GT 16 · B2 đếm <span class="bad">36</span></div>
+    <div class="box q y"><b>Y = "bowls"</b> (có mặt, dễ nhầm với X)<br>GT 3 · B2 đếm <span class="bad">36</span></div>
+    <div class="box q z"><b>Z = "spoons"</b> (vắng mặt, cùng nhóm nghĩa)<br>GT 0 · B2 đếm <span class="bad">34</span></div>
+  </div>
+  <div class="alert"><b>36/36</b> box của "plates" trùng với box của "bowls": đổi tên class mà mô hình gần như không đổi box. Đó là <b>lỗi X/Y</b>.</div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span>Pipeline: lỗi sinh ra ở đâu, nhóm sửa ở đâu</h2>
+  <p class="lead">Năm cách được so trên test. Cách nào cũng bắt đầu từ cùng một lượt 1 (chạy một lần, dùng chung); chúng chỉ khác ở các bước sau. Số bên phải là MAE test (thấp là tốt).</p>
+  <div class="legend">
+    <span style="--c:var(--model);--b:var(--model-bg)">CountGD++ (mô hình gốc, không huấn luyện lại)</span>
+    <span style="--c:var(--ours);--b:var(--ours-bg)">Bước nhóm thêm, dùng CLIP</span>
+    <span style="--c:var(--err);--b:var(--err-bg)">Chỗ sinh lỗi (VĐ1–VĐ3)</span>
+    <span style="--c:var(--res);--b:var(--res-bg)">Kết quả</span>
+    <span style="--c:#1f9d6b;--b:#fff">━ đường chính của nhóm (đã khóa trước test)</span>
+  </div>
+  <div class="pipe-wrap">
+  <svg viewBox="0 0 1130 600" width="100%" style="min-width:900px" role="img" aria-label="Sơ đồ pipeline 5 cách">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8a93a6"/></marker>
+      <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f9d6b"/></marker>
+    </defs>
+    <style>
+      .m{fill:#e8effc;stroke:#3b6fd8;stroke-width:2}
+      .o{fill:#e3f5ec;stroke:#1f9d6b;stroke-width:2}
+      .e{fill:#fdeceb;stroke:#d4483b;stroke-width:1.5;stroke-dasharray:4 3}
+      .r{fill:#efe9fb;stroke:#7a4fd0;stroke-width:2}
+      .rm{fill:#7a4fd0;stroke:#5a34a8;stroke-width:2}
+      .i{fill:#f3f4f7;stroke:#9aa3b5;stroke-width:2}
+      .t{font-size:13px;fill:#1d2330}
+      .tb{font-size:13.5px;font-weight:700;fill:#1d2330}
+      .ts{font-size:11.5px;fill:#5b6475}
+      .te{font-size:11.5px;fill:#8a2219}
+      .ln{stroke:#8a93a6;stroke-width:1.6;fill:none;marker-end:url(#ah)}
+      .lg{stroke:#1f9d6b;stroke-width:3.2;fill:none;marker-end:url(#ahg)}
+      .lab{font-size:11px;fill:#5b6475;font-style:italic}
+    </style>
+
+    <!-- input -->
+    <rect class="i" x="10" y="250" width="120" height="70" rx="10"/>
+    <text class="tb" x="70" y="278" text-anchor="middle">Ảnh + tên class</text>
+    <text class="ts" x="70" y="298" text-anchor="middle">vd: "bowls"</text>
+
+    <!-- pass 1 -->
+    <rect class="m" x="160" y="215" width="185" height="140" rx="10"/>
+    <text class="tb" x="252" y="238" text-anchor="middle">Lượt 1 · CountGD++</text>
+    <text class="t" x="252" y="260" text-anchor="middle">900 box đề xuất</text>
+    <text class="t" x="252" y="280" text-anchor="middle">điểm box = max theo token chữ</text>
+    <text class="t" x="252" y="300" text-anchor="middle">giữ box có điểm &gt; 0.23</text>
+    <text class="ts" x="252" y="325" text-anchor="middle">chạy 1 lần, dùng chung</text>
+    <text class="ts" x="252" y="341" text-anchor="middle">cho cả 5 cách</text>
+    <rect class="e" x="160" y="368" width="185" height="44" rx="8"/>
+    <text class="te" x="252" y="386" text-anchor="middle">VĐ1: đổi tên class, box gần như</text>
+    <text class="te" x="252" y="402" text-anchor="middle">không đổi (64% shared box)</text>
+    <path class="lg" d="M130,285 H158"/>
+
+    <!-- result column x=960 -->
+    <!-- row y centers: B0 50, C6 140, B2 250, B2F 360, PF 500 -->
+
+    <!-- Row B0 -->
+    <path class="ln" d="M345,240 C380,240 380,50 420,50 H955"/>
+    <text class="lab" x="560" y="42">không làm gì thêm</text>
+    <rect class="r" x="960" y="22" width="160" height="56" rx="10"/>
+    <text class="tb" x="975" y="44">B0</text><text class="ts" x="975" y="64">mốc so sánh chính</text>
+    <text class="tb" x="1108" y="57" text-anchor="end" style="font-size:20px">7.71</text>
+
+    <!-- Row C6 -->
+    <path class="ln" d="M345,255 C385,255 385,140 425,140 H690"/>
+    <text class="lab" x="440" y="131">bỏ hẳn lượt 2, lọc ngay</text>
+    <rect class="o" x="695" y="115" width="130" height="50" rx="10"/>
+    <text class="tb" x="760" y="137" text-anchor="middle">Lọc F</text><text class="ts" x="760" y="154" text-anchor="middle">θ = 0.427</text>
+    <path class="ln" d="M825,140 H955"/>
+    <rect class="r" x="960" y="112" width="160" height="56" rx="10"/>
+    <text class="tb" x="975" y="134">C6 = B0+F</text><text class="ts" x="975" y="154">đối chứng, số tốt nhất</text>
+    <text class="tb" x="1108" y="147" text-anchor="end" style="font-size:20px">4.63</text>
+
+    <!-- Branch B2 / B2F: top-3 pseudo -->
+    <path class="ln" d="M345,285 H385"/>
+    <rect class="m" x="390" y="270" width="130" height="50" rx="10" style="fill:#fff"/>
+    <text class="tb" x="455" y="291" text-anchor="middle">Lấy top-3 box</text>
+    <text class="ts" x="455" y="308" text-anchor="middle">làm mẫu giả (pseudo)</text>
+    <rect class="e" x="390" y="200" width="130" height="34" rx="8"/>
+    <text class="te" x="455" y="221" text-anchor="middle">VĐ2: mẫu giả hay sai class</text>
+    <path class="ln" d="M520,295 H555"/>
+    <rect class="m" x="560" y="265" width="150" height="60" rx="10"/>
+    <text class="tb" x="635" y="288" text-anchor="middle">Lượt 2 · CountGD++</text>
+    <text class="ts" x="635" y="307" text-anchor="middle">chữ + 3 mẫu giả</text>
+    <rect class="e" x="560" y="200" width="150" height="34" rx="8"/>
+    <text class="te" x="635" y="221" text-anchor="middle">VĐ3: chấm max(chữ, mẫu)</text>
+    <!-- to B2 -->
+    <path class="ln" d="M710,285 C760,285 760,250 800,250 H955"/>
+    <rect class="r" x="960" y="222" width="160" height="56" rx="10"/>
+    <text class="tb" x="975" y="244">B2</text><text class="ts" x="975" y="264">cơ chế gốc · kém B0</text>
+    <text class="tb" x="1108" y="257" text-anchor="end" style="font-size:20px;fill:#d4483b">9.61</text>
+    <!-- to B2+F -->
+    <path class="ln" d="M710,305 C750,305 750,360 790,360 H805"/>
+    <rect class="o" x="810" y="337" width="110" height="46" rx="10"/>
+    <text class="tb" x="865" y="357" text-anchor="middle">Lọc F</text><text class="ts" x="865" y="374" text-anchor="middle">θ = 0.623</text>
+    <path class="ln" d="M920,360 H955"/>
+    <rect class="r" x="960" y="332" width="160" height="56" rx="10"/>
+    <text class="tb" x="975" y="354">B2+F</text><text class="ts" x="975" y="374">đối chứng: bỏ P</text>
+    <text class="tb" x="1108" y="367" text-anchor="end" style="font-size:20px">5.70</text>
+
+    <!-- Main P+F -->
+    <path class="lg" d="M345,330 C370,330 370,500 395,500"/>
+    <rect class="o" x="400" y="468" width="150" height="64" rx="10"/>
+    <text class="tb" x="475" y="490" text-anchor="middle">P: CLIP kiểm mẫu</text>
+    <text class="ts" x="475" y="507" text-anchor="middle">top-5 box, giữ cos ≥ 0.20</text>
+    <text class="ts" x="475" y="522" text-anchor="middle">lấy ≤ 3 làm mẫu</text>
+    <text class="lab" x="400" y="552">sửa VĐ2 (thực tế: giống B2 ở 108/120 query)</text>
+    <path class="lg" d="M550,500 H585"/>
+    <rect class="m" x="590" y="470" width="150" height="60" rx="10"/>
+    <text class="tb" x="665" y="493" text-anchor="middle">Lượt 2 · CountGD++</text>
+    <text class="ts" x="665" y="512" text-anchor="middle">chữ + mẫu đã kiểm</text>
+    <path class="lg" d="M740,500 H805"/>
+    <rect class="o" x="810" y="477" width="110" height="46" rx="10"/>
+    <text class="tb" x="865" y="497" text-anchor="middle">Lọc F</text><text class="ts" x="865" y="514" text-anchor="middle">θ = 0.604</text>
+    <path class="lg" d="M920,500 H955"/>
+    <rect class="rm" x="960" y="468" width="160" height="64" rx="10"/>
+    <text class="tb" x="975" y="491" style="fill:#fff">P+F (chính)</text>
+    <text class="ts" x="975" y="512" style="fill:#e6dcfb">−24% so với B0</text>
+    <text class="tb" x="1108" y="507" text-anchor="end" style="font-size:22px;fill:#fff">5.82</text>
+
+    <text class="ts" x="1040" y="580" text-anchor="middle" style="font-weight:700">KẾT QUẢ · MAE TEST</text>
+  </svg>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box">
+      <h4>Bộ lọc F làm gì với mỗi box</h4>
+      <ol class="tight">
+        <li>Lấy điểm CountGD++ <i>a</i> và cosine CLIP <i>c</i> của ô cắt với câu "a photo of {class}".</li>
+        <li>Chuẩn hóa min–max cả hai về [0, 1] (bounds học trên dev).</li>
+        <li><b>F = 0.5·ã + 0.5·c̃</b> → giữ box nếu F ≥ θ.</li>
+      </ol>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:14px">Mỗi nguồn box (B0, B2, P) có bounds và θ riêng (quyết định D2). Ví dụ "blueberries": box có a = 0.911, c = 0.251 → F ≈ 0.75 ≥ 0.604 → <span class="good">giữ</span>.</p>
+    </div>
+    <div class="box">
+      <h4>Mỗi đối chứng trả lời một câu hỏi</h4>
+      <table>
+        <tr><th>So</th><th>Câu hỏi</th><th>Trả lời</th></tr>
+        <tr><td>B2 vs B0</td><td>Lượt 2 gốc có hại không?</td><td class="bad">có hại +1.90</td></tr>
+        <tr><td>P+F vs B0</td><td>Pipeline có cải thiện không?</td><td class="good">có −1.88</td></tr>
+        <tr><td>B2+F vs P+F</td><td>Bước P có giúp không?</td><td class="meh">không −0.13</td></tr>
+        <tr><td>C6 vs P+F</td><td>Có cần lượt 2 không?</td><td class="meh">chưa chắc −1.19</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span>Dữ liệu và giao thức "chọn trước, xem sau"</h2>
+  <p class="lead">Ảnh đã dùng để thiết kế hay chọn tham số thì không còn "mới". Vì vậy mỗi tập có một vai trò, không trùng ảnh, và test chỉ được nhìn đúng một lần.</p>
+  <div class="datarow">
+    <div class="ds side"><h4>FSCD-147</h4>1.190 ảnh, 1 class/ảnh<br><span class="role">Kiểm môi trường</span><br>MAE 8.34 ≈ 8.39</div>
+    <div class="darrow">→</div>
+    <div class="ds"><h4>Pilot</h4>MUCCA · 5 ảnh / 15 q<br><span class="role">Tìm lỗi, làm v1</span></div>
+    <div class="darrow">→</div>
+    <div class="ds"><h4>p4_unseen_v1</h4>MUCCA · 10 ảnh / 30 q<br><span class="role">Kiểm v1, blind review N4</span><br><small>ý tưởng T, C6 ra đời ở đây</small></div>
+    <div class="darrow">→</div>
+    <div class="ds"><h4>dev v2</h4>MUCCA · 20 ảnh / 60 q<br><span class="role">Chọn cấu hình theo D9</span><br><small>~90 cấu hình; số dev "lạc quan"</small></div>
+    <div class="darrow">→</div>
+    <div class="ds lock"><h4>🔒 Khóa</h4>freeze v2 · sha 64e89ef5…<br><span class="role">P(τ 0.20, M 5)+F</span><br><small>+ 4 đối chứng báo kèm</small></div>
+    <div class="darrow">→</div>
+    <div class="ds test"><h4>test v2</h4>MUCCA · 40 ảnh / 119 q<br><span class="role">Chạy đúng 1 lần</span><br><small>kết quả chính</small></div>
+    <div class="darrow">→</div>
+    <div class="ds side"><h4>FSC-147 khảo sát</h4>300 ảnh, 1 class/ảnh<br><span class="role">Kiểm phạm vi</span><br><small>khai báo trước 20/11</small></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="box"><h4>Luật D9 (viết trước khi xem dev)</h4>Chọn cấu hình có <b>MAE dev nhỏ nhất</b>, với điều kiện <b>MAE present ≤ B0</b> và <b>FPR_absent ≤ B0</b>. Không cách nào đạt thì báo kết quả âm.<p style="margin:6px 0 0;color:var(--muted);font-size:14px">Chặn kiểu "thắng MAE chung nhờ hy sinh present query" như Fusion v1.</p></div>
+    <div class="box"><h4>Khóa và kiểm</h4>Dữ liệu người kiểm rồi khóa bằng SHA-256. Cấu hình ghi vào file freeze. Mọi số test tính lại từ đầu ra thô, khớp tuyệt đối; thêm một script kiểm độc lập.</div>
+    <div class="box"><h4>Đo bằng gì</h4><div class="chips"><span>MAE</span><span>MAE present</span><span>FPR_absent</span><span>đếm thừa / thiếu</span><span>shared box X/Y</span><span>CI 95% bootstrap theo ảnh</span></div><p style="margin:6px 0 0;color:var(--muted);font-size:14px">Bootstrap theo ảnh vì 3 query cùng ảnh không độc lập.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5</span>Kết quả test (119 query: 79 có mặt, 40 vắng mặt)</h2>
+  <p class="lead">MAE test của từng cách. Vạch đứt là B0. Rê chuột vào từng dòng để xem chi tiết.</p>
+  <div class="axis"><div></div><div class="ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div><div></div></div>
+  <div class="bars" id="bars"></div>
+  <p class="delta" style="margin-top:6px">Cột phải: Δ MAE so với B0 [CI 95% bootstrap theo ảnh]. Âm là tốt hơn B0.</p>
+
+  <details><summary>Xem bảng số đầy đủ</summary>
+    <table style="margin-top:8px">
+      <tr><th>Cách</th><th class="r">MAE</th><th class="r">MAE present</th><th class="r">FPR_absent</th><th>Δ MAE so với B0 [CI 95%]</th><th class="r">Shared box X/Y</th></tr>
+      <tr><td>B0</td><td class="r">7.71</td><td class="r">8.32</td><td class="r">0.250</td><td>—</td><td class="r">64%</td></tr>
+      <tr><td>B2</td><td class="r">9.61</td><td class="r">10.24</td><td class="r">0.250</td><td>+1.90 [+0.81, +3.03]</td><td class="r">71%</td></tr>
+      <tr><td><b>P+F (chính, đã khóa)</b></td><td class="r"><b>5.82</b></td><td class="r"><b>6.84</b></td><td class="r"><b>0.225</b></td><td><b>−1.88 [−3.66, −0.44]</b></td><td class="r">59%</td></tr>
+      <tr><td>B2+F (báo kèm)</td><td class="r">5.70</td><td class="r">6.81</td><td class="r">0.250</td><td>−2.01 [−3.94, −0.40]</td><td class="r">—</td></tr>
+      <tr><td>C6 = B0+F (báo kèm)</td><td class="r">4.63</td><td class="r">6.48</td><td class="r">0.100</td><td>−3.08 [−6.62, −0.51]</td><td class="r">24%</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--muted)">Đếm thừa / thiếu ở 79 present query: B0 +580 / −77; B2 +751 / −58; P+F +243 / −297 (F đổi lỗi đếm thừa thành đếm thiếu). Nguồn: <code>results/countgdpp/p1_test_kaggle_t4_20261111_1430_eval/result.json</code>, <code>reports/KET_QUA_TEST_CUOI_20261111.md</code>.</p>
+  </details>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="box"><h4>Cải thiện đến từ đâu</h4>Từ cặp dễ nhầm (đĩa–bát, quả–quả): P+F <span class="good">−3.05 [−5.43, −0.96]</span> so với B0. Ở cặp khác hẳn (người–xe, 13 ảnh) chưa khác biệt chắc.</div>
+    <div class="box"><h4>Dev ≠ test</h4>Dev: P+F 3.53 đứng đầu, C6 4.02. Test: C6 4.63, P+F 5.82. Cấu hình thắng trên dev "hụt" nhiều nhất (+2.29): lời nguyền người thắng.</div>
+    <div class="box"><h4>Phạm vi (FSC-147, 300 ảnh 1 class)</h4>Giữ hay bỏ lượt 2 chưa khác rõ. P+F kém B2 (<span class="bad">+4.69</span>), chủ yếu ở ảnh &gt; 40 vật do đếm thiếu.</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">6</span>Kết luận: vấn đề → cải tiến → kết quả</h2>
+  <table>
+    <tr><th>Vấn đề (RQ1)</th><th>Cải tiến (RQ2)</th><th>Kết quả (RQ3, test khóa trước)</th></tr>
+    <tr><td><b>VĐ1.</b> Đổi query, box gần như không đổi (64% shared box)</td><td><b>F</b>: CLIP + điểm CountGD++ kiểm từng box</td><td><span class="good">có ích</span> P+F 7.71 → 5.82 (−24%, CI không chứa 0); chủ yếu ở cặp dễ nhầm</td></tr>
+    <tr><td><b>VĐ2.</b> Mẫu giả sai class (N4: 1/12 đúng)</td><td><b>P</b>: CLIP kiểm mẫu trước lượt 2</td><td><span class="meh">gần như không đổi</span> 108/120 query chọn y hệt B2</td></tr>
+    <tr><td><b>VĐ3.</b> Lượt 2 làm lỗi nặng thêm</td><td><b>T</b>: bỏ phép max (phép thử cơ chế)</td><td><span class="meh">một phần</span> gỡ ~21% tác hại trên dev; B2 kém B0 trên test</td></tr>
+    <tr><td><b>Phạm vi</b></td><td>Khảo sát 300 ảnh FSC-147</td><td><span class="bad">kém gốc</span> ở ảnh 1 class, đông vật → chỉ kiểm chứng cho ảnh nhiều class, ít–vừa vật</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box" style="border-color:#f3c2bd;background:#fffafa"><h4>Hạn chế chính</h4>
+      <ul class="tight">
+        <li>Bài X/Y chưa xong: shared box vẫn 59%, MAE present 6.84.</li>
+        <li>F dùng một ngưỡng chung → lọc quá tay ở ảnh đông vật ("people" GT 31 → P+F 13).</li>
+        <li>CLIP yếu với ô cắt nhỏ và class gần giống (cừu/dê–chó, chồng đĩa–bát).</li>
+        <li>Mẫu nhỏ (40 ảnh test), một bộ dữ liệu chính, số dev lạc quan.</li>
+      </ul></div>
+    <div class="box" style="border-color:#bfe6d3;background:#f8fdfa"><h4>Hướng phát triển (mỗi hướng từ một hạn chế)</h4>
+      <ul class="tight">
+        <li>Chỉ phân xử box bị X và Y tranh nhau; verifier mạnh hơn.</li>
+        <li>Ngưỡng F thích ứng theo mật độ vật.</li>
+        <li>Kiểm C6 trên một tập mới, độc lập.</li>
+        <li>Kiểm giả thuyết H2; thử negative prompt của CountGD++.</li>
+      </ul>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:14px">Mọi hướng đều cần tập kiểm mới, vì test hiện tại đã dùng một lần.</p></div>
+  </div>
+</section>
+<footer>Nguồn số: <code>reports/CAM_NANG_ON_TAP_CHI_TIET.md</code> (27/11), <code>reports/KET_QUA_TEST_CUOI_20261111.md</code>, <code>reports/PHAN_TICH_HAU_KIEM_TEST_20261111.md</code>.</footer>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const MAX=12, B0=7.71;
+const rows=[
+  {n:"B2",s:"2 lượt gốc",v:9.61,d:"+1.90 [+0.81, +3.03] · kém hơn B0",c:"#d4483b",info:"MAE present 10.24 · FPR_absent 0.250 · shared box 71%. Lượt 2 gốc thêm box rác (không trúng 5.1% → 8.8%)."},
+  {n:"B0",s:"1 lượt, mốc so sánh",v:7.71,d:"—",c:"#8a93a6",info:"MAE present 8.32 · FPR_absent 0.250 · shared box 64%. Khoảng 1/3 box là vật class khác."},
+  {n:"P+F",s:"cách chính, đã khóa",v:5.82,d:"−1.88 [−3.66, −0.44] · CI không chứa 0",c:"#7a4fd0",info:"MAE present 6.84 · FPR_absent 0.225 · shared box 59%. Tốt hơn B0 ở 42 query, kém 24, bằng 53."},
+  {n:"B2+F",s:"đối chứng: bỏ P",v:5.70,d:"−2.01 [−3.94, −0.40]",c:"#1f9d6b",info:"MAE present 6.81 · FPR_absent 0.250. So với P+F: −0.13 [−0.41, +0.18], chứa 0 → P gần như không giúp."},
+  {n:"C6 = B0+F",s:"đối chứng: bỏ lượt 2",v:4.63,d:"−3.08 [−6.62, −0.51]",c:"#1f9d6b",info:"MAE present 6.48 · FPR_absent 0.100 · shared box 24%. So với P+F: −1.19 [−3.32, +0.24], chứa 0 → chưa đủ chắc."}
+];
+const wrap=document.getElementById("bars"), tip=document.getElementById("tip");
+rows.forEach(r=>{
+  const el=document.createElement("div"); el.className="bar";
+  el.innerHTML=`<div class="lbl"><b>${r.n}</b><small>${r.s}</small></div>
+    <div class="track"><div class="fill" style="width:${r.v/MAX*100}%;background:${r.c}">${r.v.toFixed(2)}</div>
+    <div class="b0line" style="left:${B0/MAX*100}%"></div></div>
+    <div class="delta">${r.d}</div>`;
+  el.addEventListener("mousemove",e=>{tip.style.display="block";tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";tip.innerHTML=`<b>${r.n}</b> · MAE ${r.v.toFixed(2)}<br>${r.info}`;});
+  el.addEventListener("mouseleave",()=>tip.style.display="none");
+  wrap.appendChild(el);
+});
+</script>
+</body>
+</html>
