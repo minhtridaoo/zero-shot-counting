@@ -1,0 +1,34 @@
+diff --git a/BAT_DAU_SESSION_MOI.md b/BAT_DAU_SESSION_MOI.md
+index ebe1a61..7427089 100644
+--- a/BAT_DAU_SESSION_MOI.md
++++ b/BAT_DAU_SESSION_MOI.md
+@@ -1,5 +1,10 @@
+ # Bắt đầu phiên mới — trạng thái CS331
+ 
++**25/11 — rà plan demo:** nội dung slide local còn các điểm thứ tự/chú thích đã nêu; có thay đổi chưa commit cần giữ. Ưu tiên Claude dựng demo replay CPU, venv riêng, freeze đúng từng cách, tách slider minh họa khỏi kết quả test chính thức. Chưa triển khai demo trong phiên này.
++
++
++**25/11 — sửa build slide:** sửa ba đường dẫn tài nguyên trong `final/slides/main.tex`; XeLaTeX đã sinh `main.pdf` 42 trang. Chưa rà toàn bộ bố cục.
++
+ **Cập nhật 23/11/2026 — bàn giao slide v2 lên GitHub:** Trí báo đã làm xong slide v2. Bộ hiện tại: `final/slides/main.tex`, `main.pdf`, `notes.pdf`; phân công ở `reports/PHAN_CONG_TRI_TRIEU_BAO_CAO_SLIDE.md`. Đã đồng bộ checkout chính với remote trước khi đưa tài liệu từ worktree Claude sang. **Báo cáo chi tiết (gồm `final/report/`) CHƯA đồng bộ theo slide v2.** Việc tiếp theo: sửa báo cáo theo slide v2, rà số liệu/trích dẫn/hình, điền thông tin bìa và chốt phần trình bày với Triệu. Phiên này chỉ đồng bộ Git và tài liệu, không chạy thực nghiệm hoặc duyệt chất lượng slide thay người dùng. Các ghi chú kiểm tra 20–22/11 bên dưới là lịch sử tại thời điểm đó.
+ 
+ **Rà khảo sát 22/11:** remote c2928ca đã có run Triệu 20261122_1618 (300 ảnh); số MAE/CI trong ảnh khớp result.json. Xem WORKLOG mới: cần sửa phạm vi số đếm thiếu, cách diễn giải nguyên nhân/thời gian, bổ sung version Kaggle và xác nhận Triệu. Chưa tái chạy evaluator; chưa merge checkout local.
+diff --git a/WORKLOG.md b/WORKLOG.md
+index ce97e17..27efe8d 100644
+--- a/WORKLOG.md
++++ b/WORKLOG.md
+@@ -1,5 +1,14 @@
+ # WORKLOG CS331 — nhật ký chung
+ 
++## 25/11/2026 — rà slide local và kế hoạch Gradio để bàn giao Claude
++
++Chỉ đọc main.tex local và kế hoạch trong worktree kind-chaplygin-249b83. Slide/PDF có sửa chưa commit, log build ghi 42 trang; chưa rà hình thức toàn PDF hoặc đối chiếu phiếu chấm gốc. Xác nhận thứ tự phân công, câu hỏi nghiên cứu và chú thích chó–dê còn như góp ý. Đề nghị Claude làm demo replay trước trong venv riêng; dùng freeze riêng từng cấu hình, giữ 119 query hợp lệ và uncertain; không hiển thị MAE toàn test theo slider để tránh chọn lại trên test. Cho người dùng bản hướng dẫn triển khai, chưa tự cài/chạy demo hay sửa slide. Tiếp: Claude dựng app CPU từ output lưu, kiểm khớp chỉ số rồi mở localhost cho Trí thử.
++
++
++## 25/11/2026 — sửa đường dẫn biên dịch slide trên VS Code
++
++Log XeLaTeX báo thiếu shared/macros.tex. Đã sửa đúng ba đường dẫn trong final/slides/main.tex: macros, graphicspath và pipeline; giữ nguyên nội dung người dùng sửa. Chạy latexmk -xelatex thành công, main.pdf có 42 trang. Chưa rà toàn bộ bố cục, không chạy thực nghiệm; chưa commit/push.
++
+ ## 23/11/2026 — đưa slide v2 và tài liệu đi kèm về nhánh chính để xuất bản
+ 
+ Theo yêu cầu Trí: tìm thấy bộ slide v2 chưa commit tại `.claude/worktrees/latex-presentation-split-c554f5`. Sao lưu thay đổi trước đồng bộ, fast-forward 16 commit đến `bf0797c`, giữ ghi chú kiểm tra local 20–22/11, sao chép đúng các tài liệu thay đổi và nguồn/hình/PDF trong `final/`; bỏ qua tệp biên dịch tạm theo `.gitignore`. Giữ nguyên worktree nguồn. Trí xác nhận slide v2 đã xong; **báo cáo chi tiết chưa sửa theo slide v2**, bản báo cáo đi kèm chỉ là bản hiện có. Không chạy model/evaluator/self-test, không sửa dữ liệu khóa hoặc ký duyệt thay người dùng. Tiếp theo: cập nhật báo cáo theo slide v2 và rà bản nộp trước 02/12.

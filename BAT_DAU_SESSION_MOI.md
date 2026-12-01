@@ -1,5 +1,38 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Cập nhật 27/11 — cẩm nang ôn tập chi tiết:**
+- Bản mới: [reports/CAM_NANG_ON_TAP_CHI_TIET.md](reports/CAM_NANG_ON_TAP_CHI_TIET.md) (+ `.html` có hình). Mỗi bước giải thích Vì sao → Là gì → Làm thế nào → số liệu từ file nào, tính ra sao; đi đúng thứ tự slide 1 → 7; có 15 câu hỏi đáp và bảng tra con số → nguồn.
+- Cẩm nang cũ giữ làm bảng tra nhanh.
+- **Việc của Trí:** đọc bản mới; chỗ nào còn khó hiểu thì báo assistant viết thêm.
+- Việc demo GPU (mục dưới) vẫn đang chờ. Chưa commit/push.
+
+**Cập nhật 25/11 (khuya) — demo chính là SUY LUẬN THẬT trên ảnh mới; đã kiểm trên CPU, bản GPU chờ Trí:**
+- Code và hướng dẫn: [demo/live/README.md](demo/live/README.md). Notebook Kaggle: `demo/live/kaggle_live_demo.ipynb`.
+- **Việc của Trí:**
+  1. Import notebook vào Kaggle; bật GPU T4 + Internet; Run All.
+  2. Gửi assistant dòng `CHECK:` của ô 6 và link + mật khẩu ở ô 7.
+- Assistant sẽ chạy bài kiểm giao diện trên link đó.
+- Kiểm chức năng trên CPU (http://127.0.0.1:7870): wrapper khớp `result.json`; giao diện 11/11 PASS.
+- Demo xem lại (`demo/app_replay.py`, cổng 7860) chỉ là dự phòng.
+- Chưa commit/push.
+
+**Cập nhật 25/11 (tối) — slide đã sắp theo phiếu chấm và có demo; CHỜ TRÍ THỬ, chưa commit:**
+- **Slide:** `final/slides/main.pdf` (46 trang, đúng thứ tự phiếu 1 → 7, mọi trang có số), `notes.pdf` (kịch bản nói có ghi người nói). Bảng đối chiếu: [reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md](reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md).
+- **Demo:** http://127.0.0.1:7860 (đang chạy nền). Mở/dừng và kịch bản 90 giây: [demo/README.md](demo/README.md). Tự kiểm khớp `result.json`: PASS.
+- Sửa ở **worktree** `kind-chaplygin-249b83`. Checkout gốc chưa có thay đổi này. Bản local trước khi sửa đã sao lưu trong `quá khứ/snapshots/2026-11-25_slide_local_truoc_sua_phieu_cham/`.
+- **Chờ:**
+  - Trí thử demo và xem slide;
+  - Trí và Triệu chốt phân công mới (mục 3 của `PHAN_CONG_...md`);
+  - Triệu đọc trang 20 (bảng khác biệt);
+  - quay video demo dự phòng;
+  - sau đó mới commit/push.
+
+**Cập nhật 25/11 — rà slide theo phiếu chấm + plan demo Gradio:** xem [reports/KE_HOACH_DEMO_GRADIO_VA_RA_SLIDE_20261125.md](reports/KE_HOACH_DEMO_GRADIO_VA_RA_SLIDE_20261125.md).
+- Thứ tự trình bày phải đúng phiếu 1 → 7.
+- Cần sửa slide: chuyển Phân công xuống cuối; RQ trước Minh họa; thêm slide "điểm khác biệt" (mục 3), tách dataset thành 2 slide, slide độ đo riêng, slide Demo; đổi tên mục 2 và mục 5 cho khớp phiếu.
+- Demo tầng A (xem lại output test, chạy CPU) là bắt buộc; tầng B (Kaggle chạy thật) là tùy chọn.
+- **Chờ Trí:** duyệt plan + cho cài `gradio`. Chưa sửa slide, chưa viết code demo.
+
 **Cập nhật 24/11 (sau) — slide đã viết lại câu chữ và đổi thuật ngữ sang tiếng Anh (box, pseudo-exemplar, query, class, GT…):**
 - Bỏ nhãn "Trình bày" ở chân trang; thêm **slide 3 "Phân công công việc"** (ai làm gì trong đồ án; Trí cần xác nhận phần của mình). Số các slide sau tăng 1.
 - **Trí xem lại phần mình và biên dịch PDF.**
