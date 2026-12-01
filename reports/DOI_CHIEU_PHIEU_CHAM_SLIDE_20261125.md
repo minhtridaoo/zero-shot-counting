@@ -1,30 +1,29 @@
-# Đối chiếu phiếu chấm với slide (25/11/2026)
+# Đối chiếu phiếu chấm với slide — bản 3 (25/11/2026, tối)
 
-- **Nguồn phiếu chấm:** `C:\Users\ADMIN\Downloads\PhieudanhgiaMonhoc.pdf` (bản gốc Trí gửi; đã đọc cả 2 trang, hai trang giống nhau).
-- **Slide:** `final/slides/main.pdf`, 46 trang: 37 trang trình bày + 9 trang dự phòng. Số trang dưới đây là số in ở góc phải mỗi slide (x/46).
-- **Người đối chiếu:** assistant soạn. Mức điểm do thầy chấm. Bảng này chỉ ghi slide nào đáp ứng tiêu chí nào và còn thiếu gì, **không** tự chấm đạt.
-- **Thứ tự:** các mục trên slide đi đúng 1 → 7 như phiếu. Tên năm mục trong mục lục (trang 2) trùng tên trên phiếu.
+- **Phiếu chấm:** ảnh Trí gửi 25/11 (mục 1 → 7, tổng 100 điểm).
+- **Slide:** `final/slides/main.pdf`, **48 trang** = 39 trang trình bày (gồm bìa, mục lục, 5 trang chia mục, trang Hỏi đáp) + 9 trang dự phòng. Số trang dưới đây là số in ở góc phải (x/48).
+- **Kịch bản nói:** `final/slides/notes.pdf` (34 trang, mỗi trang ghi người nói và thời gian).
+- Bảng này chỉ ghi slide nào đáp ứng tiêu chí nào. **Không tự chấm điểm.**
+- Bản trước (46 trang) đã thay; bản gốc lưu tại `quá khứ/snapshots/2026-11-25_slide_truoc_sua_theo_prompt_claude/` ở checkout chính.
 
-| Tiêu chí (điểm) | Slide đáp ứng | Còn thiếu / chờ duyệt |
+| Tiêu chí (điểm) | Slide đáp ứng | Ghi chú |
 |---|---|---|
-| **1. Lý do, cơ sở thực hiện đề tài (5)** | Mục 1, trang 3–6: bối cảnh và kiểm môi trường FSCD-147 (4), khoảng trống của FSC-147 và bài X/Y (5), related work (6) | — |
-| **2.1 Phát biểu bài toán (15)** | Mục 2, trang 7–9: định nghĩa input/output, ba yêu cầu Y1–Y3 (8); câu hỏi nghiên cứu RQ1–RQ3 và đóng góp (9) | Thứ tự đã sửa: Định nghĩa → RQ → Minh họa |
-| **2.2 Hình minh họa (5)** | Trang 10: mcac_12, ba query, 36/36 box trùng | — |
-| **3. Phương pháp: dễ hiểu, nổi bật điểm khác biệt (30)** | Mục 3, trang 11–20: baseline (12), chẩn đoán ba vấn đề (13–16), cải tiến P (17), F (18), tổng thể các biến thể (19), **bảng khác biệt với CountGD++ gốc, PseCo, VA-Count, DAVE (20)** | Trang 20 ghi rõ **chưa so trực tiếp**, nên không nói tốt hơn. Đặc điểm từng phương pháp lấy từ Related Work của Triệu, đã đối chiếu lại tóm tắt arXiv 25/11. Triệu nên đọc lại trang 20 |
-| **4.1 Mô tả dataset (10)** | Trang 22: MUCCA (200 ảnh, 45 class, 2–7 class/ảnh, 12.265 điểm nhãn; bốn tập; 120 → 119 query). Trang 23: bảng mọi dữ liệu và lần đánh giá; ghi rõ FSCD-147 và FSC-147 **cùng nguồn ảnh**, không độc lập | Chú thích mcac_171 sửa thành "chó–dê (+80 cừu)". Kiểm theo nhãn gốc: chó 4, dê 7, cừu 80; cặp query trên test là dogs–goats |
-| **4.2 Độ đo (10)** | Trang 24: MAE, RMSE, MAE present, FPR_absent, shared box X/Y, CI bootstrap theo ảnh, kèm ví dụ số. Ghi rõ CI chứa 0 nghĩa là chưa đủ bằng chứng, không phải bằng nhau. Trang 25: giao thức và luật D9 | — |
-| **4.3 Kết quả các phương pháp (5)** | Trang 26: bảng test B0/B2/P+F/B2+F/C6 kèm CI. Trang 27–28: phân rã, box đúng/sai class, shared box. Dự phòng: kết quả đầy đủ (39), dev (43), theo loại cặp (46) | Kết quả dev chuyển xuống dự phòng cho đủ thời gian; trang 25 vẫn nêu D9 chọn P+F và MAE dev 3.53 |
-| **4.4 Demo, thực nghiệm khác tài liệu tham khảo (5)** | Thực nghiệm khác bài báo: khảo sát FSC-147 (29), gán box theo CLIP (30), đo lỗi X/Y (28). **Demo (cập nhật 25/11 tối): trang 31**, chạy model thật trên ảnh mới (`demo/live/`); bản xem lại kết quả đã lưu chỉ còn là dự phòng | **Đang hoàn thiện:** luồng dán ảnh → chạy → hiện kết quả đã kiểm trên CPU (11/11 bước). **Bản GPU trên Kaggle chưa chạy**: chờ Trí mở phiên Kaggle. Chưa quay video dự phòng |
-| **5. Nhận xét và kết luận (5)** | Mục 5, trang 32–35: những điều chưa trả lời được (33), bảng vấn đề → cải tiến → kết quả (34), hướng phát triển (35) | Câu "phạm vi" đã sửa thành "mới kiểm chứng trên ảnh nhiều class, ít đến vừa vật", không suy rộng |
-| **6. Slide đầy đủ, dễ hiểu, có đánh số trang (5)** | Mọi trang, kể cả trang chia mục, trang "Cảm ơn" và dự phòng, đều có số x/46 (đã kiểm từng trang bằng `pdftotext`). Đã xem ảnh từng trang | Còn tràn nhẹ ở 2 trang dự phòng có sẵn từ trước (44: chú thích sát chân trang; 46: bảng lệch phải khoảng 0,7 mm). Không ảnh hưởng phần trình bày |
-| **7. Hỏi đáp (5)** | Trang 37 "Cảm ơn, mời đặt câu hỏi"; 9 trang dự phòng (38–46); 20 câu hỏi phản biện trong `reports/KE_HOACH_SLIDE_THUYET_TRINH.md` | Do thầy chấm lúc hỏi đáp. Nên tập thêm câu hỏi về trang 20 ("sao không so với DAVE?") và về demo ("có chạy model không?") |
+| **1. Lý do, cơ sở (5)** | 4 Bối cảnh, vì sao chọn CountGD++; 5 Khoảng trống của FSC-147, MUCCA, bài X/Y | Related work chuyển thành slide 22 "Điểm khác biệt" |
+| **2.1 Phát biểu bài toán (15)** | 7 Input/output, đơn vị "query = (ảnh, tên class)", present/absent, Y1–Y3; 9 RQ1–RQ3 và đóng góp | |
+| **2.2 Hình minh họa (5)** | 8 mcac_12: plates 36 / bowls 36 / spoons 34 (GT 16 / 3 / 0), 36/36 box trùng | |
+| **3. Phương pháp, điểm khác biệt (30)** | Baseline trước: 11 **B0** (sơ đồ + ảnh 33 box), 12 **B2** (ảnh 3 pseudo-exemplar là mép đĩa → 36 box). Chẩn đoán 13–16 (VĐ1–VĐ3). Cải tiến 17 **P** (câu dễ hiểu → các bước → nhánh fallback theo code), 18 **F** (câu dễ hiểu → công thức → ví dụ; θ riêng từng cấu hình). 19 **P+F** (sơ đồ có nhánh "còn mẫu / không còn"), 20 **C6** (sơ đồ riêng, θ 0.427). 21 bảng 5 cấu hình: số lượt, P, F(θ), vai trò, câu hỏi trả lời. 22 khác biệt so với PseCo / VA-Count / DAVE | Slide 22 ghi rõ chưa so trực tiếp, không khẳng định tốt hơn. CLIP ghi rõ là công cụ phụ (17) |
+| **4.1 Dataset (10)** | 24 MUCCA: ảnh gì, nhãn điểm theo class (ảnh GT mcac_12), vì sao phù hợp, ví dụ 1 ảnh → 3 query; 25 bốn tập, số ảnh và số query riêng, 120 → 119 (t37_1 uncertain, loại trước khi chạy); 26 tách benchmark 1.190 ảnh / MUCCA / khảo sát 300 ảnh, ghi FSCD-147 và FSC-147 cùng nguồn ảnh | Thống kê 200 ảnh, 45 class, 2–7 class/ảnh, 12.265 điểm đã tính lại từ `annotations.json` |
+| **4.2 Độ đo (10)** | 27 MAE (ý nghĩa → tính tay trên 3 query thật → công thức), RMSE (ví dụ minh họa có gắn nhãn "số tự dựng"); 28 FPR_absent (mẫu số 40, B0 10/40), MAE toàn tập và MAE present, shared box (không phải độ chính xác định vị), CI chứa 0 = chưa đủ bằng chứng | Giao thức tách sang 29 |
+| **4.3 Kết quả (5)** | 29 giao thức D9; 30 **bảng chính** 5 cấu hình có mô tả ngắn, MAE / MAE present / FPR (x/40); 31 so sánh cặp + 3 kết luận; 32 giải thích (P 108/120, F đổi thừa thành thiếu) | Số đối chiếu `result.json`: MAE 7.71 / 9.61 / 5.82 / 5.70 / 4.63; FPR 25 / 25 / 22.5 / 25 / 10% |
+| **4.4 Demo, thực nghiệm khác TLTK (5)** | 33 demo chạy model thật trên ảnh mới; 34 thực nghiệm khác bài báo: đo shared box X/Y và absent query trên ảnh nhiều class, khảo sát 300 ảnh FSC-147 (kết quả bất lợi) | **Demo GPU chưa chạy thử**; slide ghi rõ. Ảnh chụp là lần kiểm CPU |
+| **5. Nhận xét, kết luận (5)** | 36 nhận xét (điều rút ra, bài học chọn cấu hình C6, điều chưa trả lời); 37 bảng vấn đề → cải tiến → kết quả; 38 hướng phát triển | |
+| **6. Slide đầy đủ, dễ hiểu, có số trang (5)** | Mọi trang có số x/48 (kể cả trang chia mục, Hỏi đáp, dự phòng). Đã render và xem cả 48 trang | Không dựng chương riêng cho mục này |
+| **7. Hỏi đáp (5)** | 39 "Cảm ơn · Hỏi đáp"; dự phòng 40–48 | Slide "Phân công công việc" đã bỏ theo yêu cầu Trí; đóng góp ở `reports/PHAN_CONG_TRI_TRIEU_BAO_CAO_SLIDE.md` |
 
-## Thời lượng (theo `[m:ss]` trong ghi chú)
+## Thời lượng
 
-Tổng **25:00**, gồm 1:30 demo. Trí nói 13:50, Triệu 11:10. Người nói từng slide ghi ở đầu mỗi `\note`. Bảng chi tiết: `python final/slides/_tools/timing.py final/slides/main.tex`.
+Theo `[m:ss]` trong ghi chú (`PYTHONIOENCODING=utf-8 python final/slides/_tools/timing.py final/slides/main.tex`): **23 phút 50 giây**. Trí khoảng 12 phút, Triệu khoảng 12 phút. Chưa tập bấm giờ thật.
 
-Để giữ trong 25 phút, bốn slide được chuyển xuống dự phòng:
-- kết quả dev;
-- theo loại cặp;
-- ví dụ thành công / lỗi X/Y (demo cho xem trực tiếp);
-- ví dụ thất bại (demo cho xem ví dụ dogs).
+## Chuyển xuống dự phòng
+
+Kết quả đầy đủ có RMSE (40), một ảnh năm cấu hình (41), box đúng/sai class (42), theo loại cặp (43), ví dụ thành công / thất bại (44–45), gán box theo CLIP trên dev (46), dev và thứ hạng (47), v1 + chi phí + tái lập (48).

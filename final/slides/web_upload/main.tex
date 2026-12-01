@@ -1,0 +1,1114 @@
+% BẢN WEB (đường dẫn figures/, shared/) — sinh tự động từ final/slides/main.tex
+% Slide thuyết trình CS331 — bản 3 (25/11/2026): sắp theo phiếu chấm 1 → 7, baseline trước cải tiến,
+% slide riêng cho P+F và C6, dataset / độ đo / kết quả tách rõ. Biên dịch: latexmk -xelatex main.tex
+% Kịch bản nói: latexmk -xelatex notes.tex (in phần \note của từng slide; có người nói và thời gian)
+% Mọi số liệu đối chiếu: results/countgdpp/p1_test_kaggle_t4_20261111_1430_eval/result.json,
+% results/countgdpp/freeze_v2_20261111.json, reports/KET_QUA_TEST_CUOI_20261111.md, reports/PHAN_TICH_HAU_KIEM_TEST_20261111.md.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=none,sectionpage=progressbar]{metropolis}
+\ifdefined\withnotes
+  \setbeameroption{show only notes}
+  \setbeamerfont{note page}{size=\large}
+\fi
+
+\usepackage{fontspec}
+\usepackage[vietnamese]{babel}
+\setsansfont{TeX Gyre Heros}
+\setmainfont{TeX Gyre Heros}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\graphicspath{{figures/}}
+\input{shared/macros.tex}
+
+% ---------------------------------------------------------------- look
+\setbeamercolor{frametitle}{bg=accent!92!black,fg=white}
+\setbeamercolor{progress bar}{fg=good,bg=accent!25}
+\setbeamercolor{alerted text}{fg=bad}
+\setbeamercolor{example text}{fg=good}
+\setbeamercolor{normal text}{fg=black!88,bg=white}
+\setbeamercolor{block title}{bg=accent!12,fg=accent!70!black}
+\setbeamercolor{block body}{bg=accent!4}
+\setbeamercolor{block title alerted}{bg=bad!12,fg=bad!80!black}
+\setbeamercolor{block body alerted}{bg=bad!4}
+\setbeamercolor{block title example}{bg=good!12,fg=good!70!black}
+\setbeamercolor{block body example}{bg=good!4}
+\metroset{block=fill}
+\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{itemize items}{\textcolor{accent}{\small$\blacktriangleright$}}
+\setlength{\leftmargini}{1.2em}
+
+% Source line + page number in the footline (mọi trang đều có số trang)
+\gdef\currentsource{}
+\newcommand{\source}[1]{\gdef\currentsource{#1}}
+\AtBeginEnvironment{frame}{\gdef\currentsource{}}
+\newcommand{\csfootline}{%
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4.2mm,dp=1.8mm,leftskip=3mm,rightskip=3mm]{footline}%
+    {\tiny\color{softgray}\currentsource}%
+    \hfill{\tiny\color{softgray}\insertframenumber/\inserttotalframenumber}%
+  \end{beamercolorbox}}}
+\csfootline
+\newcommand{\cssectionframe}{\gdef\currentsource{}\frame[c]{\sectionpage}}
+\AtBeginSection[\cssectionframe]{\cssectionframe}
+
+\tikzset{
+  sb/.style={draw=black!55,rounded corners=2pt,fill=#1,align=center,minimum height=9mm,inner sep=3pt,font=\sffamily\scriptsize},
+  sa/.style={-{Stealth[length=1.8mm]},thick,black!70},
+  lbl/.style={font=\sffamily\tiny,text=black!70,align=center}}
+
+\newcommand{\bignum}[1]{{\Large\bfseries\color{accent}#1}}
+\newcommand{\takeaway}[1]{\par\vspace{1.5mm}{\centering\colorbox{accent!10}{\parbox{0.94\linewidth}{\centering\small\bfseries\color{accent!75!black}#1}}\par}}
+\newcommand{\minhhoa}{\textcolor{softgray}{\scriptsize\itshape(ví dụ minh họa, số tự dựng)}}
+
+\title{Đếm đúng class trong ảnh nhiều class:\\chẩn đoán và giảm lỗi ``đếm nhầm class'' của CountGD++}
+\subtitle{Diagnosing and reducing class confusion of CountGD++ in multi-class images}
+\author{Đào Xuân Minh Trí -- 24521826 \qquad Trần Đăng Khắc Triệu -- 24521857}
+\institute{Trường Đại học Công nghệ Thông tin -- ĐHQG-HCM \quad·\quad Khoa Khoa học Máy tính\\[1mm]
+Môn: Thị giác máy tính nâng cao (CS331) \quad·\quad GVHD: TS. Mai Tiến Dũng}
+\date{}
+
+\begin{document}
+
+% ================================================================ Title
+\begin{frame}
+\titlepage
+\note{[0:20] (Trí) Chào thầy và các bạn. Nhóm em gồm Trí và Triệu. Đề tài: kiểm tra xem CountGD++, một mô hình đếm vật theo tên class, có đếm đúng class được hỏi khi trong ảnh có nhiều class hay không, và giảm lỗi đếm nhầm mà không huấn luyện lại.}
+\end{frame}
+
+\begin{frame}{Nội dung}
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}[subsections numbered]
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\tableofcontents
+\end{column}
+\end{columns}
+\note{[0:15] (Trí) Bài trình bày theo đúng thứ tự: lý do thực hiện, phát biểu bài toán, phương pháp, thực nghiệm gồm dataset, độ đo, kết quả và demo, rồi nhận xét, kết luận và hỏi đáp.}
+\end{frame}
+
+% ================================================================ 1
+\section{Lý do và cơ sở thực hiện đề tài}
+
+\begin{frame}{Bối cảnh: đếm vật chỉ bằng tên class}
+\source{Ranjan và cs., CVPR 2021 (FSC-147); Amini-Naieni \& Zisserman, CVPR 2026 (CountGD++)}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+\item \textbf{Đếm vật} có nhiều ứng dụng: kiểm kê hàng, đếm người, xe, cây trồng, tế bào
+\item \textbf{Class-agnostic counting}: class cần đếm được chỉ định \emph{lúc dùng}, không huấn luyện riêng cho từng class
+\item Cách chỉ định thực tế nhất là \textbf{chỉ gõ tên class} (text prompt): người dùng không phải khoanh mẫu
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\begin{block}{Vì sao chọn CountGD++}
+\small
+\begin{itemize}
+\item Mô hình đếm theo text prompt mới (CVPR 2026), có checkpoint công khai
+\item Có cơ chế tự chọn \emph{pseudo-exemplar} để chạy thêm lượt 2
+\item Nhóm đã tái lập được số của bài báo trên benchmark chuẩn (mục 4.1)
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\takeaway{Câu hỏi của đồ án: chỉ với tên class, mô hình có đếm \emph{đúng class được hỏi} không?}
+\note{[0:45] (Trí) Đếm vật có nhiều ứng dụng. Hướng hiện đại cho phép chỉ định class cần đếm ngay lúc dùng, và cách tiện nhất là chỉ gõ tên class. Nhóm chọn CountGD++, mô hình đếm theo text prompt ở CVPR 2026, có checkpoint công khai và có cơ chế tự chọn mẫu để chạy thêm lượt hai.}
+\end{frame}
+
+\begin{frame}{Khoảng trống: benchmark quen thuộc chưa kiểm tra việc đếm đúng class}
+\source{Ciampi và cs., WACV 2025 (PrACo); Pacini và cs., 2026 (MUCCA)}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{FSC-147: mỗi ảnh một class nổi bật}
+\begin{itemize}\small
+\item Class được hỏi luôn có trong ảnh
+\item Chỉ cần đếm vật nổi bật nhất là đã được điểm cao
+\item PrACo: mô hình mạnh vẫn đếm ra số khi hỏi class \emph{không có} trong ảnh
+\end{itemize}
+\end{alertblock}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{exampleblock}{MUCCA (2026): ảnh thật, nhiều class}
+\begin{itemize}\small
+\item Nhiều class được gán nhãn \textbf{trong cùng một ảnh}
+\item Đo được: hỏi X có đếm nhầm sang Y không; hỏi class vắng mặt có trả 0 không
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\begin{block}{Bài toán X/Y (theo câu hỏi của giảng viên)}
+\small Cùng một ảnh có X và Y: hỏi X thì đếm X; đổi sang Y thì đếm Y và \textbf{không đếm lại X}; hỏi Z không có trong ảnh thì phải trả \textbf{0}.
+\end{block}
+\note{[0:50] (Trí) Benchmark chuẩn FSC-147 gần như ảnh nào cũng chỉ có một class, nên mô hình chỉ cần đếm vật nổi bật là được điểm cao. PrACo đã chỉ ra mô hình vẫn đếm ra số khi hỏi class không có. MUCCA là bộ ảnh thật năm 2026 có nhãn nhiều class trong cùng ảnh, nên kiểm được đúng câu hỏi X/Y của thầy.}
+\end{frame}
+
+% ================================================================ 2
+\section{Phát biểu bài toán}
+
+\begin{frame}{Phát biểu bài toán: input, output và ba yêu cầu}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Input:} một ảnh $I$ và một tên class $t$ (chỉ text, không có exemplar)\\[1.5mm]
+\textbf{Output:} số đếm $\hat n(I,t)$ và tập box $B(I,t)$ khoanh các vật được đếm\\[1.5mm]
+\textbf{Đơn vị đánh giá:} một \textbf{query} = một cặp (ảnh, tên class). Mỗi ảnh đánh giá có 3 query:
+\begin{itemize}\small
+\item 2 \textbf{present query} X, Y: class có trong ảnh, GT = số vật
+\item 1 \textbf{absent query} Z: class không có, GT = 0; chọn ``khó'' (cùng nhóm nghĩa) và được người kiểm xác nhận
+\end{itemize}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{block}{Ba yêu cầu}
+\small
+\textbf{(Y1) Có mặt:} đếm gần đúng số vật của class được hỏi\\[1.5mm]
+\textbf{(Y2) Vắng mặt:} trả về 0\\[1.5mm]
+\textbf{(Y3) X/Y:} đổi query từ X sang Y thì tập box \textbf{phải đổi}; mỗi box chỉ thuộc đúng class được hỏi
+\end{block}
+{\scriptsize Ký hiệu: $\mathcal{C}(I)$ là tập class có trong ảnh; (Y1) $t\in\mathcal{C}(I)\Rightarrow\hat n\approx n_t(I)$; (Y2) $t\notin\mathcal{C}(I)\Rightarrow\hat n=0$.}
+\end{column}
+\end{columns}
+\note{[0:55] (Trí) Input là một ảnh và một tên class, không có khung mẫu. Output là số đếm và các box. Đơn vị đánh giá là một query, tức một cặp ảnh và tên class. Mỗi ảnh có hai present query X, Y, GT là số vật, và một absent query Z, GT bằng 0, được chọn khó và có người kiểm. Ba yêu cầu: đếm đúng khi có mặt, trả 0 khi vắng mặt, và đổi query thì box cũng phải đổi.}
+\end{frame}
+
+\begin{frame}{Hình minh họa: ba query khác nhau, gần như cùng một tập box}
+\source{Ảnh MUCCA mcac\_12 (tập test). Box của CountGD++ hai lượt (\Btwo), lấy từ dự đoán đã lưu ngày 11/11}
+\centering
+\begin{tabular}{@{}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{}}
+\includegraphics[width=0.31\textwidth]{xy_mcac12_B2_t01_1.png} &
+\includegraphics[width=0.31\textwidth]{xy_mcac12_B2_t01_2.png} &
+\includegraphics[width=0.31\textwidth]{xy_mcac12_B2_t01_3.png}\\
+\small X = ``plates'': đếm \alert{36} (GT 16) &
+\small Y = ``bowls'': đếm \alert{36} (GT 3) &
+\small Z = ``spoons'': đếm \alert{34} (GT 0)
+\end{tabular}
+\takeaway{Cả 36 box của query ``plates'' cũng xuất hiện ở query ``bowls'' (IoU $\ge 0.5$): đổi query, mô hình gần như không đổi box.}
+\note{[0:40] (Trí) Ví dụ thật trên tập test: hỏi plates, GT 16; hỏi bowls, GT 3; hỏi spoons, không có, GT 0. CountGD++ hai lượt trả 36, 36 và 34, và cả 36 box của query plates xuất hiện lại ở query bowls. Đây chính là lỗi X/Y.}
+\end{frame}
+
+\begin{frame}{Câu hỏi nghiên cứu và đóng góp}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{block}{RQ1 · Chẩn đoán}
+\small \cgdpp{} sai ở đâu trên ảnh nhiều class? Lỗi đến từ bước nào?
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{RQ2 · Cải tiến}
+\small Có giảm được lỗi mà \textbf{không huấn luyện lại} không?
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{RQ3 · Kiểm chứng}
+\small Cải thiện có giữ trên ảnh \textbf{chưa từng dùng}, khi cấu hình đã khóa trước không?
+\end{block}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\textbf{Đóng góp}
+\begin{enumerate}\small
+\item Chẩn đoán bằng số đo: shared box X/Y, pseudo-exemplar sai class, phần lỗi do cách chấm điểm lượt 2
+\item Hai bước dùng CLIP ở bước suy luận, không huấn luyện: kiểm pseudo-exemplar (\Pv) và lọc box (\Fv)
+\item Giao thức ``chọn trước, xem sau'': dữ liệu khóa, luật chọn viết trước, test chạy một lần
+\end{enumerate}
+\note{[0:30] (Trí) Ba câu hỏi: mô hình sai ở đâu, có sửa được mà không huấn luyện lại không, và mức sửa có giữ trên ảnh chưa từng dùng không. Ba đóng góp như trên slide. Chuyển: trước khi nói cách sửa, em giải thích CountGD++ đếm thế nào.}
+\end{frame}
+
+% ================================================================ 3
+\section{Phương pháp giải quyết}
+
+\begin{frame}{Baseline \Bzero: CountGD++ một lượt}
+\source{Box \Bzero{} của query t01\_2 ``bowls'' (mcac\_12, test), lấy từ dự đoán đã lưu}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}
+\begin{tikzpicture}[node distance=4mm]
+\node[sb=boxgray,text width=21mm] (i) {Ảnh + tên class\\``bowls''};
+\node[sb=boxblue,text width=21mm,below=of i] (m) {\textbf{CountGD++}\\(lượt 1)};
+\node[sb=boxgray,text width=21mm,below=of m] (p) {Khoảng 900 box đề xuất, mỗi box một điểm};
+\node[sb=boxorange,text width=21mm,below=of p] (k) {Giữ box có\\điểm $> 0.23$};
+\node[sb=boxgreen,text width=21mm,below=of k] (o) {\textbf{Số đếm} = số box được giữ};
+\draw[sa] (i)--(m); \draw[sa] (m)--(p); \draw[sa] (p)--(k); \draw[sa] (k)--(o);
+\node[font=\scriptsize\bfseries,text=accent,right=3mm of o] {\Bzero{} dừng ở đây};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.44\textwidth}
+\centering
+\includegraphics[width=\linewidth]{m_b0_bowls.png}\\[1mm]
+{\small \Bzero, query ``bowls'': \alert{33 box} (GT 3)}\\[1mm]
+{\scriptsize Phần lớn box nằm trên các chiếc đĩa: mô hình khoanh vật ``trông giống'' bát.}
+\end{column}
+\end{columns}
+\note{[0:45] (Trí) B0 là CountGD++ chạy một lượt. Đầu vào là ảnh và tên class. Mô hình đưa ra khoảng 900 box đề xuất, mỗi box có một điểm; box nào có điểm trên 0.23, ngưỡng mặc định của tác giả, thì được giữ. Số đếm là số box được giữ. Với query bowls, B0 giữ 33 box trong khi GT là 3, phần lớn là đĩa. B0 dừng ở đây.}
+\end{frame}
+
+\begin{frame}{Baseline \Btwo: thêm pseudo-exemplar và chạy lượt 2}
+\source{Cùng query ``bowls''; pseudo-exemplar và box lượt 2 lấy từ dự đoán đã lưu}
+\begin{columns}[T]
+\begin{column}{0.34\textwidth}
+\centering
+\includegraphics[width=\linewidth]{m_pseudo_bowls.png}\\[0.5mm]
+{\scriptsize \textbf{Bước 1.} Từ box lượt 1 (xám), lấy \textbf{3 box điểm cao nhất} (cam)}
+\end{column}
+\begin{column}{0.27\textwidth}
+\centering
+\fcolorbox{boxorange!60!black}{white}{\includegraphics[width=0.88\linewidth]{m_pseudo_crop_1.png}}\\[0.6mm]
+\fcolorbox{boxorange!60!black}{white}{\includegraphics[width=0.88\linewidth]{m_pseudo_crop_2.png}}\\[0.6mm]
+\fcolorbox{boxorange!60!black}{white}{\includegraphics[width=0.88\linewidth]{m_pseudo_crop_3.png}}\\[0.5mm]
+{\scriptsize \textbf{Bước 2.} Dùng 3 vùng này làm ``ảnh mẫu'' = \textbf{pseudo-exemplar}: cả 3 là \alert{mép đĩa}, không phải bát}
+\end{column}
+\begin{column}{0.34\textwidth}
+\centering
+\includegraphics[width=\linewidth]{m_b2_bowls.png}\\[0.5mm]
+{\scriptsize \textbf{Bước 3.} Chạy lại CountGD++ với tên class + pseudo-exemplar: \alert{36 box} (GT 3)}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\begin{itemize}\small
+\item \Btwo{} = cách chạy hai lượt gốc của CountGD++. Nếu lượt 1 không có box nào trên 0.23 thì không có mẫu, \Btwo{} trả kết quả \Bzero
+\item Hình dung: người đếm chỉ vào 3 vật mình chắc nhất rồi nói ``đếm hết những thứ trông như thế này''; nếu 3 vật đó sai class, lượt 2 sai rất tự tin
+\end{itemize}
+\note{[0:50] (Trí) B2 là chế độ hai lượt gốc của CountGD++. Từ các box của lượt một, mô hình tự lấy ba box điểm cao nhất làm ảnh mẫu, gọi là pseudo-exemplar, vì không do người vẽ. Ở query bowls, cả ba pseudo-exemplar đều là mép đĩa. Lượt hai chạy lại với tên class cộng ba mẫu này, và đếm 36 box, còn tệ hơn B0. Chuyển: Triệu trình bày phần chẩn đoán vì sao lỗi xảy ra.}
+\end{frame}
+
+\begin{frame}{Chẩn đoán: ba vấn đề và hướng xử lý}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Vấn đề & Bằng chứng & Nguyên nhân (giả thuyết) & Hướng xử lý\\
+\midrule
+\textbf{VĐ1.} Đổi query, box gần như không đổi & Test: 64\% box là shared box giữa query X và Y. Ảnh mcac\_88: cả 21 box ``people'' trùng box ``cars'' & Mô hình bám vào vật nổi bật hơn là bám vào tên class & \textbf{F}: CLIP kiểm từng box theo đúng tên class\\
+\textbf{VĐ2.} Pseudo-exemplar hay chọn nhầm class & Blind review: chỉ 1/12 pseudo-exemplar đúng class (present query) & Lấy 3 box điểm cao nhất, không kiểm class & \textbf{P}: CLIP kiểm pseudo-exemplar trước lượt 2\\
+\textbf{VĐ3.} Lượt 2 làm lỗi nặng thêm & \Btwo{} kém \Bzero{} ở pilot, p4 và test & Điểm lượt 2 lấy $\max$ của điểm theo text và theo exemplar & \textbf{T}: chỉ chấm theo text (phép thử chẩn đoán)\\
+\bottomrule
+\end{tabularx}
+\takeaway{Mỗi vấn đề có số đo cụ thể; mỗi hướng xử lý được thử riêng để biết hướng nào thật sự có ích.}
+\note{[0:40] (Triệu) Từ pilot, blind review và tập test, nhóm tách ra ba vấn đề. Một: đổi query mà box gần như không đổi. Hai: pseudo-exemplar hay chọn nhầm class. Ba: lượt hai làm lỗi nặng thêm. Mỗi vấn đề có một hướng xử lý, nhóm thử riêng từng hướng.}
+\end{frame}
+
+\begin{frame}{VĐ1: đổi query, mô hình vẫn khoanh những vật cũ}
+\source{Ảnh mcac\_88 (tập p4\_unseen\_v1), chế độ \Btwo; số liệu test từ phân tích post-hoc trên 39 ảnh}
+\centering
+\begin{tabular}{@{}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{}}
+\includegraphics[width=0.25\textwidth]{xy_mcac88_B2_u07_1.png} &
+\includegraphics[width=0.25\textwidth]{xy_mcac88_B2_u07_2.png} &
+\includegraphics[width=0.25\textwidth]{xy_mcac88_B2_u07_3.png}\\
+\scriptsize ``people'': \alert{21} (GT 6) & \scriptsize ``cars'': 22 (GT 22) & \scriptsize ``bicycles'': \alert{24} (GT 0)
+\end{tabular}
+\vspace{2mm}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{itemize}\small
+\item Cả 21 box của query ``people'' trùng box của query ``cars'' (IoU $\ge 0.8$)
+\item Hỏi người hay xe đạp (ảnh không có xe đạp), mô hình vẫn khoanh chính những chiếc ô tô
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{itemize}\small
+\item Test, \Bzero: \textbf{64\%} box là shared box khi đổi query; \textbf{35\%} box nằm trên vật class khác
+\item Với absent query, 92--100\% box đếm nhầm nằm trên một vật \emph{có thật} khác, không phải trên nền
+\end{itemize}
+\end{column}
+\end{columns}
+\note{[0:45] (Triệu) Ở ảnh này, hỏi people, cars hay bicycles thì mô hình đều khoanh gần như cùng những chiếc ô tô: cả 21 box của query people trùng với box của query cars. Trên tập test, đổi query thì 64 phần trăm box vẫn giữ nguyên, và khoảng một phần ba box nằm trên vật class khác.}
+\end{frame}
+
+\begin{frame}{VĐ2: pseudo-exemplar thường rơi vào vật khác class}
+\source{Blind review N4 (Triệu gán nhãn, Trí đối chiếu 9/9 box trùng); pilot 5 ảnh}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Blind review 117 box ở 7 query bị lỗi}
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+21 pseudo-exemplar & Số lượng\\
+\midrule
+Đúng class & \textbf{1}\\
+Một box chứa nhiều vật & 10\\
+Sai class & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\scriptsize Query lỗi được chọn để phân tích, không đại diện cho cả tập. 9/21 pseudo-exemplar thuộc absent query (không thể đúng class); chỉ tính present query thì 1/12 đúng class.}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Pilot (5 ảnh, 15 present query)}
+\begin{itemize}\small
+\item 23/42 pseudo-exemplar đúng class
+\item Query ``blackberries'' (GT 21): \Btwo{} đếm ra \alert{79}
+\end{itemize}
+\begin{block}{Hệ quả}
+\small Pseudo-exemplar sai class $\Rightarrow$ lượt 2 đi tìm thêm vật giống mẫu sai $\Rightarrow$ đếm thừa vật của class khác (như ví dụ ``bowls'').
+\end{block}
+\end{column}
+\end{columns}
+\note{[0:40] (Triệu) Em blind review 117 box. Trong 21 pseudo-exemplar chỉ 1 cái đúng class; nhưng 9 cái thuộc absent query, vốn không thể đúng, nên tính riêng present query là 1 trên 12. Đây là các query lỗi được chọn để phân tích, không phải tỉ lệ chung. Ở pilot cũng vậy: chỉ 23 trên 42 mẫu đúng class.}
+\end{frame}
+
+\begin{frame}{VĐ3: lượt 2 chấm điểm bằng $\max$, và phép thử \Tv}
+\source{Dev v2 (20 ảnh) và p4\_unseen\_v1 (10 ảnh); CI 95\% bootstrap theo ảnh}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Bằng lời:} ở lượt 2, một box được giữ nếu \emph{giống tên class} \textbf{hoặc} \emph{giống pseudo-exemplar}.
+\[ s_{\text{lượt 2}}(b)=\max\bigl(s_{\text{text}}(b),\ s_{\text{exemplar}}(b)\bigr) \]
+{\small Ví dụ đã lưu (query ``people''): box ô tô có $s_{\text{text}}=0.077$ nhưng $s_{\text{exemplar}}=0.970$ $\Rightarrow$ vẫn được đếm.}\\[1.5mm]
+\textbf{Phép thử \Tv:} vẫn chạy lượt 2 nhưng chỉ chấm bằng $s_{\text{text}}$.
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+MAE $\downarrow$ & \Bzero & \Tv & \Btwo\\
+\midrule
+dev v2 & 6.28 & 8.55 & 9.15\\
+p4\_unseen\_v1 & 6.77 & 8.80 & 13.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\small
+\item Trên dev, \Tv{} gỡ được khoảng \textbf{21\%} tác hại của lượt 2 [5\%, 60\%]
+\item \Tv{} vẫn kém \Bzero: $+2.27$ [$+0.52$, $+4.12$]
+\end{itemize}
+{\small $\Rightarrow$ Phép $\max$ chỉ giải thích \textbf{một phần}; phần còn lại là giả thuyết chưa kiểm.}
+\end{column}
+\end{columns}
+\note{[0:45] (Triệu) Đọc mã thì thấy ở lượt hai, box được giữ nếu giống tên class hoặc giống pseudo-exemplar, vì điểm là max của hai điểm. Ví dụ đã lưu: box ô tô có điểm theo text chỉ 0.077 nhưng điểm theo mẫu 0.97, nên vẫn được đếm khi hỏi people. Biến thể T bỏ max, chỉ gỡ được khoảng một phần năm tác hại, và vẫn kém B0. MAE là sai số trung bình, em sẽ giải thích ở phần độ đo. Chuyển: từ chẩn đoán này, Trí trình bày cách sửa.}
+\end{frame}
+
+\begin{frame}{Cải tiến P: kiểm pseudo-exemplar bằng CLIP trước lượt 2}
+\source{Mã \texttt{experiments/countgdpp/run\_b2\_verified\_pseudo.py}; CLIP ViT-B/32 (Radford và cs., ICML 2021), revision cố định}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Bằng lời:} trước khi dùng một box làm mẫu, hỏi CLIP ``vùng ảnh này có giống \emph{tên class} không?''; chỉ giữ những box đủ giống.\\[1.5mm]
+\begin{block}{Các bước P($\tau$, $M$), khóa $\tau=0.20$, $M=5$}
+\small
+\begin{enumerate}
+\item Lấy $M$ box điểm cao nhất của lượt 1 (điểm $>0.23$)
+\item Crop từng box, tính cosine CLIP với ``a photo of \{tên class\}''
+\item Giữ box có cosine $\ge\tau$; lấy tối đa 3 box theo điểm CountGD++ làm pseudo-exemplar
+\item \textbf{Không còn box nào} $\Rightarrow$ bỏ lượt 2, dùng luôn box lượt 1
+\end{enumerate}
+\end{block}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{alertblock}{CLIP không đếm}
+\small CountGD++ vẫn là mô hình đếm. CLIP chỉ là công cụ phụ, trả lời ``crop này có giống class được hỏi không''.
+\end{alertblock}
+\begin{block}{Ví dụ ``bowls''}
+\small 3 box đầu là mép đĩa, cosine 0.22 / 0.25 / 0.22, đều $\ge 0.20$ $\Rightarrow$ P vẫn giữ cả 3, giống hệt \Btwo.
+\end{block}
+\end{column}
+\end{columns}
+\note{[0:45] (Trí) Cải tiến P nhắm vào vấn đề hai. Trước khi dùng một box làm mẫu, nhóm hỏi CLIP xem vùng ảnh đó có giống tên class không. Xét năm box điểm cao nhất, giữ box nào có cosine từ 0.20 trở lên, rồi lấy tối đa ba box làm mẫu. Nếu không còn box nào thì bỏ lượt hai, dùng luôn kết quả lượt một. CLIP chỉ là công cụ kiểm, không phải mô hình đếm thứ hai. Ở ví dụ bowls, ba mép đĩa vẫn qua ngưỡng, nên P chọn giống hệt B2.}
+\end{frame}
+
+\begin{frame}{Cải tiến F: lọc box bằng điểm kết hợp CountGD++ và CLIP}
+\source{Query test t05\_1 (``blueberries''); bounds và threshold khóa trong \texttt{freeze\_v2\_20261111.json}}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\textbf{Bằng lời:} một box được giữ khi \emph{cả} CountGD++ khá chắc \emph{và} CLIP thấy crop giống tên class, tính trung bình hai điểm.\\[1.5mm]
+\textbf{Công thức:} $a_b$ = điểm CountGD++, $c_b$ = cosine CLIP, đưa về $[0,1]$ bằng bounds chọn trên dev:
+\[ F_b=0.5\,\tilde a_b+0.5\,\tilde c_b\ \ge\ \theta\ \Rightarrow\ \text{giữ box} \]
+{\scriptsize Mỗi cấu hình có bounds và $\theta$ \textbf{riêng}, chọn trên dev rồi khóa: \PF{} $\theta=0.604$; \BtwoF{} $\theta=0.623$; \Csix{} $\theta=0.427$.}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{center}\scriptsize
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+\# & $a$ & $c$ & $F$ & Quyết định & Vật thật\\
+\midrule
+1 & 0.911 & 0.251 & \textbf{0.753} & giữ & việt quất \textcolor{good}{\ding{51}}\\
+2 & 0.761 & 0.215 & 0.571 & bỏ & việt quất \textcolor{bad}{\ding{55}}\\
+3 & 0.888 & 0.274 & 0.793 & giữ & quả khác \textcolor{bad}{\ding{55}}\\
+4 & 0.727 & 0.218 & 0.554 & bỏ & không có vật \textcolor{good}{\ding{51}}\\
+\bottomrule
+\end{tabular}\\[1mm]
+{\scriptsize Ví dụ với \PF{} ($\theta=0.604$)}
+\end{center}
+{\small F bỏ được box không chứa vật, nhưng có thể bỏ nhầm vật đúng và giữ vật sai khi CLIP cũng nhầm.}
+\end{column}
+\end{columns}
+\note{[0:50] (Trí) Cải tiến F nhắm vào vấn đề một. Một box được giữ khi cả CountGD++ khá chắc và CLIP thấy crop giống tên class. Cụ thể, hai điểm được đưa về khoảng 0 đến 1, lấy trung bình, và so với ngưỡng theta. Mỗi cấu hình có ngưỡng riêng chọn trên dev: P cộng F là 0.604, C6 là 0.427. Ví dụ thật: box không chứa vật bị bỏ, nhưng một quả việt quất bị bỏ nhầm và một quả khác loại bị giữ nhầm.}
+\end{frame}
+
+\begin{frame}{Cấu hình chính \PF: lượt 1 $\to$ P $\to$ lượt 2 $\to$ F}
+\source{Cấu hình khóa trước test (freeze v2, 11/11): P($\tau$ 0.20, $M$ 5) + F($\theta$ 0.604)}
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 6mm]
+\node[sb=boxgray,text width=17mm] (i) {Ảnh +\\tên class};
+\node[sb=boxblue,text width=17mm,right=of i] (l1) {\textbf{Lượt 1}\\(= \Bzero)};
+\node[sb=boxyellow,text width=22mm,right=of l1] (p) {\textbf{P}: CLIP kiểm\\top-5 box ($\cos\ge 0.20$)};
+\node[sb=boxblue,text width=19mm,right=12mm of p,yshift=8mm] (l2) {\textbf{Lượt 2}\\tên class + mẫu};
+\node[sb=boxgray,text width=19mm,right=12mm of p,yshift=-8mm] (fb) {Dùng luôn\\box lượt 1};
+\node[sb=boxgreen,text width=18mm,right=12mm of l2,yshift=-8mm] (f) {\textbf{F}\\$\theta=0.604$};
+\node[sb=boxgray,text width=12mm,right=of f] (o) {\textbf{Số đếm}};
+\draw[sa] (i)--(l1); \draw[sa] (l1)--(p);
+\draw[sa] (p.east) -- node[lbl,above,sloped]{còn mẫu} (l2.west);
+\draw[sa] (p.east) -- node[lbl,below,sloped]{không còn} (fb.west);
+\draw[sa] (l2.east)--(f.west); \draw[sa] (fb.east)--(f.west); \draw[sa] (f)--(o);
+\end{tikzpicture}}
+\end{center}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}\small
+\item P sửa \textbf{đầu vào} của lượt 2 (VĐ2); F lọc \textbf{đầu ra} (VĐ1)
+\item Nhánh ``không còn mẫu'': không chạy lượt 2, vẫn lọc box lượt 1 bằng F với cùng $\theta=0.604$
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Vai trò}
+\small \textbf{Cấu hình chính}: luật chọn D9 chọn nó trên dev, rồi khóa toàn bộ tham số trước khi chạy test. Kết quả chính của đồ án là của cấu hình này.
+\end{block}
+\end{column}
+\end{columns}
+\note{[0:40] (Trí) Cấu hình chính là P cộng F. Chạy lượt một, P kiểm năm box đầu bằng CLIP. Nếu còn mẫu thì chạy lượt hai với các mẫu đó; nếu không còn thì bỏ lượt hai và dùng luôn box lượt một. Cuối cùng F lọc box với ngưỡng 0.604. Cấu hình này được chọn trên dev và khóa trước khi chạy test.}
+\end{frame}
+
+\begin{frame}{Đối chứng \Csix{} = \Bzero{} + F: lọc ngay sau lượt 1, không có lượt 2}
+\source{Đối chứng khai báo trước trong freeze v2; bounds và threshold riêng chọn trên dev}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 9mm]
+\node[sb=boxgray,text width=19mm] (i) {Ảnh +\\tên class};
+\node[sb=boxblue,text width=19mm,right=of i] (l1) {\textbf{Lượt 1}\\(= \Bzero)};
+\node[sb=boxgreen,text width=22mm,right=of l1] (f) {\textbf{F}\\$\theta=0.427$ (riêng)};
+\node[sb=boxgray,text width=14mm,right=of f] (o) {\textbf{Số đếm}};
+\draw[sa] (i)--(l1); \draw[sa] (l1)--(f); \draw[sa] (f)--(o);
+\node[lbl,below=1.5mm of f,text=bad] {không P, không lượt 2};
+\end{tikzpicture}
+\end{center}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}\small
+\item Lấy box lượt 1 $\to$ chấm và lọc bằng F $\to$ đếm box còn lại
+\item F dùng bounds và $\theta$ \textbf{riêng của \Csix} ($\theta=0.427$), không dùng $\theta=0.604$ của \PF
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Vì sao cần đối chứng này}
+\small Trả lời câu hỏi: \emph{chỉ lọc box ngay sau lượt 1, bỏ hẳn lượt 2, có đủ không?} Được khai báo trước là đối chứng; \textbf{không đổi thành cấu hình chính} sau khi xem test.
+\end{block}
+\end{column}
+\end{columns}
+\note{[0:35] (Trí) C6 là đối chứng bắt buộc: lấy box của lượt một, lọc bằng F rồi đếm, không có P và không chạy lượt hai. F của C6 có ngưỡng riêng 0.427, chọn trên dev cho chính cấu hình này. C6 trả lời câu hỏi: chỉ lọc ngay sau lượt một có đủ không. Nó được khai báo trước là đối chứng, nên dù kết quả test thế nào cũng không đổi thành cấu hình chính.}
+\end{frame}
+
+\begin{frame}{So sánh các cấu hình: mỗi cấu hình trả lời một câu hỏi}
+\small\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l c c c l >{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+\toprule
+Cấu hình & Số lượt & P & F ($\theta$) & Vai trò & Câu hỏi được trả lời\\
+\midrule
+\Bzero & 1 & -- & -- & mốc chính & CountGD++ gốc một lượt đếm thế nào?\\
+\Btwo & 2 & -- & -- & đối chứng & Lượt 2 gốc giúp hay hại?\\
+\textbf{\PF} & 2 (1 nếu hết mẫu) & \ding{51} & \ding{51} (0.604) & \textbf{chính, đã khóa} & Cải tiến có tốt hơn \Bzero{} không?\\
+\BtwoF & 2 & -- & \ding{51} (0.623) & đối chứng & P có đóng góp \emph{thêm} ngoài F không?\\
+\Csix & 1 & -- & \ding{51} (0.427) & đối chứng & Chỉ lọc sau lượt 1, bỏ lượt 2 thì sao?\\
+\bottomrule
+\end{tabular}
+\takeaway{\BtwoF{} và \PF{} chỉ khác nhau ở bước P, nên so hai cấu hình này cho biết P có đóng góp thêm hay không.}
+\note{[0:40] (Trí) Bảng này tóm tắt năm cấu hình. B0 và B2 là CountGD++ gốc một lượt và hai lượt. P cộng F là cấu hình chính đã khóa. B2 cộng F giống P cộng F nhưng không có P, nên so hai cái này cho biết P có đóng góp thêm không. C6 là lọc ngay sau lượt một. Mỗi cấu hình có ngưỡng F riêng, ghi trong ngoặc. Chuyển: Triệu so sánh với các phương pháp khác.}
+\end{frame}
+
+\begin{frame}{Điểm khác biệt so với các phương pháp gần}
+\source{Huang và cs., CVPR 2024 (PseCo); Zhu và cs., ECCV 2024 (VA-Count); Pelhan và cs., CVPR 2024 (DAVE, mục 3.2--3.4)}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.10\textwidth}@{}}
+\toprule
+\normalfont\bfseries Cách & \textbf{Lấy exemplar / vật ứng viên} & \textbf{Loại vật sai bằng gì} & \textbf{Huấn luyện thêm?}\\
+\midrule
+CountGD++ gốc & Tự lấy top-3 box làm pseudo-exemplar & Không kiểm class của exemplar; giữ box theo ngưỡng điểm & --\\
+PseCo & SAM đề xuất mask cho mọi vật & Classifier dựa trên CLIP, được distill & có\\
+VA-Count & Mô-đun vision-language tìm exemplar tiềm năng & Mô-đun học tương phản tách exemplar tốt / kém & có\\
+DAVE & Detect với độ phủ cao & Phân cụm đặc trưng; bản text dùng CLIP loại theo \emph{cụm} box & có\\
+\midrule
+\textbf{Đồ án} & \textbf{P}: CLIP kiểm top-$M$ box trước khi làm pseudo-exemplar & \textbf{F}: CLIP + điểm CountGD++ quyết định cho \textbf{từng box} & \textbf{không}\\
+\bottomrule
+\end{tabularx}
+\vspace{1.5mm}
+\begin{itemize}\scriptsize
+\item \textbf{Khác ở cách làm:} gắn vào bước suy luận của CountGD++ có sẵn, không huấn luyện, không đổi kiến trúc; kiểm từng box thay vì từng cụm; đo thêm shared box X/Y và absent query trên ảnh nhiều class
+\item \textcolor{bad}{\textbf{Chưa so trực tiếp}} PseCo, VA-Count, DAVE trên cùng dữ liệu $\Rightarrow$ \textbf{không khẳng định tốt hơn}; mốc so sánh số là CountGD++ \Bzero{} và \Btwo
+\end{itemize}
+\note{[0:35] (Triệu) Đây là điểm khác biệt so với các phương pháp gần. CountGD++ gốc lấy ba box điểm cao nhất làm mẫu và không kiểm class. PseCo, VA-Count, DAVE đều có bước tìm hoặc kiểm vật ứng viên nhưng phải huấn luyện thêm; DAVE bản text loại theo từng cụm box. Cách của nhóm không huấn luyện, gắn vào bước suy luận, và F quyết định cho từng box. Nhóm chưa chạy ba phương pháp kia trên cùng dữ liệu nên không nói là tốt hơn.}
+\end{frame}
+
+% ================================================================ 4
+\section{Thực nghiệm}
+\subsection{Dataset}
+
+\begin{frame}{4.1 Dataset chính MUCCA: ảnh thật, nhãn điểm theo từng class}
+\source{MUCCA 1.0, Zenodo 19231375, CC-BY-4.0 (Pacini và cs., 2026); thống kê tính từ \texttt{annotations.json}}
+\begin{columns}[T]
+\begin{column}{0.40\textwidth}
+\centering
+\includegraphics[width=\linewidth]{m_gt_mcac12.png}\\[0.5mm]
+{\scriptsize Nhãn GT của ảnh mcac\_12: mỗi vật một chấm, có class.\\
+\textcolor[HTML]{1E5AC8}{$\bullet$} plates 16 \quad \textcolor[HTML]{149646}{$\bullet$} bowls 3 \quad \textcolor[HTML]{F58200}{$\bullet$} cups 2, glasses 2}
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{itemize}\small
+\item \textbf{200 ảnh thật}, \textbf{45 class}; mỗi ảnh có \textbf{2--7 class} (trung vị 2); tổng 12.265 điểm nhãn
+\item Nhãn là \textbf{một điểm cho mỗi vật, kèm class}, nên đếm được GT cho \emph{từng} class trong cùng ảnh
+\item \textbf{Phù hợp bài toán}: vì nhiều class cùng có nhãn, hỏi được cả X, Y và một Z vắng mặt trên cùng ảnh
+\end{itemize}
+\vspace{1mm}
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Query & Loại & GT & Đơn vị đánh giá\\
+\midrule
+(mcac\_12, ``plates'') & present & 16 & 1 query\\
+(mcac\_12, ``bowls'') & present & 3 & 1 query\\
+(mcac\_12, ``spoons'') & absent & 0 & 1 query\\
+\bottomrule
+\end{tabular}\\[0.5mm]
+{\scriptsize 1 ảnh $\to$ 3 query; sai số được tính cho từng query.}
+\end{column}
+\end{columns}
+\note{[0:50] (Triệu) Dataset chính là MUCCA: 200 ảnh thật, 45 class, mỗi ảnh có từ 2 đến 7 class. Nhãn là một chấm cho mỗi vật, kèm class, nên đếm được GT riêng cho từng class trong cùng ảnh. Ví dụ ảnh này có 16 đĩa, 3 bát, 2 cốc, 2 ly. Từ một ảnh nhóm tạo ba query: plates GT 16, bowls GT 3, và spoons vắng mặt GT 0. Đơn vị đánh giá là query, không phải ảnh.}
+\end{frame}
+
+\begin{frame}{4.1 Chia MUCCA thành bốn tập không trùng ảnh}
+\source{Script \texttt{select\_dev\_test\_v2.py} (seed 331); \texttt{dev\_test\_v2/selection\_meta.json}; \texttt{test/manifest.csv}}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Tập & Dùng để & Ảnh & Query\\
+\midrule
+Pilot & tìm lỗi, làm bản v1 & 5 & 15\\
+p4\_unseen\_v1 & kiểm v1, blind review & 10 & 30\\
+\textbf{dev v2} & \textbf{chọn cấu hình} & \textbf{20} & \textbf{60}\\
+\textbf{test v2} & \textbf{đo, chạy một lần} & \textbf{40} & \textbf{119}$^{*}$\\
+\bottomrule
+\end{tabular}\\[1mm]
+\raggedright{\scriptsize $^{*}$Test có 120 query (80 present, 40 absent). Query t37\_1 ``pens'' bị đánh dấu \texttt{uncertain} và loại \emph{trước khi chạy}, vì MUCCA gán nhầm class (vật thật là bút chì). Còn 119 = 79 present + 40 absent.}
+\end{column}
+\begin{column}{0.40\textwidth}
+\begin{itemize}\scriptsize
+\item Rút bằng script theo luật cố định, chỉ đọc nhãn, không nhìn output mô hình
+\item Mỗi class được hỏi có 3--40 vật, để người kiểm đếm bằng mắt được
+\item Test: \textbf{13 ảnh cặp khác hẳn} (vd người--xe) + \textbf{27 ảnh cặp dễ nhầm} (vd đĩa--bát)
+\item Người kiểm từng ảnh (Trí: dev, Triệu: test), rồi khóa bằng SHA-256
+\end{itemize}
+\end{column}
+\end{columns}
+\note{[0:45] (Triệu) Nhóm chia MUCCA thành bốn tập không trùng ảnh: pilot và p4 dùng để tìm lỗi, dev dùng để chọn cấu hình, test chỉ chạy một lần để đo. Dev có 20 ảnh, 60 query; test 40 ảnh, 120 query, trong đó một query bị loại trước khi chạy vì MUCCA gán nhầm class, nên còn 119. Em kiểm từng ảnh test, Trí kiểm dev, rồi khóa bằng hash.}
+\end{frame}
+
+\begin{frame}{4.1 Các lần đánh giá: không trộn số khác điều kiện}
+\source{\texttt{BENCHMARK\_FSCD147.md}; \texttt{KHAI\_BAO\_TRUOC\_FSC147\_20261120.md}; \texttt{dev\_test\_v2/selection\_meta.json}}
+\scriptsize\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l l r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Lần đánh giá & Nguồn ảnh & Ảnh / query & Mục đích & Điều kiện\\
+\midrule
+Tái lập benchmark & FSCD-147 test & 1.190 / 1.190 & Kiểm môi trường: MAE 8.34 so với 8.39 của bài báo & Cấu hình t+p+s của bài báo (có crop, exemplar GPT-5)\\
+\textbf{Kết quả chính} & MUCCA dev, test & 20 / 60; 40 / 119 & Chọn cấu hình; đo một lần & Chỉ text prompt, cấu hình khóa\\
+Khảo sát phạm vi & FSC-147 test & 300 / 300 & Ảnh một class: cải tiến còn giúp không? & Rút ngẫu nhiên seed 331; không crop, không exemplar GPT-5\\
+\bottomrule
+\end{tabularx}
+\vspace{2mm}
+\begin{alertblock}{FSCD-147 và FSC-147 không phải hai nguồn ảnh độc lập}
+\small FSCD-147 là FSC-147 có thêm box: cùng ảnh, cùng split test. 300 ảnh khảo sát là tập con của 1.190 ảnh, chạy ở điều kiện khác, nên \textbf{không so trực tiếp} 8.34 với số của khảo sát.
+\end{alertblock}
+\note{[0:30] (Triệu) Bảng này tách ba lần đánh giá. Tái lập benchmark 1.190 ảnh chỉ để kiểm môi trường, được 8.34 so với 8.39. Kết quả chính là trên MUCCA. Khảo sát 300 ảnh FSC-147 dùng điều kiện khác. FSCD-147 và FSC-147 là cùng ảnh, nên không coi là hai nguồn độc lập, và không so trực tiếp các con số.}
+\end{frame}
+
+\subsection{Độ đo}
+
+\begin{frame}{4.2 Độ đo sai số đếm: MAE và RMSE}
+\source{Ví dụ thật: ảnh mcac\_12, số đếm của \Btwo{} lấy từ dự đoán test đã lưu}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{MAE (chỉ số chính):} trung bình mỗi query sai bao nhiêu vật. Nhỏ hơn là tốt hơn.\\[1mm]
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Query (\Btwo) & GT & Dự đoán & $|$sai$|$\\
+\midrule
+plates & 16 & 36 & 20\\
+bowls & 3 & 36 & 33\\
+spoons (absent) & 0 & 34 & 34\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\MAE = (20+33+34)/3 = \mathbf{29.0}$ vật mỗi query\\[1mm]
+{\small Công thức: $\MAE=\frac{1}{|Q|}\sum_{q}|\hat n_q-n_q|$, với $|Q|$ là số query}
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{RMSE:} bình phương sai số trước khi lấy trung bình, nên \textbf{phạt nặng các query sai rất nhiều}.\\[1mm]
+\begin{block}{Hai mô hình cùng MAE \minhhoa}
+\small
+\begin{tabular}{@{}lccc@{}}
+Sai số 3 query & MAE & RMSE\\
+\midrule
+A: 2, 2, 2 & 2.0 & 2.0\\
+B: 0, 0, 6 & 2.0 & \alert{3.46}\\
+\end{tabular}\\[1mm]
+B có một query sai lớn nên RMSE cao hơn.
+\end{block}
+{\small Công thức: $\RMSE=\sqrt{\frac{1}{|Q|}\sum_q(\hat n_q-n_q)^2}$}
+\end{column}
+\end{columns}
+\note{[0:55] (Triệu) MAE là chỉ số chính: trung bình mỗi query sai bao nhiêu vật. Ví dụ thật ở ảnh bát đĩa với B2: plates sai 20, bowls sai 33, spoons vắng mặt mà đếm 34 nên sai 34; trung bình là 29 vật mỗi query. RMSE bình phương sai số trước khi lấy trung bình, nên phạt nặng query sai rất nhiều. Ví dụ minh họa, số tự dựng: hai mô hình cùng MAE bằng 2, nhưng mô hình B có một query sai 6 nên RMSE là 3.46.}
+\end{frame}
+
+\begin{frame}{4.2 Độ đo cho absent query, present query và việc đổi box}
+\source{Số đếm từ \texttt{result.json} của lần test 11/11; shared box tính trên box đã lưu}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\begin{block}{$\FPRabs$: báo nhầm khi class vắng mặt}
+\small $\FPRabs = \dfrac{\#\,\text{absent query có } \hat n>0}{\#\,\text{absent query}}$\\[1mm]
+Mẫu số là \textbf{40 absent query} của test. Ví dụ \Bzero: 10 query vẫn đếm ra số $\Rightarrow$ 10/40 = \textbf{25\%}.
+\end{block}
+\begin{block}{MAE toàn tập và MAE present}
+\small \textbf{MAE toàn tập}: trên cả 119 query (absent có GT = 0).\\
+\textbf{MAE present}: chỉ trên 79 present query, đo riêng (Y1).
+\end{block}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{block}{Shared box X/Y (đo Y3)}
+\small Tỉ lệ box của query X có box trùng (IoU $\ge 0.5$) ở query Y, và ngược lại. Ví dụ ``plates'' và ``bowls'' ở mcac\_12: 36/36 box trùng.\\[0.5mm]
+{\scriptsize Chỉ đo ``đổi query thì box có đổi không''; \textbf{không phải} độ chính xác định vị.}
+\end{block}
+\begin{block}{Khoảng tin cậy 95\% (bootstrap theo ảnh)}
+\small Lấy mẫu lại \textbf{ảnh} 5000 lần, tính chênh lệch MAE giữa hai cách. CI không chứa 0 $\Rightarrow$ chênh lệch đáng tin. CI chứa 0 $\Rightarrow$ \textbf{chưa đủ bằng chứng}, không chứng minh hai cách bằng nhau.
+\end{block}
+\end{column}
+\end{columns}
+\note{[0:50] (Triệu) FPR absent là tỉ lệ absent query mà mô hình vẫn đếm ra số; mẫu số là 40 absent query. Ví dụ B0 có 10 trên 40, tức 25 phần trăm. MAE toàn tập tính trên cả 119 query, còn MAE present chỉ trên 79 query có mặt. Shared box đo việc đổi query thì box có đổi không, không phải độ chính xác định vị. Khoảng tin cậy lấy mẫu lại theo ảnh vì ba query cùng ảnh không độc lập; CI chứa 0 chỉ có nghĩa là chưa đủ bằng chứng, không phải hai cách bằng nhau.}
+\end{frame}
+
+\subsection{Kết quả các phương pháp}
+
+\begin{frame}{4.3 Giao thức ``chọn trước, xem sau''}
+\source{Luật D9 trong \texttt{reports/KE\_HOACH\_TIEP\_THEO\_20261105.md}; cấu hình khóa \texttt{freeze\_v2\_20261111.json}}
+\begin{center}
+\begin{tikzpicture}[node distance=3mm]
+\node[sb=boxgray,text width=20mm] (d) {Dữ liệu được\\người kiểm, khóa};
+\node[sb=boxyellow,text width=20mm,right=of d] (r) {Viết trước\\luật chọn \textbf{D9}};
+\node[sb=boxblue,text width=20mm,right=of r] (dv) {Chọn trên dev,\\\textbf{khóa} cấu hình};
+\node[sb=boxgreen,text width=20mm,right=of dv] (t) {Chạy test\\\textbf{một lần}};
+\node[sb=boxgray,text width=20mm,right=of t] (c) {Kiểm hash, tính lại\\từ output thô};
+\draw[sa] (d)--(r); \draw[sa] (r)--(dv); \draw[sa] (dv)--(t); \draw[sa] (t)--(c);
+\end{tikzpicture}
+\end{center}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Luật D9 (viết trước khi chạy dev)}
+\small Chọn cấu hình có MAE dev nhỏ nhất, \emph{với điều kiện} MAE present và $\FPRabs$ không kém \Bzero. Kết quả: \PF{} (MAE dev 3.53, lạc quan vì ngưỡng chọn trên dev).
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Vì sao chặt như vậy}
+\small Dữ liệu ít, tham số nhiều ($\tau$, $M$, bounds, $\theta$): dễ chọn trúng cấu hình ``hợp may'' với tập đang nhìn. Khóa trước thì số test mới là ước lượng không thiên lệch.
+\end{block}
+\end{column}
+\end{columns}
+\note{[0:35] (Triệu) Trước khi xem kết quả: nhóm làm theo kiểu chọn trước, xem sau. Luật chọn D9 viết trước khi chạy dev; trên dev nó chọn P cộng F. Toàn bộ tham số được khóa, rồi em chạy test đúng một lần trên Kaggle; sau đó kiểm hash và tính lại số đếm từ output thô, khớp hoàn toàn.}
+\end{frame}
+
+\begin{frame}{4.3 Kết quả chính trên test MUCCA}
+\source{Test v2: 40 ảnh, 119 query (79 present, 40 absent); một lần chạy Kaggle T4; \texttt{result.json}}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Cấu hình & Mô tả ngắn & MAE $\downarrow$ & MAE present $\downarrow$ & $\FPRabs$ $\downarrow$\\
+\midrule
+\Bzero & CountGD++ một lượt & 7.71 & 8.32 & 25\% (10/40)\\
+\Btwo & CountGD++ hai lượt gốc & \alert{9.61} & 10.24 & 25\% (10/40)\\
+\textbf{\PF} & \textbf{cấu hình chính, đã khóa} & \textbf{5.82} & \textbf{6.84} & \textbf{22.5\% (9/40)}\\
+\BtwoF & đối chứng: không có P & 5.70 & 6.81 & 25\% (10/40)\\
+\Csix & đối chứng: \Bzero{} + F, bỏ lượt 2 & 4.63 & 6.48 & 10\% (4/40)\\
+\bottomrule
+\end{tabular}
+\takeaway{Cấu hình chính giảm MAE từ 7.71 xuống 5.82 (khoảng 24\%) so với CountGD++ một lượt; lượt 2 gốc thì làm kém đi.}
+\note{[0:55] (Triệu) Đây là kết quả của lần chạy test duy nhất. CountGD++ một lượt có MAE 7.71, tức trung bình sai gần 8 vật mỗi query, và báo nhầm 10 trên 40 absent query. Hai lượt gốc còn tệ hơn: 9.61. Cấu hình chính P cộng F còn 5.82, giảm khoảng 24 phần trăm, và báo nhầm 9 trên 40. Hai dòng dưới là đối chứng khai báo trước: B2 cộng F 5.70, C6 4.63 và chỉ báo nhầm 4 trên 40.}
+\end{frame}
+
+\begin{frame}{4.3 Chênh lệch nào đủ bằng chứng?}
+\source{CI 95\% bootstrap theo ảnh (5000 lần, seed 331); $\Delta$ = MAE cách thứ nhất $-$ MAE cách thứ hai}
+\begin{columns}[c]
+\begin{column}{0.40\textwidth}
+\includegraphics[width=\linewidth]{fig_results_test.png}
+\end{column}
+\begin{column}{0.58\textwidth}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l r l >{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+So sánh & $\Delta$ MAE & CI 95\% & Đọc\\
+\midrule
+\PF{} $-$ \Bzero & $\mathbf{-1.88}$ & [$-3.66$, $-0.44$] & \textcolor{good}{\textbf{đủ bằng chứng}}: \PF{} tốt hơn\\
+\Btwo{} $-$ \Bzero & $+1.90$ & [$+0.81$, $+3.03$] & đủ bằng chứng: lượt 2 làm kém\\
+\Csix{} $-$ \PF & $-1.19$ & [$-3.32$, $+0.24$] & \Csix{} thấp hơn quan sát, \textbf{chưa đủ bằng chứng}\\
+\BtwoF{} $-$ \PF & $-0.13$ & [$-0.41$, $+0.18$] & \textbf{chưa thấy} P đóng góp thêm\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\begin{enumerate}\scriptsize
+\item \PF{} cải thiện so với \Bzero{} (so sánh chính, khai báo trước)
+\item \Csix{} có MAE quan sát thấp nhất nhưng CI chứa 0: chưa đủ bằng chứng hơn \PF; vẫn là đối chứng
+\item Chưa thấy lợi ích thêm rõ ràng của P so với \BtwoF; CI chứa 0 \textbf{không} chứng minh P vô ích
+\end{enumerate}
+\note{[0:50] (Triệu) Bảng này cho biết chênh lệch nào đáng tin. P cộng F so với B0 giảm 1.88, CI không chứa 0, nên đủ bằng chứng. Lượt hai gốc làm kém hơn B0, cũng đủ bằng chứng. C6 thấp hơn P cộng F khoảng 1.19 nhưng CI chứa 0, nên chưa đủ bằng chứng là tốt hơn. B2 cộng F gần như bằng P cộng F, CI chứa 0: chưa thấy P đóng góp thêm, nhưng cũng không chứng minh P vô ích.}
+\end{frame}
+
+\begin{frame}{4.3 Vì sao có kết quả này: F giảm đếm thừa, P hiếm khi đổi mẫu}
+\source{Phân tích post-hoc trên test (\texttt{PHAN\_TICH\_HAU\_KIEM\_TEST\_20261111.md}); không dùng để chọn hay đổi phương pháp}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{P hiếm khi đổi pseudo-exemplar}
+\small
+\begin{itemize}
+\item Ở \bignum{108/120} query, P chọn đúng bộ pseudo-exemplar như \Btwo
+\item $\tau=0.20$ khá thấp: ba box đầu thường đều qua (như ví dụ ``bowls'')
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{F đổi đếm thừa thành đếm thiếu}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+79 present query & Tổng thừa & Tổng thiếu\\
+\midrule
+\Bzero & $+580$ & $-77$\\
+\Btwo & $+751$ & $-58$\\
+\PF & $+243$ & \alert{$-297$}\\
+\bottomrule
+\end{tabular}\\[1mm]
+\raggedright\scriptsize F bỏ những box mô hình không chắc, trong đó có cả vật đúng.
+\end{block}
+\end{column}
+\end{columns}
+\takeaway{Phần cải thiện quan sát được gắn với F; F đổi một phần lỗi đếm thừa thành đếm thiếu.}
+\note{[0:45] (Triệu) Phân tích sau test giải thích kết quả. P gần như luôn chọn lại đúng bộ mẫu cũ, 108 trên 120 query, vì ngưỡng 0.20 khá thấp. Còn F giảm mạnh tổng đếm thừa từ 580 xuống 243, nhưng đếm thiếu tăng từ 77 lên 297, vì F bỏ cả một số vật đúng. Chuyển: Trí cho thầy xem demo.}
+\end{frame}
+
+\subsection{Demo và thực nghiệm khác tài liệu tham khảo}
+
+\begin{frame}{4.4 Demo: chạy CountGD++ thật trên ảnh mới}
+\source{\texttt{demo/live/}: Gradio + CountGD++; ảnh chụp từ lần kiểm chức năng trên CPU, ảnh Wikimedia Commons}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\centering
+\includegraphics[width=0.92\linewidth]{demo_live_cpu_sheep.png}\\[-0.5mm]
+{\tiny Kiểm trên CPU, ``sheep, dogs'': \Btwo{} dùng chung 10/10 box}
+\end{column}
+\begin{column}{0.55\textwidth}
+\begin{block}{Cách dùng}
+\scriptsize Dán ảnh (Ctrl+V) $\to$ nhập tên class, vd ``bowls, plates'' $\to$ \textbf{Chạy}. Với từng tên class, app hiện box và số đếm của \Bzero, \Btwo, \PF, \Csix{} cạnh nhau, kèm bảng shared box X/Y.
+\end{block}
+\begin{itemize}\scriptsize
+\item Dùng đúng cấu hình đã khóa: cùng checkpoint; P($\tau$ 0.20, $M$ 5); F với ngưỡng riêng (\PF{} 0.604, \Csix{} 0.427)
+\item Đã kiểm trên CPU: 3 query test cho số đếm cả bốn cách trùng kết quả chính thức
+\item Bản chạy trên GPU Kaggle T4 đã chuẩn bị, \textbf{chưa chạy thử trên GPU}
+\item Ảnh mới không có GT $\Rightarrow$ không tính MAE, không đưa vào bảng kết quả
+\item Dự phòng khi mất mạng/GPU: app xem lại kết quả test đã lưu
+\end{itemize}
+\end{column}
+\end{columns}
+\note{[1:15] (Trí) Đây là demo chạy model thật trên ảnh mới. Em dán một ảnh, nhập hai tên class, ví dụ bowls và plates, rồi bấm chạy. App dùng đúng cấu hình đã khóa và trả kết quả của bốn cách cạnh nhau, kèm bảng shared box. Ảnh mới không có GT nên không tính MAE. Lưu ý trung thực: bản này mới được kiểm trên CPU; bản GPU trên Kaggle đã chuẩn bị nhưng cần chạy thử trước buổi báo cáo. Nếu mất mạng, nhóm dùng app xem lại kết quả test đã lưu. Chuyển: Triệu trình bày thực nghiệm khác so với tài liệu tham khảo.}
+\end{frame}
+
+\begin{frame}{4.4 Thực nghiệm khác tài liệu tham khảo: kiểm phạm vi trên 300 ảnh FSC-147}
+\source{Pre-registered 20/11; một lần chạy Kaggle T4; không crop, không exemplar GPT-5; kiểm độc lập PASS}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Khác bài báo gốc:} bài báo đo MAE trên ảnh một class. Nhóm đo thêm shared box X/Y và absent query khó trên ảnh nhiều class (MUCCA), và kiểm cải tiến có còn giúp ở ảnh một class không.\\[1.5mm]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+300 ảnh FSC-147 & MAE $\downarrow$ & $\le$40 vật & $>$40 vật\\
+\midrule
+\Bzero & 13.88 & 3.95 & 25.69\\
+\Btwo & \textbf{13.32} & \textbf{3.44} & \textbf{25.09}\\
+\PF & 18.01 & 3.50 & \alert{35.28}\\
+\Csix & 25.11 & 5.34 & \alert{48.64}\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}\small
+\item \Bzero{} $-$ \Btwo: $+0.55$ [$-3.00$, $+4.30$] $\Rightarrow$ ảnh một class: giữ hay bỏ lượt 2 \emph{chưa khác nhau rõ}
+\item \PF{} $-$ \Btwo: \alert{$+4.69$} [$+2.25$, $+7.50$] $\Rightarrow$ cấu hình của nhóm \textbf{kém hơn}
+\item Kém chủ yếu ở ảnh trên 40 vật, do \textbf{đếm thiếu} (thiếu 4416 vật so với 1910 của \Btwo)
+\item Có thể do ngưỡng F chọn trên ảnh 3--40 vật; chưa tách được ảnh hưởng của mật độ với khác biệt dataset
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Kết quả bất lợi: cải tiến mới được kiểm cho ảnh nhiều class, ít đến vừa vật; trên ảnh một class, đông vật, nó kém CountGD++ gốc.}
+\note{[0:50] (Triệu) Thực nghiệm khác tài liệu tham khảo: bài báo gốc đo MAE trên ảnh một class; nhóm đo thêm việc đổi box và absent query trên ảnh nhiều class, và kiểm thêm trên 300 ảnh FSC-147 một class. Kết quả bất lợi: ở đây giữ hay bỏ lượt hai chưa khác nhau rõ, còn cấu hình của nhóm kém hơn B2 4.69, chủ yếu ở ảnh trên 40 vật vì đếm thiếu. Có thể do ngưỡng F chọn trên ảnh ít vật, nhưng chưa tách được nguyên nhân.}
+\end{frame}
+
+% ================================================================ 5
+\section{Nhận xét và kết luận}
+
+\begin{frame}{Nhận xét của nhóm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Điều rút ra}
+\begin{itemize}\small
+\item Trên ảnh nhiều class, CountGD++ đếm lẫn class: đổi query nhưng phần lớn box giữ nguyên
+\item Lượt 2 tự chọn mẫu làm lỗi nặng thêm khi mẫu rơi vào vật khác class
+\item Lọc box bằng CLIP ở bước suy luận giảm được sai số mà không cần huấn luyện; cái giá là đếm thiếu nhiều hơn
+\item Bài học chọn cấu hình: \Csix{} chỉ hạng 7/15 họ trên dev nhưng có MAE test thấp nhất; chênh lệch nằm trong sai số, nên nhóm \textbf{giữ} kết quả chính đã khóa
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Điều chưa trả lời được}
+\begin{itemize}\small
+\item Bài X/Y \textbf{chưa giải xong}: MAE present 6.84 khi mỗi query trung bình 12.4 vật; \PF{} vẫn còn 59\% shared box
+\item Test chỉ 40 ảnh, 13 ảnh cặp khác hẳn; kết quả chính chỉ trên MUCCA
+\item CLIP yếu với crop nhỏ và class gần giống nhau (cừu/dê--chó, chồng đĩa--bát)
+\item Phép $\max$ chỉ giải thích một phần lỗi lượt 2; phần còn lại chưa kiểm
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Không gọi đây là SOTA: cải thiện có phạm vi, có điều kiện, và kèm xu hướng đếm thiếu.}
+\note{[0:50] (Triệu) Nhận xét của nhóm. Điều rút ra: CountGD++ đếm lẫn class trên ảnh nhiều class; lượt hai làm lỗi nặng thêm; lọc bằng CLIP giảm sai số nhưng đếm thiếu nhiều hơn. Bài học chọn cấu hình: C6 xếp hạng thấp trên dev nhưng tốt nhất trên test; vì chênh lệch nằm trong sai số, nhóm giữ kết quả chính đã khóa. Điều chưa trả lời: bài X/Y chưa giải xong, mẫu còn nhỏ, CLIP yếu với class gần giống. Chuyển: Trí kết luận.}
+\end{frame}
+
+\begin{frame}{Kết luận: vấn đề, cải tiến và kết quả}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Vấn đề (RQ1) & Cải tiến (RQ2) & Kết quả (RQ3, test khóa trước)\\
+\midrule
+VĐ1. Đổi query, box gần như không đổi & \textbf{F}: CLIP kiểm từng box & \textcolor{good}{\ding{51}} \PF: MAE 7.71 $\to$ \textbf{5.82}, CI không chứa 0\\
+VĐ2. Pseudo-exemplar sai class & \textbf{P}: CLIP kiểm pseudo-exemplar & chưa thấy đóng góp thêm (108/120 query chọn như \Btwo)\\
+VĐ3. Lượt 2 làm lỗi nặng thêm & \textbf{T}: bỏ phép $\max$ (phép thử) & một phần: gỡ khoảng 21\% tác hại trên dev\\
+\midrule
+Phạm vi & FSC-147, 300 ảnh & \textcolor{bad}{\ding{55}} kém CountGD++ gốc ở ảnh đông vật ($+4.69$)\\
+\bottomrule
+\end{tabularx}
+\takeaway{Sửa ở bước suy luận giảm được lỗi đếm nhầm class trên ảnh nhiều class, nhưng bài X/Y mới giảm được một phần.}
+\note{[0:45] (Trí) Tóm lại: CountGD++ đếm lẫn class trên ảnh nhiều class, và lượt hai làm lỗi nặng thêm. Cấu hình chính có filter F dùng CLIP, không huấn luyện, giảm MAE từ 7.71 xuống 5.82 trên test khóa trước. Chưa thấy P đóng góp thêm; phép max chỉ giải thích một phần. Cải tiến mới được kiểm cho ảnh nhiều class, ít đến vừa vật.}
+\end{frame}
+
+\begin{frame}{Hướng phát triển}
+\begin{enumerate}
+\item \textbf{Chỉ phân xử những box bị X và Y tranh nhau} bằng CLIP; dùng verifier mạnh hơn (CLIP lớn hơn, crop có ngữ cảnh). Thử sơ bộ trên dev: shared box 61.6\% $\to$ 2.9\% nhưng MAE present 5.05 $\to$ 6.92
+\item \textbf{Ngưỡng F theo mật độ vật}, để tránh đếm thiếu ở ảnh đông
+\item \textbf{Kiểm \Csix} trên một tập mới, độc lập
+\item Kiểm phần lỗi lượt 2 chưa giải thích: so điểm theo text của cùng một box ở lượt 1 và lượt 2
+\end{enumerate}
+\vspace{2mm}
+{\small Mọi hướng trên cần một tập kiểm mới, vì tập test hiện tại đã được dùng một lần.}
+\note{[0:30] (Trí) Hướng tiếp theo: chỉ phân xử những box bị tranh chấp, đã thử sơ bộ trên dev nhưng đổi lại MAE kém hơn; ngưỡng theo mật độ; kiểm C6 trên dữ liệu mới. Tất cả cần một tập kiểm mới.}
+\end{frame}
+
+% ================================================================ Hỏi đáp
+\AtBeginSection{}
+\section{Hỏi đáp}
+\begin{frame}[c]
+\centering
+{\Large\bfseries\color{accent!80!black} Cảm ơn thầy và các bạn đã lắng nghe!}\\[3mm]
+{\large Hỏi đáp}\\[6mm]
+{\normalsize Mã nguồn, dữ liệu khóa và kết quả:}\\
+{\small\url{https://github.com/minhtridaoo/zero-shot-counting}}
+\note{Em cảm ơn thầy và các bạn. Nhóm xin nhận câu hỏi. Các slide dự phòng phía sau có bảng đầy đủ, ví dụ và phân tích phụ để trả lời.}
+\end{frame}
+
+% ================================================================ Backup
+\appendix
+\csfootline % metropolis tắt số trang sau \appendix; bật lại
+\section*{Slide dự phòng}
+
+\begin{frame}{Dự phòng · Kết quả test đầy đủ (có RMSE)}
+\source{\texttt{results/countgdpp/p1\_test\_kaggle\_t4\_20261111\_1430\_eval/result.json}}
+\small\centering
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Cách & MAE & RMSE & MAE present & $\FPRabs$ & $\Delta$ so với \Bzero{} [CI 95\%]\\
+\midrule
+\Bzero & 7.71 & 16.63 & 8.32 & 25\% & --\\
+\Btwo & 9.61 & 19.87 & 10.24 & 25\% & $+1.90$ [$+0.81$, $+3.03$]\\
+\textbf{\PF} & \textbf{5.82} & 12.11 & 6.84 & 22.5\% & $-1.88$ [$-3.66$, $-0.44$]\\
+\BtwoF & 5.70 & 11.85 & 6.81 & 25\% & $-2.01$ [$-3.94$, $-0.40$]\\
+\Csix & 4.63 & 9.63 & 6.48 & 10\% & $-3.08$ [$-6.62$, $-0.51$]\\
+\bottomrule
+\end{tabular}\\[3mm]
+\raggedright
+\begin{itemize}\small
+\item Độ nhạy D11 (thay GT bằng số người đếm): MAE đổi dưới 0.06, thứ tự không đổi
+\item So với \Btwo{} giảm 39\%: chỉ là con số mô tả, không nằm trong kiểm định khai báo trước
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dự phòng · Một ảnh, năm cấu hình (mcac\_12)}
+\source{Số đếm từ \texttt{result.json}, lần test 11/11}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cấu hình & ``plates'' (GT 16) & ``bowls'' (GT 3) & ``spoons'' (GT 0)\\
+\midrule
+\Bzero & 32 & 33 & 24\\
+\Btwo & 36 & 36 & 34\\
+\PF & \textbf{16} & 17 & 16\\
+\BtwoF & 16 & 16 & 13\\
+\Csix & 19 & 20 & \textbf{0}\\
+\bottomrule
+\end{tabular}\\[3mm]
+\raggedright\small Lọc giảm mạnh số đếm thừa; nhưng ``bowls'' vẫn còn 16--20 (chồng đĩa bị coi là bát). \Csix{} trả 0 cho ``spoons'' ở ảnh này.
+\end{frame}
+
+\begin{frame}{Dự phòng · Box đúng class, sai class và shared box}
+\source{Kiểm theo điểm nhãn MUCCA (79 present query); shared box trên 39 ảnh, CI 95\%}
+\centering\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Cách & Box giữ & Đúng class $\uparrow$ & Class khác $\downarrow$ & Không trúng $\downarrow$ & Shared box X/Y $\downarrow$\\
+\midrule
+\Bzero & 1481 & 60.4\% & 34.6\% & 5.1\% & 64\% [51, 75]\\
+\Btwo & 1671 & 56.6\% & 34.6\% & 8.8\% & 71\% [58, 81]\\
+\PF & 924 & 66.3\% & 32.7\% & 1.0\% & 59\% [40, 74]\\
+\Csix & 746 & 76.9\% & 21.3\% & 1.7\% & 24\% [11, 37]\\
+\bottomrule
+\end{tabular}\\[3mm]
+\raggedright\small Sau lượt 2, F chủ yếu bỏ box không chứa vật; vẫn khoảng 1/3 box là vật class khác. Kiểm ``box có chứa điểm nhãn'' khá dễ dãi, nên tỉ lệ đúng class là mức trên.
+\end{frame}
+
+\begin{frame}{Dự phòng · Theo loại cặp}
+\source{Phân tích post-hoc; nhóm cặp khác hẳn chỉ có 13 ảnh}
+\begin{columns}[c]
+\begin{column}{0.50\textwidth}
+\includegraphics[width=\linewidth]{fig_strata_errors.png}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\Delta$ MAE so với \Bzero & Khác hẳn (13) & Dễ nhầm (27)\\
+\midrule
+\Btwo & $+2.46$ [$+0.38$, $+4.74$] & $+1.63$ [$+0.39$, $+2.86$]\\
+\PF & $+0.51$ [$-0.72$, $+1.82$] & $\mathbf{-3.05}$ [$-5.43$, $-0.96$]\\
+\Csix & $+1.13$ [$-0.87$, $+3.51$] & $\mathbf{-5.13}$ [$-10.16$, $-1.60$]\\
+\bottomrule
+\end{tabular}\\[2mm]
+\raggedright Cải thiện chủ yếu ở cặp dễ nhầm; ở cặp khác hẳn (người--xe) chưa thấy khác biệt rõ.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng · Ví dụ thành công và lỗi còn sót}
+\source{Xanh: box trúng đúng class · đỏ: chỉ trúng class khác · xám: không trúng điểm nhãn nào}
+\centering
+\includegraphics[width=0.80\textwidth]{fig_example_t05_1_mcac_25.png}\\[-0.5mm]
+{\scriptsize\textcolor{good}{\textbf{Thành công}} ``blueberries'' (GT 7): \Bzero{} 36 · \Btwo{} 65 · \PF{} \textbf{8} · \Csix{} 9}\\[1mm]
+\includegraphics[width=0.80\textwidth]{fig_example_t01_2_mcac_12.png}\\[-0.5mm]
+{\scriptsize\textcolor{bad}{\textbf{Lỗi còn sót}} ``bowls'' (GT 3): chồng đĩa vẫn bị đếm là bát ở mọi cách (\PF{} 17, \Csix{} 20)}
+\end{frame}
+
+\begin{frame}{Dự phòng · Ví dụ thất bại: class gần giống nhau, và lọc quá tay}
+\centering
+\includegraphics[width=0.80\textwidth]{fig_example_t33_1_mcac_171.png}\\[-0.5mm]
+{\scriptsize\textcolor{bad}{\textbf{Nhầm class}} ``dogs'' (GT 4): đàn cừu (cùng vài con dê) bị đếm là chó ở mọi cách (66--101)}\\[1mm]
+\includegraphics[width=0.54\textwidth]{fig_example_t40_1_mcac_224.png}\\[-0.5mm]
+{\scriptsize\textcolor{bad}{\textbf{Lọc quá tay}} ``people'' (GT 31): không có box sai class, nhưng F bỏ cả người thật (\PF{} 13, \Csix{} 3)}
+\end{frame}
+
+\begin{frame}{Dự phòng · Thử gán mỗi box cho class giống nhất (chỉ dev)}
+\source{Pre-registered 22/11, không chạy trên test; dev đã dùng để chọn F nên kết quả chỉ là sơ bộ}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small Mỗi box được CLIP so với mọi class được hỏi trên ảnh (X, Y, Z); chỉ giữ box nếu giống class đang hỏi nhất. Không có tham số.\\[2mm]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Dev & \PF & + bước gán\\
+\midrule
+Shared box X/Y $\downarrow$ & 61.6\% & \textbf{2.9\%}\\
+Box đúng class $\uparrow$ & 70.2\% & 83.0\%\\
+MAE present $\downarrow$ & \textbf{5.05} & 6.92\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\small
+\item Shared box: $-0.587$ [$-0.735$, $-0.404$]
+\item MAE present: $+1.88$ [$-0.03$, $+3.73$]
+\item $\Rightarrow$ \textbf{đánh đổi}: CLIP bỏ nhầm khoảng 30\% vật đúng
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dự phòng · Kết quả dev và thứ hạng}
+\source{Dev v2: 20 ảnh, 60 query; khoảng 90 cấu hình}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cách & MAE & MAE present & $\FPRabs$\\
+\midrule
+\Bzero & 6.28 & 8.25 & 0.20\\
+\Btwo & 9.15 & 12.00 & 0.20\\
+\textbf{\PF} & \textbf{3.53} & 5.05 & 0.05\\
+\BtwoF & 3.73 & 5.15 & 0.20\\
+\Csix & 4.02 & 5.80 & 0.05\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cách & Dev & Test & Thay đổi\\
+\midrule
+\Bzero & 6.28 & 7.71 & $+1.42$\\
+\PF{} (thắng D9) & 3.53 & 5.82 & $+2.29$\\
+\BtwoF & 3.73 & 5.70 & $+1.96$\\
+\Csix & 4.02 & 4.63 & $+0.61$\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\small 7 họ cấu hình đứng đầu trên dev chỉ cách nhau 0.49 MAE, trong khi một CI điển hình rộng khoảng 2: 60 query dev không đủ để phân biệt các cách đứng đầu. Cấu hình thắng dev ``hụt'' nhiều nhất khi sang test.
+\end{frame}
+
+\begin{frame}{Dự phòng · Cải tiến v1, chi phí và tái lập}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{v1 trên 10 ảnh mới (p4\_unseen\_v1, 30 query)}\\[1mm]
+\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cách & MAE & MAE present & Đếm TB absent\\
+\midrule
+\Bzero & 6.77 & \textbf{5.70} & 8.9\\
+\Btwo & 13.00 & 12.95 & 13.1\\
+\Btwo{} + lọc điểm & 7.27 & 8.75 & 4.3\\
+\Btwo{} + lọc kết hợp & \textbf{5.53} & 7.80 & \textbf{1.0}\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{itemize}\scriptsize
+\item Kaggle T4: \Bzero{} khoảng 0.89 s/query; \Btwo, P khoảng 1.5 s/query; \Csix{} bỏ lượt 2 nên tiết kiệm khoảng 40\% thời gian CountGD++
+\item CLIP: chưa đo riêng từng cấu hình
+\item Dữ liệu dev/test \texttt{LOCKED} kèm SHA-256; freeze sha \texttt{64e89ef5\ldots}
+\item Kiểm A: lượt 1 của P trùng \Bzero; Kiểm C: \Btwo{} chạy lại trùng 60/60
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

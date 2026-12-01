@@ -1,5 +1,29 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 25/11/2026 (tối) — sửa slide theo phiếu chấm, bản 3 (Claude, theo prompt của Trí)
+
+**Bản dùng làm gốc:** `final/slides/main.tex` của commit `880e5fa` (main, origin). Đã đối chiếu: checkout chính chỉ khác 3 dòng đường dẫn kiểu web chưa commit (thư mục đích không tồn tại, `main.pdf` bị xóa); mirror Overleaf (54.866 byte) là bản cũ, **không dùng**. Sao lưu trước khi sửa: `quá khứ/snapshots/2026-11-25_slide_truoc_sua_theo_prompt_claude/` ở checkout chính (bản HEAD, bản local đường dẫn web, WORKLOG, BAT_DAU).
+
+**Nơi sửa:** worktree Claude, nhánh `claude/slide-rubric-20261125` (tạo từ `origin/main`). **Checkout chính chưa có thay đổi này.** Các ghi chú Codex chưa commit trong `WORKLOG.md` / `BAT_DAU_SESSION_MOI.md` của checkout chính vẫn nguyên, cần gộp khi đưa nhánh về.
+
+**Không chạy** model, evaluator, training hay thử nghiệm mới. Chỉ đọc dự đoán đã lưu để vẽ hình, biên dịch LaTeX, render PDF.
+
+**Đã làm:**
+- Sắp slide đúng phiếu chấm: 1 Lý do → 2 Phát biểu bài toán (+ hình minh họa) → 3 Phương pháp → 4 Thực nghiệm (4.1 Dataset, 4.2 Độ đo, 4.3 Kết quả, 4.4 Demo và thực nghiệm khác TLTK) → 5 Nhận xét, kết luận → Hỏi đáp → dự phòng. Bỏ slide Phân công.
+- Baseline trước cải tiến: slide B0 và slide B2 riêng, có ảnh thật (B0 33 box; 3 pseudo-exemplar là mép đĩa; B2 36 box). Bỏ công thức điểm token khỏi slide baseline.
+- P và F: câu dễ hiểu trước công thức; nhánh fallback của P theo `run_b2_verified_pseudo.py` (không còn mẫu → dùng box lượt 1, vẫn lọc F). Slide riêng cho P+F (sơ đồ có nhánh) và C6 (θ riêng 0.427). Bảng 5 cấu hình (số lượt, P, F(θ), vai trò, câu hỏi trả lời); B2+F dùng để tách P. Ngưỡng từng cấu hình lấy từ freeze: P+F 0.604, B2+F 0.623, C6 0.427.
+- Dataset: ảnh GT điểm theo class, ví dụ 1 ảnh → 3 query, số ảnh / số query tách riêng, 120 → 119 (t37_1). Thống kê MUCCA tính lại từ `annotations.json`: 200 ảnh, 45 class, 2–7 class/ảnh (trung vị 2), 12.265 điểm.
+- Độ đo: MAE tính tay trên 3 query thật (B2, mcac_12: (20+33+34)/3 = 29.0); RMSE với ví dụ minh họa có nhãn; FPR 10/40 = 25% cho B0; MAE toàn tập / present; shared box không phải độ chính xác định vị; CI chứa 0 = chưa đủ bằng chứng.
+- Kết quả: bảng chính chữ lớn (MAE, MAE present, FPR x/40); slide so sánh cặp với 3 kết luận; FSC-147 tách sang 4.4 như kết quả bất lợi.
+- Demo: ghi rõ đã kiểm trên CPU, **GPU chưa chạy thử**; ảnh mới không có GT không vào bảng MAE.
+- Hình mới: `final/shared/figures/make_method_figures.py` (đọc `predictions_B2.jsonl` test 11/11 + ảnh/nhãn MUCCA ở `--data-root`).
+- Biên dịch sạch: `main.pdf` 48 trang, `notes.pdf` 34 trang. Đã render và xem cả 48 trang, sửa sơ đồ P+F tràn phải, bảng chia tập, chú thích demo. Thời lượng theo ghi chú 23:50.
+- Bảng đối chiếu: `reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md` (viết lại cho bản 3).
+
+**Bản web (latex.uitiot.vn, project `6b070a1369cfe23b818d1ade`):** `final/slides/web_upload/main.tex` là bản đổi đường dẫn sang `figures/`, `shared/` (biên dịch thử 48 trang). Đã chép `main.tex`, `shared/macros.tex`, `notes.tex` vào thư mục mirror overleaf-cli; `main.tex` cũ trên web rỗng (sao lưu trong `quá khứ/snapshots/2026-11-25_web_6b070a13_truoc_upload/`). **Chưa xác minh web đã lưu**, và 20 ảnh phải tải tay vào `figures/` (overleaf-cli chỉ đẩy file chữ). Ảnh lấy từ `reports/figures/` và `final/shared/figures/`.
+
+**Chưa làm / chưa xác minh:** kiểm bản web; demo GPU; tập bấm giờ thật; báo cáo LaTeX chưa sửa theo slide.
+
 ## 25/11/2026 — xuất bản slide và demo
 
 Sao lưu trước đồng bộ; nhận 3 commit remote đến 974048f, đưa slide/nguồn/PDF/kịch bản, demo và hướng dẫn từ worktree Claude về main. Dùng sơ đồ pipeline_slides.tex của slide mới; giữ bản local trước đó trong snapshot. Không chạy model/evaluator/self-test; kết quả CPU là ghi nhận phiên trước, GPU vẫn chờ Trí. Báo cáo chi tiết chưa xác nhận khớp slide mới. Không đưa môi trường, log, cấu hình Claude hoặc snapshot lên Git.

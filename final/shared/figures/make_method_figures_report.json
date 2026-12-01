@@ -1,0 +1,17 @@
+{
+  "query": "t01_2",
+  "image": "mcac_12",
+  "B0_stage1_count": 33,
+  "pseudo_scores": [
+    0.7541010975837708,
+    0.747432291507721,
+    0.7472950220108032
+  ],
+  "B2_final_count": 36,
+  "gt_points_per_class": {
+    "bowls": 3,
+    "glasses": 2,
+    "cups": 2,
+    "plates": 16
+  }
+}

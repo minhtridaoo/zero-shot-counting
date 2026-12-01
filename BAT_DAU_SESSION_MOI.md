@@ -1,5 +1,10 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Cập nhật 25/11 (tối, Claude) — slide bản 3 theo phiếu chấm, ở nhánh `claude/slide-rubric-20261125` (worktree Claude), CHƯA về checkout chính:**
+- Slide `final/slides/main.pdf` 48 trang (39 trình bày + 9 dự phòng), notes 34 trang, khoảng 23:50. Đối chiếu phiếu: [reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md](reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md).
+- Gốc sửa là commit `880e5fa`; checkout chính có 3 dòng đường dẫn web chưa commit (làm hỏng build) và đã xóa `main.pdf` — sao lưu ở `quá khứ/snapshots/2026-11-25_slide_truoc_sua_theo_prompt_claude/`.
+- **Việc kế tiếp:** Trí xem PDF → quyết đưa nhánh về main (gộp ghi chú Codex chưa commit) → chạy thử demo GPU trên Kaggle → tập bấm giờ → nếu cần bản web thì xuất riêng, kiểm lại trên web.
+
 **Đồng bộ Git 25/11:** Đưa bộ slide và demo mới từ worktree Claude về main. Demo GPU Kaggle chờ Trí thử; CPU PASS dưới đây là ghi nhận của phiên trước, không chạy lại trong phiên xuất bản. Báo cáo chi tiết chưa xác nhận đồng bộ theo slide mới. Tiếp: thử notebook Kaggle, hoàn thiện báo cáo.
 
 **Cập nhật 25/11 (khuya) — demo chính là SUY LUẬN THẬT trên ảnh mới; đã kiểm trên CPU, bản GPU chờ Trí:**
