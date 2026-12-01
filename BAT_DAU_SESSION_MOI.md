@@ -1,5 +1,7 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Cập nhật 01/12 (tối) — slide dùng bản Trí sửa (47 trang), cẩm nang khớp theo:** `final/slides/main.pdf` 47 trang (38 trình bày + 9 dự phòng), `notes.pdf` 37 trang; bản web `final/slides/web_upload/main.tex`. Cẩm nang [reports/CAM_NANG_ON_TAP_CHI_TIET.md](reports/CAM_NANG_ON_TAP_CHI_TIET.md) (+ `.html`) đã đổi số trang theo bản này, bảng tra trang ở Mục 6. Đã sửa +4.69 (slide 35) và 0.48 (slide 43–44, báo cáo). **Việc còn:** thống nhất ai đề xuất nhánh P; tải bản web lên lại nếu cần; bảng đối chiếu phiếu chấm còn theo bản 48 trang. Mục 01/12 ngay dưới đây đã cũ (số trang 48).
+
 **Cập nhật 01/12 — cẩm nang ôn tập chi tiết:** [reports/CAM_NANG_ON_TAP_CHI_TIET.md](reports/CAM_NANG_ON_TAP_CHI_TIET.md) (+ `.html`). Giải thích từng bước Vì sao → Là gì → Làm thế nào → số liệu từ đâu, số trang khớp slide 48 trang. Việc còn: sửa slide 37 (+4.69 là trên cả 300 ảnh) và dự phòng 47 (0.48); thống nhất ai đề xuất nhánh P.
 
 **Cập nhật 25/11 (tối, Claude) — slide bản 3 theo phiếu chấm, ở nhánh `claude/slide-rubric-20261125` (worktree Claude), CHƯA về checkout chính:**

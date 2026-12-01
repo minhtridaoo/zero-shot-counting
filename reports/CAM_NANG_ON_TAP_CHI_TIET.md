@@ -1,6 +1,6 @@
 ---
 title: "Cẩm nang ôn tập chi tiết — Đồ án CS331: đếm đúng class trong ảnh nhiều class với CountGD++"
-subtitle: "Mỗi bước giải thích theo thứ tự Vì sao → Là gì → Làm thế nào → Số liệu từ đâu · Bản 27/11/2026 (số trang khớp slide 48 trang trên main, 01/12), đi theo đúng thứ tự slide (phiếu chấm mục 1 → 7)"
+subtitle: "Mỗi bước giải thích theo thứ tự Vì sao → Là gì → Làm thế nào → Số liệu từ đâu · Bản 27/11/2026, sửa 01/12: số trang khớp slide 47 trang (bản Trí sửa ngày 01/12), đi theo đúng thứ tự slide (phiếu chấm mục 1 → 7)"
 ---
 
 # Cách đọc tài liệu này
@@ -39,7 +39,7 @@ subtitle: "Mỗi bước giải thích theo thứ tự Vì sao → Là gì → L
 
 ---
 
-# Mục 1. Lý do và cơ sở thực hiện đề tài (slide 3–5)
+# Mục 1. Lý do và cơ sở thực hiện đề tài (slide 3–6)
 
 ## 1.1 Vì sao bài toán "đếm theo tên class" đáng làm
 
@@ -84,7 +84,7 @@ subtitle: "Mỗi bước giải thích theo thứ tự Vì sao → Là gì → L
 
 **Nếu bị hỏi** "sao không báo số FSCD-147 làm kết quả chính?" → Vì FSCD-147 mỗi ảnh chỉ có một class, nên không đo được câu hỏi của đồ án (đếm đúng class khi ảnh có nhiều class). Đó là lý do của mục 1.3.
 
-## 1.3 Khoảng trống: benchmark quen thuộc không kiểm việc đếm đúng class
+## 1.3 Khoảng trống (gap): benchmark quen thuộc không kiểm việc đếm đúng class (slide 5)
 
 **Vì sao đây là khoảng trống.** Trong FSC-147, gần như ảnh nào cũng chỉ có **một class nổi bật** (một đàn cừu, một rổ táo…), và class được hỏi luôn có trong ảnh. Một mô hình chỉ cần "đếm thứ nổi bật nhất trong ảnh" là đã đạt điểm cao, dù nó **không thật sự đọc câu chữ**. Vậy điểm cao trên FSC-147 chưa chứng minh mô hình hiểu prompt.
 
@@ -93,13 +93,13 @@ subtitle: "Mỗi bước giải thích theo thứ tự Vì sao → Là gì → L
 - **PrACo** (Ciampi và cs., WACV 2025): hỏi các mô hình về class **không có** trong ảnh, mô hình mạnh vẫn đếm ra số.
 - **MUCCA** (Pacini và cs., 2026): bộ ảnh thật có **nhiều class trong cùng ảnh**, mỗi vật có một điểm nhãn kèm tên class. Nhờ vậy đo được "hỏi X có đếm nhầm sang Y không".
 
-**Bài toán X/Y** (theo câu hỏi của thầy). Cùng một ảnh có X và Y:
+**Bài toán X/Y** (theo câu hỏi của thầy; trên slide, khung này nằm ở đầu slide 8 "Định nghĩa"). Cùng một ảnh có X và Y:
 
 - hỏi X thì đếm X;
 - đổi sang hỏi Y thì đếm Y, **không được đếm lại vật của X**;
 - hỏi Z không có trong ảnh thì phải trả **0**.
 
-## 1.4 Related work và vị trí của đồ án (không có slide riêng; so sánh nằm ở slide 22)
+## 1.4 Related work và vị trí của đồ án (slide 6; so sánh chi tiết ở slide 21)
 
 **Vì sao cần mục này.** Để thầy thấy nhóm biết các hướng đã có, và đồ án đứng ở đâu so với chúng.
 
@@ -118,9 +118,9 @@ Nguồn: Related Work của Triệu `reports/RELATED_WORK_TRIEU_20261122.md`, đ
 
 ---
 
-# Mục 2. Phát biểu bài toán (slide 6–9)
+# Mục 2. Phát biểu bài toán (slide 7–10)
 
-## 2.1 Input, output và ba yêu cầu (slide 7)
+## 2.1 Input, output và ba yêu cầu (slide 8)
 
 **Vì sao phải định nghĩa chặt.** "Đếm đúng" nghe đơn giản, nhưng một mô hình có thể sai theo nhiều kiểu khác nhau. Nếu chỉ đo một kiểu thì có thể bỏ sót kiểu khác. Ba yêu cầu dưới đây chặn ba kiểu "gian lận" khác nhau.
 
@@ -153,7 +153,7 @@ Ví dụ cho Y3: chỉ nhìn số đếm thì kiểu sai thứ ba không lộ ra
 
 **Vì sao người phải kiểm Z.** Nhãn MUCCA có thể thiếu: một vật có trong ảnh nhưng không được gán nhãn. Nếu Z thật ra có trong ảnh mà ta coi là vắng mặt, thì mô hình đếm đúng lại bị tính là sai. Vì vậy người kiểm (Trí với dev, Triệu với test) mở ảnh gốc, xác nhận Z thật sự không có. Nếu nhìn thấy Z thì đổi sang ứng viên kế tiếp.
 
-## 2.3 Ba câu hỏi nghiên cứu (slide 9; trên slide nằm sau hình minh họa)
+## 2.3 Ba câu hỏi nghiên cứu (slide 9; trên slide nằm trước hình minh họa)
 
 **Vì sao chia thành ba câu.** Ba câu đi theo đúng thứ tự logic: phải biết sai ở đâu (RQ1) thì mới sửa (RQ2), và sửa xong phải kiểm trên dữ liệu mới (RQ3).
 
@@ -170,7 +170,7 @@ Ví dụ cho Y3: chỉ nhìn số đếm thì kiểu sai thứ ba không lộ ra
 3. Giao thức "chọn trước, xem sau".
 4. Báo cáo trung thực cả kết quả âm và phạm vi áp dụng.
 
-## 2.4 Hình minh họa: mcac_12 (slide 8)
+## 2.4 Hình minh họa: mcac_12 (slide 10)
 
 **Vì sao chọn ví dụ này.** Thầy cần **thấy tận mắt** lỗi X/Y trước khi nghe giải thích. Một hình có ba query cạnh nhau nói nhanh hơn mọi bảng số.
 
@@ -196,9 +196,9 @@ Ví dụ cho Y3: chỉ nhìn số đếm thì kiểu sai thứ ba không lộ ra
 
 ---
 
-# Mục 3. Phương pháp giải quyết (slide 10–22)
+# Mục 3. Phương pháp giải quyết (slide 11–21)
 
-## 3.1 CountGD++ một lượt: B0 (slide 11)
+## 3.1 CountGD++ một lượt: B0 (slide 12; B0 và B2 chung một slide)
 
 **Vì sao cần hiểu kỹ.** Muốn sửa thì phải biết chính xác mô hình đếm thế nào, và lỗi chen vào ở bước nào. Phần này mô tả đúng theo mã nguồn nhóm dùng, `CountGDPlusPlus/process_folder.py`.
 
@@ -353,7 +353,7 @@ Cấu hình CLIP: `openai/clip-vit-base-patch32`, revision cố định `3d74acf
 
 **Kết quả thực tế** (giải thích ở mục 4.7): P chọn lại **y hệt** bộ mẫu của B2 ở 108/120 query test. P đúng hướng nhưng **quá nhẹ tay**.
 
-## 3.6 Cải tiến F: lọc từng box bằng điểm kết hợp (slide 18)
+## 3.6 Cải tiến F: lọc từng box bằng điểm kết hợp (slide 18–19)
 
 **Vì sao.** VĐ1 cho thấy box cuối cùng chứa nhiều vật sai class. CountGD++ tự chấm thì hay chấm nhầm (nó chính là nguồn lỗi). Cần thêm một ý kiến thứ hai cho **từng box**: CLIP.
 
@@ -403,9 +403,9 @@ Vì kết quả hai tập ngược nhau, nhóm không chọn một nguồn riên
 
 (F ghi 0.753 thay vì 0.754 ở hàng 1 là do tính với số chưa làm tròn.)
 
-**Đọc thế nào.** F dọn được box rác (box 4), nhưng có thể bỏ nhầm vật đúng (box 2), và vẫn giữ vật sai class khi CLIP cũng nhầm (box 3). Ở query này, cấu hình chính giữ 8/65 box của lượt 2, GT 7. Một ví dụ cho thấy cả mặt mạnh lẫn mặt yếu, nên dùng nó trên slide.
+**Đọc thế nào.** F dọn được box rác (box 4), nhưng có thể bỏ nhầm vật đúng (box 2), và vẫn giữ vật sai class khi CLIP cũng nhầm (box 3). Ở query này, cấu hình chính giữ 8/65 box của lượt 2, GT 7. Một ví dụ cho thấy cả mặt mạnh lẫn mặt yếu, nên dùng nó trên slide: slide 18 là bảng 4 box, slide 19 là cả ảnh mcac_25 (B0 36 · B2 65 · P+F 8 · C6 9).
 
-## 3.7 Bản v1: vì sao không dừng ở đó (slide dự phòng 48)
+## 3.7 Bản v1: vì sao không dừng ở đó (slide dự phòng 41)
 
 **Vì sao kể lại v1.** Nó giải thích vì sao bản cuối có hình dạng như hiện nay.
 
@@ -428,7 +428,7 @@ Vì kết quả hai tập ngược nhau, nhóm không chọn một nguồn riên
 - Bài học 2 → lọc ở cuối không đủ, nên v2 thêm bước P để **sửa nguồn lỗi** (mẫu giả).
 - Bài học 3 → nảy ra ý "áp bộ lọc lên B0 thay vì B2", tức **C6**. Nhóm ghi lại như giả thuyết và đưa C6 vào làm đối chứng bắt buộc, không chỉnh trên tập này rồi báo như kết quả độc lập.
 
-## 3.8 Tổng thể các biến thể và vai trò từng cái (slide 19–21)
+## 3.8 Tổng thể các biến thể và vai trò từng cái (slide 20)
 
 ![Sơ đồ pipeline: chỗ sinh lỗi và chỗ nhóm sửa](figures/fig_pipeline.png){width=100%}
 
@@ -445,7 +445,7 @@ Vì kết quả hai tập ngược nhau, nhóm không chọn một nguồn riên
 
 **Vì sao C6 là "bắt buộc".** N4 cho thấy ở mcac_88, đổi prompt và đổi mẫu mà box cuối gần như không đổi. Có thể lượt 2 hỏng nặng tới mức sửa mẫu cũng không cứu được. Nếu vậy thì cách đúng là bỏ lượt 2. Không có C6 thì nhóm không kiểm được khả năng này.
 
-## 3.9 Điểm khác biệt so với các phương pháp khác (slide 22)
+## 3.9 Điểm khác biệt so với các phương pháp khác (slide 21)
 
 **Vì sao cần slide này.** Phiếu chấm mục 3 yêu cầu "nổi bật điểm khác biệt". Nhưng nhóm **chưa chạy** PseCo, VA-Count, DAVE trên cùng dữ liệu, nên chỉ so được **cách làm**, không so được số.
 
@@ -469,9 +469,9 @@ Vì kết quả hai tập ngược nhau, nhóm không chọn một nguồn riên
 
 ---
 
-# Mục 4. Thực nghiệm (slide 23–34)
+# Mục 4. Thực nghiệm (slide 22–32)
 
-## 4.1 Dữ liệu chính: MUCCA và bốn tập không trùng ảnh (slide 24–25)
+## 4.1 Dữ liệu chính: MUCCA và bốn tập không trùng ảnh (slide 23)
 
 **Vì sao MUCCA.** MUCCA là bộ ảnh thật có **nhãn điểm cho nhiều class trong cùng ảnh**. Thiếu điều đó thì không đo được bài X/Y: phải biết trong ảnh có bao nhiêu đĩa **và** bao nhiêu bát thì mới chấm được cả hai query.
 
@@ -506,7 +506,7 @@ Vì kết quả hai tập ngược nhau, nhóm không chọn một nguồn riên
 
 Sau đó hai file dữ liệu được đặt trạng thái `LOCKED` và ghi mã băm SHA-256. *Vì sao dùng hash:* hash là "dấu vân tay" của file, đổi một byte là hash đổi. Ai cũng kiểm được dữ liệu chưa bị sửa sau khi khóa.
 
-## 4.2 Tổng hợp mọi bộ dữ liệu và lần đánh giá (slide 26)
+## 4.2 Tổng hợp mọi bộ dữ liệu và lần đánh giá (slide 24)
 
 **Vì sao cần bảng này.** Đồ án có nhiều lần chạy trên nhiều tập, dễ bị lẫn. Bảng giúp thầy thấy mỗi con số thuộc lần nào, điều kiện gì.
 
@@ -520,7 +520,7 @@ Sau đó hai file dữ liệu được đặt trạng thái `LOCKED` và ghi mã
 
 **Điểm phải nói rõ:** FSCD-147 và FSC-147 **không phải hai bộ độc lập**. FSCD-147 là FSC-147 có thêm box: cùng ảnh, cùng split test. 300 ảnh khảo sát là tập con của 1.190 ảnh kiểm môi trường. Hai lần chỉ khác điều kiện chạy, nên hai con số (8.34 và 13.88) **không so trực tiếp** với nhau.
 
-## 4.3 Độ đo: mỗi chỉ số đo cái gì, vì sao cần (slide 27–28)
+## 4.3 Độ đo (metric): mỗi chỉ số đo cái gì, vì sao cần (slide 25)
 
 Mọi số trên test tính trên 119 query: **79 present, 40 absent**.
 
@@ -606,7 +606,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{|Q|}\sum_q e_q^2}$$
 - CI **không chứa 0** (ví dụ [−3.66, −0.44]): gần như mọi bộ ảnh giả lập đều cho cùng chiều, nên chênh lệch **đáng tin**.
 - CI **chứa 0** (ví dụ [−3.32, +0.24]): chưa đủ bằng chứng để nói cách nào hơn. **Không có nghĩa là hai cách bằng nhau.** Muốn nói "bằng nhau" thì phải làm kiểm định tương đương, nhóm không làm.
 
-## 4.4 Giao thức "chọn trước, xem sau" (slide 29)
+## 4.4 Giao thức "chọn trước, xem sau" (slide 26)
 
 **Vì sao chặt như vậy.** Dữ liệu ít (60 query dev), tham số nhiều (τ, M, bounds, θ, cộng khoảng 90 cấu hình). Thử đủ nhiều thì kiểu gì cũng có một cấu hình **tình cờ** hợp với 60 query đó. Nếu chọn cấu hình tốt nhất trên một tập rồi báo số của chính tập đó, con số sẽ đẹp hơn thực tế. Cách duy nhất để con số cuối **không thiên lệch** là: chọn xong, khóa lại, rồi mới nhìn một tập hoàn toàn mới, đúng một lần.
 
@@ -632,7 +632,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{|Q|}\sum_q e_q^2}$$
 - *Lưu ý khi bị hỏi:* các tài liệu cũ mô tả Kiểm A/C hơi khác nhau. Bản trên theo `reports/TRIEU_P1_COLAB_T4_20261103.md`, nơi đặt ra hai kiểm này; báo cáo chi tiết mục 5.3 gộp phần "lượt 1 trùng B0" vào Kiểm A.
 - **Chỉ so các cách trong cùng một lần chạy trên T4** (D1). *Vì sao:* GPU khác nhau (T4 với A2000) cho số lệch nhẹ, 5/15 query lệch 1 box ở lượt 1. So khác máy thì không biết chênh lệch do phương pháp hay do máy.
 
-## 4.5 Kết quả dev và vì sao số dev "lạc quan" (slide dự phòng 47)
+## 4.5 Kết quả dev và vì sao số dev "lạc quan" (slide dự phòng 43–44)
 
 **Số liệu** (nguồn `reports/DEV_V2_D9_KET_QUA_20261111.md`; dev 20 ảnh, 60 query: 40 present, 20 absent):
 
@@ -651,7 +651,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{|Q|}\sum_q e_q^2}$$
 
 **Vì sao số dev lạc quan.** Bounds và θ được chọn **chính trên 60 query này** để tổng sai số nhỏ nhất (mục 3.6). Cấu hình thắng lại được chọn vì có MAE dev nhỏ nhất trong khoảng 80 cấu hình sát nhau. Cả hai bước đều "khớp" với dev. Vì vậy 3.53 **không** phải ước lượng cho ảnh mới. Số để báo cáo là số test.
 
-## 4.6 Kết quả test — trả lời RQ3 (slide 30–31)
+## 4.6 Kết quả test — trả lời RQ3 (slide 27; bảng đủ có RMSE ở dự phòng 40)
 
 **Nguồn:** `results/countgdpp/p1_test_kaggle_t4_20261111_1430_eval/result.json`; báo cáo `reports/KET_QUA_TEST_CUOI_20261111.md`.
 
@@ -682,7 +682,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{|Q|}\sum_q e_q^2}$$
 
 **Độ nhạy D11.** 15/120 query test có ghi chú cần xem lại nhãn. Thay GT bằng số người đếm thì MAE đổi dưới 0.06 và thứ tự các cách không đổi (Triệu tính). Vậy kết luận không phụ thuộc vào mấy nhãn đáng ngờ đó.
 
-## 4.7 Phân rã: cải thiện đến từ F, không đến từ P (slide 32)
+## 4.7 Phân rã: cải thiện đến từ F, không đến từ P (slide 28)
 
 **Vì sao phân tích thêm.** RQ2 hỏi "cách sửa nào có ích". Bảng test cho biết P+F tốt hơn, nhưng chưa cho biết nhờ P hay nhờ F. Các phân tích sau là **post-hoc**: làm sau khi có kết quả test, bằng CPU trên đầu ra đã lưu, chỉ để giải thích, không dùng để chọn hay đổi gì.
 
@@ -712,7 +712,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{|Q|}\sum_q e_q^2}$$
 - F cắt mạnh phần thừa (751 → 243) nhưng đếm thiếu tăng (58 → 297). F bỏ những box mô hình không chắc, trong đó có cả vật đúng (như box 2 trong ví dụ việt quất).
 - Tổng lỗi giảm (B0 657 → P+F 540 ở present query), nên MAE giảm. Nhưng xu hướng đếm thiếu là cái giá phải nói rõ.
 
-## 4.8 F thật sự làm gì với từng box (slide dự phòng 42)
+## 4.8 F thật sự làm gì với từng box (slide 29)
 
 **Nguồn:** `reports/PHAN_TICH_HAU_KIEM_TEST_20261111.md`; script `evaluation/test_xy_overlap_analysis.py`.
 
@@ -734,7 +734,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{|Q|}\sum_q e_q^2}$$
 
 **CI của shared box** cũng tính bằng bootstrap theo ảnh, chỉ để mô tả. Hai ảnh của C6 không còn box nào ở cả X lẫn Y, nên mẫu số của C6 là 37 ảnh.
 
-## 4.9 Theo loại cặp: cải thiện đến từ đâu (slide dự phòng 43)
+## 4.9 Theo loại cặp: cải thiện đến từ đâu (slide dự phòng 47)
 
 **Vì sao xem.** Test có hai loại cặp với bản chất khác nhau. Gộp chung có thể che mất việc phương pháp chỉ giúp một loại. Script `evaluation/test_stratified_posthoc.py`.
 
@@ -753,7 +753,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{|Q|}\sum_q e_q^2}$$
 - **Cặp khác hẳn** (người–xe), đúng dạng X/Y ban đầu: B0 đã khá tốt (4.59). Các cách lọc **chưa khác biệt chắc** (CI chứa 0) và có xu hướng đếm thiếu ở present query (MAE present: B0 3.54, P+F 6.12, C6 8.50). Bù lại, C6 giảm báo nhầm absent ở nhóm này (FPR 0.46 → 0.08).
 - Nhóm khác hẳn chỉ có 13 ảnh, **thiếu lực thống kê**. Đây là phân tích post-hoc, chỉ mang tính mô tả.
 
-## 4.10 Bốn ví dụ (slide dự phòng 44–45)
+## 4.10 Bốn ví dụ (slide 19, dự phòng 45–46)
 
 Màu box: xanh = đúng class; đỏ = class khác; xám = không trúng điểm nhãn nào. Chấm trắng = điểm nhãn của class được hỏi. Hình trong `reports/figures/`, vẽ bằng `evaluation/make_report_figures.py`.
 
@@ -772,7 +772,7 @@ Màu box: xanh = đúng class; đỏ = class khác; xám = không trúng điểm
 | Thất bại | t33_1 "dogs", GT 4 | Ảnh có 80 cừu, 7 dê, 4 chó. Đàn cừu (cùng vài con dê) bị đếm là chó (66–101) ở mọi cách | CLIP không tách được các con vật gần giống nhau ở ô cắt nhỏ |
 | Lọc quá tay | t40_1 "people", GT 31 | Không có box sai class, nhưng F bỏ cả người thật (P+F 13, C6 3) | Một ngưỡng chung cho mọi ảnh gây đếm thiếu ở ảnh đông vật |
 
-## 4.11 Khảo sát 300 ảnh FSC-147: cải tiến áp dụng được tới đâu (slide 34)
+## 4.11 Khảo sát 300 ảnh FSC-147: cải tiến áp dụng được tới đâu (slide 30)
 
 **Vì sao làm.** Kết luận "lượt 2 gây hại" và "F giúp" đều rút ra trên ảnh nhiều class. Thầy có thể hỏi: "bỏ lượt 2 hay thêm F có làm hỏng ảnh bình thường (một class) không?". Không kiểm thì không trả lời được.
 
@@ -813,7 +813,7 @@ Bias = trung bình của (đếm − GT). Âm nghĩa là có xu hướng đếm 
 
 **Giới hạn khi nói:** chỉ đúng cho mẫu 300 ảnh và điều kiện này, không phải benchmark đầy đủ; không nói gì về absent query; không so với 8.34 / 8.39.
 
-## 4.12 Hướng thử thêm trên dev và bài học chọn cấu hình (slide dự phòng 46–47)
+## 4.12 Hướng thử thêm trên dev và bài học chọn cấu hình (slide 31)
 
 ### Bước A: gán mỗi box cho class giống nhất
 
@@ -848,14 +848,14 @@ So sánh chính: shared box −0.587, CI [−0.735, −0.404]; MAE present +1.88
 
 Trên dev, C6 đứng thứ 25/90 cấu hình (thứ 7/15 khi gom theo họ phương pháp). Trên test, C6 tốt nhất trong 5 cách được báo. **Vì sao thứ hạng đổi,** xếp từ chắc nhất tới chỉ là giải thích:
 
-1. **Thứ hạng nằm trong nhiễu ở cả hai tập.** C6 − P+F: dev +0.48 [−0.62, +1.63], test −1.19 [−3.32, +0.24]. Cả hai CI đều chứa 0. "Đảo thứ hạng" không chứng minh C6 hơn P+F, chỉ cho thấy 60 query dev không đủ phân biệt các cách đứng đầu. Ở dev, 7 họ đứng đầu chỉ cách nhau khoảng 0.48 MAE (4.02 − 3.53; báo cáo chi tiết và slide ghi 0.49 do làm tròn từng số trước khi trừ), trong khi một CI điển hình rộng khoảng 2.
+1. **Thứ hạng nằm trong nhiễu ở cả hai tập.** C6 − P+F: dev +0.48 [−0.62, +1.63], test −1.19 [−3.32, +0.24]. Cả hai CI đều chứa 0. "Đảo thứ hạng" không chứng minh C6 hơn P+F, chỉ cho thấy 60 query dev không đủ phân biệt các cách đứng đầu. Ở dev, 7 họ đứng đầu chỉ cách nhau khoảng 0.48 MAE (4.02 − 3.53; trước đây báo cáo và slide ghi 0.49 do làm tròn từng số trước khi trừ; ngày 01/12 đã sửa thành 0.48 ở slide dự phòng 43–44 và báo cáo LaTeX), trong khi một CI điển hình rộng khoảng 2.
 2. **"Lời nguyền người thắng".** Chọn cấu hình có MAE nhỏ nhất trong khoảng 80 cấu hình gần bằng nhau thì cấu hình thắng thường là cấu hình **gặp may nhất** trên dev. Sang dữ liệu mới, nó "hụt" nhiều nhất. Bảng trên khớp đúng: test khó hơn dev một chút (B0 cũng tăng +1.42), nhưng P+F hụt +2.29, còn C6 chỉ +0.61.
 3. **C6 có ít tham số hơn.** C6 chỉ chọn 5 số của F. P+F chọn thêm τ, M và đi qua lượt 2, tức thêm nguồn biến động. Càng nhiều lựa chọn thì càng dễ khớp với ngẫu nhiên.
 4. **Cơ chế:** C6 lọc trước khi lượt 2 kịp thêm box theo mẫu giả (mục 4.8).
 
 **Bài học:** khi các cách đứng đầu nằm trong cùng khoảng nhiễu, nên ưu tiên **cách đơn giản hơn**, hoặc dùng dev lớn hơn. Nhóm **không đổi** kết quả chính sau khi xem test. Nếu đổi sang C6, con số 4.63 sẽ thành ước lượng thiên lệch, đúng loại lỗi mà giao thức ngăn chặn. C6 là **giả thuyết mạnh cho lần kiểm sau**, kèm lưu ý: trên FSC-147 ảnh dày, C6 kém nhất (MAE 25.11).
 
-## 4.13 Chi phí tính toán (slide dự phòng 48)
+## 4.13 Chi phí tính toán (slide dự phòng 42)
 
 Đo trên Kaggle T4, lần chạy test, bỏ query đầu vì khởi động mất 3.3 s (nguồn `reports/PHAN_TICH_HAU_KIEM_TEST_20261111.md` mục 4):
 
@@ -869,7 +869,7 @@ Trên dev, C6 đứng thứ 25/90 cấu hình (thứ 7/15 khi gom theo họ phư
 - Runner của lần test **không ghi thời gian CLIP**. Số CLIP duy nhất có là ở khảo sát FSC-147: bước chấm CLIP cho box của **cả ba nguồn** (B0, B2, P) mất 404 s cho 300 query. Đó là tổng của bước chấm, không phải thời gian CLIP riêng của một cấu hình.
 - C6 bỏ được lượt 2, nên tiết kiệm khoảng 40% thời gian CountGD++.
 
-## 4.14 Demo: chạy model thật trên ảnh mới (slide 33)
+## 4.14 Demo: chạy model thật trên ảnh mới (slide 32)
 
 **Vì sao cần demo chạy thật.** Phiếu chấm mục 4.4 yêu cầu demo. App chỉ xem lại kết quả đã lưu thì không chứng minh được phương pháp chạy trên **ảnh mới**. Vì vậy demo chính phải nhận ảnh bất kỳ và chạy model ngay.
 
@@ -902,9 +902,9 @@ Hướng dẫn đầy đủ: `demo/live/README.md`.
 
 ---
 
-# Mục 5. Nhận xét và kết luận (slide 35–39)
+# Mục 5. Nhận xét và kết luận (slide 33–38)
 
-## 5.1 Những điều kết quả chưa trả lời được (slide 36)
+## 5.1 Những điều kết quả chưa trả lời được (slide 34)
 
 **Vì sao tự nêu hạn chế.** Thầy sẽ hỏi. Tự nói trước cho thấy nhóm hiểu giới hạn của mình, và giữ được thế chủ động. Mỗi hạn chế dưới đây có lý do và bằng chứng.
 
@@ -925,7 +925,7 @@ Hướng dẫn đầy đủ: `demo/live/README.md`.
 
 **Câu chốt:** "Nhóm không gọi đây là SOTA. Cải thiện có phạm vi, có điều kiện, và kèm xu hướng đếm thiếu."
 
-## 5.2 Kết luận theo từng câu hỏi nghiên cứu (slide 37)
+## 5.2 Kết luận theo từng câu hỏi nghiên cứu (slide 35)
 
 | Vấn đề (RQ1) | Cải tiến (RQ2) | Kết quả (RQ3, test khóa trước) |
 |---|---|---|
@@ -940,7 +940,7 @@ Hướng dẫn đầy đủ: `demo/live/README.md`.
 - **RQ2:** giảm được lỗi mà không huấn luyện lại. Thành phần có ích là F. P với ngưỡng đã chọn gần như không đổi bộ mẫu.
 - **RQ3:** trên test khóa trước, giảm 24% so với một lượt, CI không chứa 0.
 
-## 5.3 Hướng phát triển (slide 38) — mỗi hướng xuất phát từ hạn chế nào
+## 5.3 Hướng phát triển (slide 36) — mỗi hướng xuất phát từ hạn chế nào
 
 | Hướng | Vì sao (từ hạn chế nào) |
 |---|---|
@@ -952,7 +952,7 @@ Hướng dẫn đầy đủ: `demo/live/README.md`.
 
 **Lưu ý:** mọi hướng trên đều cần một **tập kiểm mới**, vì tập test hiện tại đã dùng một lần.
 
-## 5.4 Phân công (bản slide 48 trang không có slide này; xem `reports/PHAN_CONG_TRI_TRIEU_BAO_CAO_SLIDE.md`)
+## 5.4 Phân công công việc (slide 37; nguồn: `reports/PHAN_CONG_TRI_TRIEU_BAO_CAO_SLIDE.md`)
 
 | Hạng mục | Trí | Triệu |
 |---|---|---|
@@ -961,14 +961,65 @@ Hướng dẫn đầy đủ: `demo/live/README.md`.
 | Chẩn đoán | Phân tích điểm theo token; quyết định thêm phép thử T | **Blind review 117 box (N4)**; phát hiện cơ chế max khi rà soát N4 |
 | Hướng v2 | Chốt D1–D10, chọn hướng P + T | **Đề xuất nhánh P** (theo slide và bảng phân công; một số tài liệu cũ ghi Trí đề xuất, nên hai bạn thống nhất trước buổi bảo vệ); chuẩn bị runner P, chạy pilot P trên T4 |
 | Dữ liệu | Kiểm 20 ảnh dev | Rút dev/test bằng script; **kiểm 40 ảnh test**; khóa dữ liệu |
-| Thực nghiệm | Chọn và **khóa cấu hình** | **Chạy dev, chạy test một lần**, chạy khảo sát FSC-147 |
-| Viết, trình bày | Báo cáo chi tiết, báo cáo LaTeX, slide | Related Work, điểm yếu và hướng thử thêm, rà sửa slide |
+| Thực nghiệm | Chọn và **khóa cấu hình** (freeze v2) | **Chạy dev, chạy test một lần**, chạy khảo sát FSC-147 |
+| Viết, trình bày | Bản báo cáo chi tiết, bản gửi thầy, báo cáo LaTeX, slide | Related Work, điểm yếu và hướng thử thêm, rà sửa slide |
 
 ---
 
 # Mục 6. Slide đầy đủ, có đánh số trang
 
-Slide `final/slides/main.pdf` (bản trên main, 01/12) có 48 trang: 39 trang trình bày + 9 trang dự phòng. Mọi trang có số x/48. Thứ tự mục trên slide trùng phiếu chấm 1 → 7. Đối chiếu chi tiết: `reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md`.
+Slide `final/slides/main.pdf` (bản Trí sửa ngày 01/12) có **47 trang**: 38 trang trình bày (kể cả trang bìa, mục lục, trang chia mục và trang cảm ơn) + trang "Slide dự phòng" + 8 trang dự phòng. Mọi trang có số x/47. Kịch bản nói: `final/slides/notes.pdf` (37 trang). Bản cho web (đường dẫn `figures/`, `shared/`): `final/slides/web_upload/main.tex`.
+
+| Trang | Nội dung | Mục trong cẩm nang |
+|---|---|---|
+| 1–2 | Bìa, mục lục | |
+| 3 | **Phần 1. Lý do thực hiện đề tài** | Mục 1 |
+| 4 | Bối cảnh: đếm vật chỉ bằng tên class; kiểm môi trường FSCD-147 (8.34 so với 8.39) | 1.1–1.2 |
+| 5 | Gap: benchmark quen thuộc không kiểm việc đếm đúng class (FSC-147, PrACo, MUCCA) | 1.3 |
+| 6 | Related work và vị trí của đồ án | 1.4 |
+| 7 | **Phần 2. Phát biểu bài toán** | Mục 2 |
+| 8 | Định nghĩa: bài toán X/Y, input, output, ba yêu cầu Y1–Y3 | 1.3, 2.1–2.2 |
+| 9 | Câu hỏi nghiên cứu và đóng góp | 2.3 |
+| 10 | Minh họa: mcac_12, ba query gần như cùng một tập box | 2.4 |
+| 11 | **Phần 3. Phương pháp giải quyết** | Mục 3 |
+| 12 | Baseline CountGD++: một lượt (B0) và hai lượt (B2) | 3.1–3.2 |
+| 13 | Chẩn đoán: ba vấn đề và hướng xử lý | 3.3 |
+| 14 | VĐ1: đổi query, vẫn khoanh vật cũ (mcac_88; 64% shared box) | 3.3 |
+| 15 | VĐ2: pseudo-exemplar rơi vào vật khác class (N4, pilot) | 3.3 |
+| 16 | VĐ3: phép max và phép thử T | 3.4 |
+| 17 | Cải tiến P | 3.5 |
+| 18 | Cải tiến F: công thức và bảng 4 box | 3.6 |
+| 19 | F trên một ảnh thật: "blueberries" (mcac_25) | 3.6, 4.10 |
+| 20 | Tổng thể: các biến thể được so sánh | 3.8 |
+| 21 | Điểm khác biệt so với các phương pháp khác | 3.9 |
+| 22 | **Phần 4. Thực nghiệm** | Mục 4 |
+| 23 | Dữ liệu MUCCA, bốn tập không trùng ảnh, cách rút ảnh | 4.1 |
+| 24 | Tổng hợp các bộ dữ liệu và lần đánh giá | 4.2 |
+| 25 | Metric: MAE, RMSE, MAE present, FPR_absent, shared box; CI bootstrap | 4.3 |
+| 26 | Giao thức "chọn trước, xem sau" | 4.4 |
+| 27 | Kết quả test: giảm 24% so với B0 | 4.6 |
+| 28 | Phân rã: cải thiện đến từ F, không đến từ P | 4.7 |
+| 29 | F bỏ được box không chứa vật, nhưng chưa tách hẳn X với Y | 4.8 |
+| 30 | Khảo sát 300 ảnh FSC-147 | 4.11 |
+| 31 | Các hướng đã thử thêm (chỉ trên dev): bước A, bài học C6 | 4.12 |
+| 32 | Demo chạy model thật | 4.14 |
+| 33 | **Phần 5. Nhận xét và kết luận** | Mục 5 |
+| 34 | Những điều kết quả chưa trả lời được | 5.1 |
+| 35 | Kết luận: vấn đề, cải tiến và kết quả | 5.2 |
+| 36 | Hướng phát triển | 5.3 |
+| 37 | Phân công công việc | 5.4 |
+| 38 | Cảm ơn, mời đặt câu hỏi | Mục 7 |
+| 39 | Trang "Slide dự phòng" | |
+| 40 | Dự phòng: kết quả test đầy đủ (có RMSE) | 4.6 |
+| 41 | Dự phòng: cải tiến v1 trên 10 ảnh mới | 3.7 |
+| 42 | Dự phòng: chi phí tính toán và tái lập | 4.13 |
+| 43 | Dự phòng: thứ hạng dev theo họ phương pháp | 4.5, 4.12 |
+| 44 | Dự phòng: kết quả dev, luật D9 chọn P(τ 0.20, M 5) + F | 4.5 |
+| 45 | Dự phòng: ví dụ thất bại ("dogs", "people") | 4.10 |
+| 46 | Dự phòng: ví dụ thành công và lỗi X/Y còn sót | 4.10 |
+| 47 | Dự phòng: theo loại cặp | 4.9 |
+
+**Đã sửa trên slide ngày 01/12** (theo lần rà số liệu 27/11): slide 35 ghi "kém CountGD++ gốc trên 300 ảnh (+4.69), chủ yếu ở ảnh dày" (trước ghi như thể +4.69 chỉ ở ảnh dày); slide 43–44 ghi 0.48 thay 0.49. Bảng đối chiếu phiếu chấm cũ (`reports/DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md`) viết cho bản 48 trang, số trang trong đó không còn khớp.
 
 ---
 
@@ -980,34 +1031,34 @@ Mỗi câu trả lời đi theo thứ tự: trả lời thẳng → lý do → b
 Vì câu hỏi của đồ án là về chính mô hình công khai: nó sai ở đâu và sửa ở bước suy luận được không. MUCCA chỉ có 200 ảnh, dùng để huấn luyện thì không còn đủ ảnh độc lập để kiểm. Sửa ở bước suy luận cũng dễ tái lập trên Kaggle T4 miễn phí.
 
 **2. "MAE 8.34 thấp hơn bài báo, vậy nhóm làm tốt hơn à?"**
-Không. Cùng checkpoint, chênh lệch nhỏ do khác máy và thư viện. Con số chỉ chứng minh môi trường chạy đúng (slide 26).
+Không. Cùng checkpoint, chênh lệch nhỏ do khác máy và thư viện. Con số chỉ chứng minh môi trường chạy đúng (slide 4, 24).
 
 **3. "CI chứa 0 nghĩa là hai cách như nhau phải không?"**
-Không. CI chứa 0 nghĩa là chưa đủ bằng chứng để nói cách nào hơn. Muốn nói "như nhau" phải làm kiểm định tương đương, nhóm không làm (slide 28, 31).
+Không. CI chứa 0 nghĩa là chưa đủ bằng chứng để nói cách nào hơn. Muốn nói "như nhau" phải làm kiểm định tương đương, nhóm không làm (slide 25, 27).
 
 **4. "Sao không chọn C6 làm kết quả chính, nó tốt nhất mà?"**
-Vì C6 chỉ tốt nhất **sau khi đã xem test**. Nếu đổi lúc này thì con số 4.63 là ước lượng thiên lệch, đúng loại lỗi giao thức muốn chặn. Thêm nữa C6 − P+F có CI [−3.32, +0.24], chứa 0, nên chưa chắc C6 hơn. Nhóm ghi C6 là giả thuyết cho lần kiểm sau (slide 31, dự phòng 47).
+Vì C6 chỉ tốt nhất **sau khi đã xem test**. Nếu đổi lúc này thì con số 4.63 là ước lượng thiên lệch, đúng loại lỗi giao thức muốn chặn. Thêm nữa C6 − P+F có CI [−3.32, +0.24], chứa 0, nên chưa chắc C6 hơn. Nhóm ghi C6 là giả thuyết cho lần kiểm sau (slide 31, dự phòng 40).
 
 **5. "Bước P có tác dụng gì không?"**
-Gần như không. P chọn y hệt bộ mẫu của B2 ở 108/120 query, vì τ = 0.20 quá dễ qua. B2+F so với P+F: −0.13, CI chứa 0. Thành phần có tác dụng là F (slide 32).
+Gần như không. P chọn y hệt bộ mẫu của B2 ở 108/120 query, vì τ = 0.20 quá dễ qua. B2+F so với P+F: −0.13, CI chứa 0. Thành phần có tác dụng là F (slide 28).
 
 **6. "Sao giảm 24% mà vẫn nói chưa giải quyết xong?"**
-Vì MAE present vẫn 6.84 trong khi trung bình mỗi query chỉ có 12.4 vật, và 59% box vẫn dùng chung giữa X và Y. Giảm được một phần chứ chưa hết (slide 36).
+Vì MAE present vẫn 6.84 trong khi trung bình mỗi query chỉ có 12.4 vật, và 59% box vẫn dùng chung giữa X và Y. Giảm được một phần chứ chưa hết (slide 29, 34).
 
 **7. "Sao lấy mẫu bootstrap theo ảnh?"**
-Vì ba query trên cùng ảnh không độc lập: ảnh khó thì cả ba cùng sai. Lấy mẫu theo query sẽ làm CI hẹp giả tạo (slide 28).
+Vì ba query trên cùng ảnh không độc lập: ảnh khó thì cả ba cùng sai. Lấy mẫu theo query sẽ làm CI hẹp giả tạo (slide 25).
 
 **8. "Sao không so với DAVE, PseCo, VA-Count?"**
-Ba phương pháp đó là framework riêng, phải huấn luyện, và chưa có kết quả trên MUCCA với cùng giao thức. Nhóm không đủ thời gian chạy lại công bằng, nên chỉ so cách làm và ghi rõ "không khẳng định tốt hơn" (slide 22).
+Ba phương pháp đó là framework riêng, phải huấn luyện, và chưa có kết quả trên MUCCA với cùng giao thức. Nhóm không đủ thời gian chạy lại công bằng, nên chỉ so cách làm và ghi rõ "không khẳng định tốt hơn" (slide 21).
 
 **9. "Ảnh một class thì sao, phương pháp có hại không?"**
-Có, trên ảnh dày. Khảo sát 300 ảnh FSC-147: P+F kém B2 +4.69, chủ yếu do đếm thiếu ở ảnh > 40 vật. Vì vậy nhóm nói phạm vi là ảnh nhiều class, ít đến vừa vật (slide 34).
+Có, trên ảnh dày. Khảo sát 300 ảnh FSC-147: P+F kém B2 +4.69, chủ yếu do đếm thiếu ở ảnh > 40 vật. Vì vậy nhóm nói phạm vi là ảnh nhiều class, ít đến vừa vật (slide 30, 35).
 
 **10. "Số dev 3.53 sao lên test thành 5.82?"**
-Vì bounds, θ và cấu hình đều chọn ngay trên dev, nên số dev lạc quan. Test là ảnh mới, nên số test mới là ước lượng đúng. Cách thắng trên dev thường hụt nhiều nhất khi sang test ("lời nguyền người thắng") (dự phòng 47).
+Vì bounds, θ và cấu hình đều chọn ngay trên dev, nên số dev lạc quan. Test là ảnh mới, nên số test mới là ước lượng đúng. Cách thắng trên dev thường hụt nhiều nhất khi sang test ("lời nguyền người thắng") (slide 31, dự phòng 43).
 
 **11. "Demo có chạy model thật không, hay chỉ chiếu ảnh?"**
-Chạy thật. Dán ảnh mới, model CountGD++ chạy trên GPU với đúng cấu hình đã khóa. Nhóm đã kiểm wrapper: trên 3 query test, số đếm cả bốn cách trùng kết quả chính thức (slide 33).
+Chạy thật. Dán ảnh mới, model CountGD++ chạy trên GPU với đúng cấu hình đã khóa. Nhóm đã kiểm wrapper: trên 3 query test, số đếm cả bốn cách trùng kết quả chính thức (slide 32).
 
 **12. "CLIP có đếm không?"**
 Không. CLIP chỉ trả lời "ô ảnh này có giống class được hỏi không". Mọi số đếm đến từ CountGD++.

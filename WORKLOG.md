@@ -1,5 +1,16 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 01/12/2026 (tối) — slide theo bản Trí sửa, cẩm nang ôn tập theo slide 47 trang (assistant)
+
+Trí yêu cầu cập nhật `main.tex`/`main.pdf` (slide và báo cáo) và sửa cẩm nang ôn tập cho khớp; Trí chọn dùng bản slide đã sửa ở checkout chính (`final/slides/main.tex`, chưa commit, 19:04 01/12).
+
+- **Nguồn bản slide:** bản 26/11 (commit `338ac44`) + chỗ Trí sửa (tiêu đề "Gap", "Metric"; khung X/Y chuyển sang slide Định nghĩa; slide "F trên một ảnh thật"; khung "Điểm mới"; chi tiết cách rút ảnh). Bản này **khác bản 3 (48 trang)**: còn Related work, Phân công, Demo, các slide dự phòng cũ. Trí xác nhận dùng bản này.
+- **Slide:** `final/slides/main.tex` = bản của Trí, chỉ đổi 3 dòng đường dẫn để build trong repo; `final/slides/web_upload/main.tex` = bản đường dẫn web (thêm `web_upload/shared/pipeline_slides.tex`). Biên dịch: `main.pdf` 47 trang, `notes.pdf` 37 trang. Còn vài overfull nhỏ (slide 23 sát chân trang khoảng 8.5pt; dự phòng 45–46); không sửa bố cục của Trí.
+- **Sửa số liệu đã biết** (lần rà 27/11): slide 35 "kém CountGD++ gốc trên 300 ảnh (+4.69), chủ yếu ở ảnh dày"; slide 43–44 và báo cáo LaTeX ghi 0.48 thay 0.49. Báo cáo thêm chú thích N4 "9/21 thuộc absent query; chỉ tính present query thì 1/12". `final/report/main.pdf` biên dịch lại, 22 trang.
+- **Cẩm nang** `reports/CAM_NANG_ON_TAP_CHI_TIET.md` + `.html`: đổi toàn bộ số trang sang slide 47 trang; mục Phân công trỏ slide 37; Mục 6 thành bảng tra trang slide → mục cẩm nang. HTML xuất bằng pandoc 3.10 `-s --toc --toc-depth=2 --mathml -M lang=vi -M toc-title="Mục lục"` (lệnh này tái tạo đúng byte bản cũ trước khi sửa).
+- File slide chưa commit ở checkout chính để nguyên. Không chạy mô hình, không sửa dữ liệu hay kết quả.
+- **Còn:** thống nhất ai đề xuất nhánh P (slide ghi Triệu, `DEV_V2_D9_KET_QUA_20261111.md` ghi Trí); `DOI_CHIEU_PHIEU_CHAM_SLIDE_20261125.md` viết cho bản 48 trang; bản web chưa tải lên lại.
+
 ## 27/11–01/12/2026 — cẩm nang ôn tập chi tiết (assistant)
 
 Trí nhận xét cẩm nang cũ chỉ liệt kê số, thiếu giải thích số từ đâu ra và vì sao làm từng bước.
