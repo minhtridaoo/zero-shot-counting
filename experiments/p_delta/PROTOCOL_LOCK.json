@@ -1,0 +1,38 @@
+{
+  "status": "LOCKED",
+  "locked_at": "2026-12-03 (trước khi chạy bất kỳ bước PΔ / bước 4 nào)",
+  "approved_by": "Trí — chat 03/12/2026: \"rồi triển khai giúp tôi\" (sau khi đọc kế hoạch và checklist); assistant ghi, không ký thay",
+  "protocol": "reports/HUONG_THU_P_DELTA_V2_20261203.md",
+  "protocol_sha256": "e55532f3b22923e3c3ec96a542afb8c9b4c173c6da51a316f51ca60193ccae80",
+  "step4_declaration": "experiments/xy_clip_assign/KHAI_BAO_TRUOC_TRANH_CHAP_20261203.md",
+  "step4_declaration_sha256": "e691a8c94958a9630f852ca4d56441cecbce9eb3c905f7271d22c38c61628694",
+  "original_proposal_sha256": "670227e1b88e5af02056b01b5d370736faa1af3aab84ba74c852671dded965aa",
+  "input_sha256": {
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5/candidates.jsonl": "c958870e0739d9e47458dacba361827f6556d688fcd104e0c0fb33dae85b917b",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5/predictions_B2.jsonl": "c58dd099c719a621e6d97ef2e876c6d370e3286803c13d8be0d4e4bde343de89",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5/predictions_tau0.200.jsonl": "4ff72a7d009fd1bcf2769b0fd15910638b7339ab70ea82729be0b44b5ca81f41",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5_offline_T/bundle.json": "651a01c140c96cb0eef2b079727d00155f7e49d48e0f2aa7de4c46f3ada34aa9",
+    "results/countgdpp/xy_clip_assign_dev_20261122_1755/clip_cosines.json": "ae15de643b0d44068a349d055a44c3cc2697043e2bdb82121e35676ca10829dc",
+    "results/countgdpp/freeze_v2_20261111.json": "64e89ef53eab306fdbb33cfc39797749ff17cc8635f46ae381d96e45c4f6736d",
+    "experiments/countgdpp/dev_test_v2/selection_meta.json": "64b161eeb3fa4dbbeb8f5250c2f86dafa1b414048467e5ed5ae8836cfbe308ec",
+    "experiments/countgdpp/dev_test_v2/dev/inputs.jsonl": "e0b420fc7585a2bc06d33070a8d99a73a17fb7ba10324a7c5289c289a3bf7cfd",
+    "experiments/countgdpp/dev_test_v2/dev/manifest.csv": "52d3f667bcd1b8bd8a7537504e9d8b45d5df50faac98a62b3b051cb5abaf6854"
+  },
+  "fixed": {
+    "M": 5,
+    "tau_pseudo": 0.2,
+    "margin": ">0",
+    "max_pseudo": 3,
+    "tau_final": 0.23,
+    "vocabulary": "45 tên class_mapping.json MUCCA + prompt_fix",
+    "stop_rules": {
+      "same_as_p": ">=37/41",
+      "fallback_present": ">=34/37",
+      "min_diff_pgate": "<5"
+    },
+    "levelA": "MAE PΔ <= P−0.3 và <= P-gate−0.3; MAE có mặt và FPR không cao hơn; single_target +10 điểm %, phủ không giảm",
+    "levelB": "PΔ+F <= P+F−0.3 và <= B2+F−0.3 (F của cấu hình chính, không chỉnh); MAE có mặt và FPR không cao hơn",
+    "step4": "P+F+T − P+F chính; C6+T, B0+T phụ; IoU 0.5; bootstrap 20 ảnh 5000 lần seed 331"
+  },
+  "note": "Sửa bản khai báo sau thời điểm này = bản khai báo mới (v3), phải ghi lại và thừa nhận dev đã dùng thêm."
+}
