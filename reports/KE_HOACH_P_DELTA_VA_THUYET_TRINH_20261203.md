@@ -12,7 +12,7 @@
 | Code | ✅ Xong và tự kiểm trên dữ liệu giả. Chưa chạy thử được `run_p_delta.py` và `step0_clip_scores.py` (cần GPU) | — | [experiments/p_delta/README.md](../experiments/p_delta/README.md) |
 | 1. Kiểm người | 🟡 Gói đã xuất (198 crop) — **chờ Triệu gán 198, Trí gán 40** | Triệu, Trí | `HANDOFF/p_delta_label_package_20261203_1651.zip`; khóa `results/countgdpp/p_delta_human_eval_dev_20261203_1651/` |
 | 2. Bước 0 | ✅ Đã chạy Kaggle T4 (04/12, commit `c45e862`). K1/K2 đạt. **Quyết định: `RUN_STAGE2`** (PΔ = P ở 4/41; fallback 13/37; PΔ ≠ P-gate 19) | — | [results/countgdpp/p_delta_step0_dev_20261204_0020/summary.json](../results/countgdpp/p_delta_step0_dev_20261204_0020/summary.json) |
-| 3. Lượt 2 PΔ | ⏸ Bước 0 đã ra `RUN_STAGE2` — **chờ Trí duyệt**, rồi push và chạy Kaggle `MODE="stage2"`, `STEP0_DIR="results/countgdpp/p_delta_step0_dev_20261204_0020"` | Trí | [kaggle_p_delta_dev.ipynb](../experiments/p_delta/kaggle_p_delta_dev.ipynb) |
+| 3. Lượt 2 PΔ | 🟡 Trí đã duyệt, **đang chạy** (04/12). Chạy Kaggle `MODE="stage2"`, `STEP0_DIR="results/countgdpp/p_delta_step0_dev_20261204_0020"` | Trí | [kaggle_p_delta_dev.ipynb](../experiments/p_delta/kaggle_p_delta_dev.ipynb) |
 | 4. Phân xử tranh chấp | ✅ Đã chạy: **đánh đổi** (khung dùng chung 61.6% → 3.1%, MAE có mặt +1.20 [−0.35; +2.83]) | — | [XY_TRANH_CHAP_DEV_KET_QUA_20261203.md](XY_TRANH_CHAP_DEV_KET_QUA_20261203.md) |
 | Slide | ⬜ Chưa làm — chờ kết quả bước 1 (+ bước 0) | Trí / assistant | — |
 
@@ -232,7 +232,7 @@ Luận điểm slide: nút thắt của X/Y là **bộ phân biệt** (CLIP trê
 - [x] Đã tạo `experiments/p_delta/` và script mới; không sửa `.py` cũ.
 - [x] Đã xuất crop (03/12, máy Trí).
 - [x] Đồng ý chạy bước 0 trên Kaggle. **Còn: push nhánh lên GitHub** (notebook clone từ đó) rồi bấm chạy.
-- [ ] Bước 3: duyệt **riêng** sau khi thấy kết quả bước 0. *Bước 0 đã ra `RUN_STAGE2` (04/12); chờ Trí ghi đồng ý ở đây.*
+- [x] Bước 3: Trí duyệt sau khi thấy kết quả bước 0 và tự chạy Kaggle `MODE="stage2"` (04/12). Bước 1 làm song song; người gán không xem output bước 0/3 trước khi nộp nhãn.
 - [x] Mọi script tự dừng nếu thư mục output đã có. Stamp theo giờ chạy.
 
 **Bước 4**
