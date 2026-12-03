@@ -9,3 +9,10 @@
 /experiments/countgdpp/p4_*.py -text
 /evaluation/p4_*.py -text
 /experiments/fsc147_survey/sample_300/** -text
+# PΔ / bước 4 (03/12/2026): giữ đúng byte vì hash được khóa trong experiments/p_delta/PROTOCOL_LOCK.json
+/reports/HUONG_THU_P_DELTA_20261202.md -text
+/reports/HUONG_THU_P_DELTA_V2_20261203.md -text
+/experiments/xy_clip_assign/KHAI_BAO_TRUOC_TRANH_CHAP_20261203.md -text
+/experiments/p_delta/** -text
+/HANDOFF/p_delta_label_package_*/** -text
+/experiments/xy_clip_assign/contested_only_dev.py -text

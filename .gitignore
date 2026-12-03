@@ -49,3 +49,7 @@ final/slides/_tools/build*_log.txt
 demo/live/logs/
 demo/live/logs_check/
 demo/live/test_shots/
+
+# Gói gán nhãn PΔ (có ảnh crop) — chia sẻ trực tiếp, không đưa vào repo
+HANDOFF/p_delta_label_package_*/
+HANDOFF/p_delta_label_package_*.zip

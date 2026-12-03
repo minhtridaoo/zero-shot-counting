@@ -1,5 +1,54 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 03/12/2026 (tối) — triển khai PΔ: khóa giao thức, code + notebook Kaggle 2×T4, xuất gói gán nhãn, chạy bước 4 (assistant)
+
+Trí đồng ý triển khai ("rồi triển khai giúp tôi"; bước nặng chạy Kaggle 2×T4).
+
+- **Khóa trước khi chạy** (`experiments/p_delta/PROTOCOL_LOCK.json`):
+  - v2 `reports/HUONG_THU_P_DELTA_V2_20261203.md`, sha256 `e55532f3b22923e3c3ec96a542afb8c9b4c173c6da51a316f51ca60193ccae80`;
+  - khai báo bước 4 `experiments/xy_clip_assign/KHAI_BAO_TRUOC_TRANH_CHAP_20261203.md`, sha256 `e691a8c94958a9630f852ca4d56441cecbce9eb3c905f7271d22c38c61628694`;
+  - hash 9 file đầu vào.
+  - Trước khi khóa, v2 được làm rõ: P-gate = k ứng viên đầu trong danh sách P nhận; dùng lại `prompt_fix`/`super_categories` có sẵn trong `selection_meta.json`; bước 0 tính lại cả 198×45 trên Kaggle với kiểm K1/K2.
+  - `.gitattributes` giữ đúng byte các file đã khóa.
+- **Code mới** `experiments/p_delta/` (không sửa `.py` cũ):
+  - `common.py`, `export_blind_crops.py`, `summarize_human_eval.py`, `step0_clip_scores.py`, `simulate_selector.py`, `run_p_delta.py`, `evaluate_p_delta.py`;
+  - notebook `kaggle_p_delta_dev.ipynb` (`MODE` step0/stage2; stage2 chia 20 ảnh cho 2 GPU);
+  - runbook `README.md`.
+- **Tự kiểm (dữ liệu giả, đã xóa):**
+  - bộ chọn tái lập P 60/60;
+  - `evaluate_p_delta.py` dựng lại đúng P+F 3.53 / B2+F 3.73 / C6 4.02 / B0 6.28 / B2 9.15;
+  - simulate/summarize chạy hết trên số ngẫu nhiên;
+  - `label_tool.html` thử trên trình duyệt.
+  - Phát hiện khi tự kiểm: áp F chính lên B2 cho 3.87, khác B2+F đã khóa 3.73. Chốt Mức B dùng B2+F đã khóa (chặt hơn), báo kèm `B2+Fmain`.
+  - Chưa chạy thử được `run_p_delta.py` và `step0_clip_scores.py` (cần GPU); cả hai tự dừng khi kiểm tái lập lệch.
+- **Bước 1:**
+  - đã xuất gói 198 crop `HANDOFF/p_delta_label_package_20261203_1651.zip` (gitignore vì có ảnh);
+  - khóa `results/countgdpp/p_delta_human_eval_dev_20261203_1651/blind_key.json`;
+  - stamp 1651 là UTC, tức 23:51 giờ VN.
+- **Bước 4 đã chạy** (CPU, chỉ đọc cache; `results/countgdpp/xy_contested_dev_20261203_2353/`; báo cáo `reports/XY_TRANH_CHAP_DEV_KET_QUA_20261203.md`):
+  - kiểm hash và tái lập MAE dev đạt;
+  - P+F+T − P+F: khung dùng chung −0.585 [−0.732; −0.403], MAE có mặt +1.20 [−0.35; +2.83] → **đánh đổi**;
+  - bỏ 64 khung đúng (A_Q bỏ 97);
+  - cặp khác hẳn tệ hơn;
+  - B0+T − B0: MAE có mặt −2.27 [−4.67; +0.10] (phụ).
+- Không chạy CountGD++, không đụng test, freeze hay kết quả chính.
+- **Còn:**
+  - push nhánh → Kaggle `MODE="step0"`;
+  - Triệu gán 198 crop, Trí gán 40;
+  - tổng hợp nhãn sau bước 0;
+  - bước 3 chỉ khi `RUN_STAGE2` và Trí duyệt;
+  - làm slide.
+
+## 03/12/2026 — đề xuất PΔ bản 2 và kế hoạch bổ sung cho buổi thuyết trình (assistant)
+
+Buổi thuyết trình 02/12 chưa tới lượt nhóm. Trí gửi đề xuất PΔ của Triệu (Codex, 02/12) và yêu cầu sửa 4 điểm, lập kế hoạch 4 bước và checklist duyệt. Bước nặng chạy Kaggle 2×T4.
+
+- **File mới:** `reports/HUONG_THU_P_DELTA_20261202.md` (bản gốc của Triệu, chép nguyên), `reports/HUONG_THU_P_DELTA_V2_20261203.md` (bản sửa), `reports/KE_HOACH_P_DELTA_VA_THUYET_TRINH_20261203.md` (kế hoạch bước 1→4, slide, checklist).
+- **4 điểm sửa:** dẫn cụ thể kết quả A_V (22/11) và rủi ro fallback B0 theo nhóm lớp gần nghĩa; Mức B đổi thành PΔ+F so với P+F và B2+F dùng F đã khóa; thêm bước 0 mô phỏng bộ chọn với luật dừng 37/41; ánh xạ `cigaretts→cigarettes`, `sheeps→sheep`, đường dẫn tương đối.
+- **Số đọc từ file (không chạy mô hình):** dev có 41 query có ứng viên (198 crop; 180 crop thuộc 37 query có mặt). P trùng bộ mẫu B2 ở 48/60 query dev. P chọn mẫu ở 3 query vắng mặt. 188/198 ứng viên khớp khung B0 trong `clip_cosines.json` (< 1e-3 px), 10 chưa khớp.
+- Không chạy thí nghiệm, không sửa code, freeze hay kết quả. Bản v2 **chưa khóa**.
+- **Còn:** Trí duyệt checklist cuối file kế hoạch; khóa v2 (ghi sha256) trước khi chạy bước nào.
+
 ## 01/12/2026 (tối) — slide theo bản Trí sửa, cẩm nang ôn tập theo slide 47 trang (assistant)
 
 Trí yêu cầu cập nhật `main.tex`/`main.pdf` (slide và báo cáo) và sửa cẩm nang ôn tập cho khớp; Trí chọn dùng bản slide đã sửa ở checkout chính (`final/slides/main.tex`, chưa commit, 19:04 01/12).
