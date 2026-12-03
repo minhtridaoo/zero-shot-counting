@@ -1,0 +1,299 @@
+{
+  "status": "complete",
+  "runner": "experiments/p_delta/run_p_delta.py",
+  "protocol_sha256": "e55532f3b22923e3c3ec96a542afb8c9b4c173c6da51a316f51ca60193ccae80",
+  "inputs": [
+    {
+      "schema_version": 1,
+      "image_id": "mcac_116",
+      "query_id": "d08_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_116.jpg",
+      "prompt": "cats"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_116",
+      "query_id": "d08_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_116.jpg",
+      "prompt": "dogs"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_116",
+      "query_id": "d08_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_116.jpg",
+      "prompt": "goats"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_119",
+      "query_id": "d09_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_119.jpg",
+      "prompt": "people"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_119",
+      "query_id": "d09_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_119.jpg",
+      "prompt": "dogs"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_119",
+      "query_id": "d09_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_119.jpg",
+      "prompt": "cows"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_130",
+      "query_id": "d10_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_130.jpg",
+      "prompt": "balconies"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_130",
+      "query_id": "d10_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_130.jpg",
+      "prompt": "windows"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_130",
+      "query_id": "d10_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_130.jpg",
+      "prompt": "grapes"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_145",
+      "query_id": "d11_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_145.jpg",
+      "prompt": "chairs"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_145",
+      "query_id": "d11_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_145.jpg",
+      "prompt": "desks"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_145",
+      "query_id": "d11_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_145.jpg",
+      "prompt": "lemons"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_146",
+      "query_id": "d12_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_146.jpg",
+      "prompt": "chairs"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_146",
+      "query_id": "d12_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_146.jpg",
+      "prompt": "desks"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_146",
+      "query_id": "d12_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_146.jpg",
+      "prompt": "pencils"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_152",
+      "query_id": "d13_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_152.jpg",
+      "prompt": "keys"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_152",
+      "query_id": "d13_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_152.jpg",
+      "prompt": "padlocks"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_152",
+      "query_id": "d13_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_152.jpg",
+      "prompt": "key holders"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_164",
+      "query_id": "d14_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_164.jpg",
+      "prompt": "keys"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_164",
+      "query_id": "d14_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_164.jpg",
+      "prompt": "key holders"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_164",
+      "query_id": "d14_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_164.jpg",
+      "prompt": "padlocks"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_190",
+      "query_id": "d15_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_190.jpg",
+      "prompt": "cars"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_190",
+      "query_id": "d15_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_190.jpg",
+      "prompt": "trucks"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_190",
+      "query_id": "d15_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_190.jpg",
+      "prompt": "boats"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_191",
+      "query_id": "d16_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_191.jpg",
+      "prompt": "people"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_191",
+      "query_id": "d16_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_191.jpg",
+      "prompt": "trucks"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_191",
+      "query_id": "d16_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_191.jpg",
+      "prompt": "boats"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_197",
+      "query_id": "d17_1",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_197.jpg",
+      "prompt": "cars"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_197",
+      "query_id": "d17_2",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_197.jpg",
+      "prompt": "trucks"
+    },
+    {
+      "schema_version": 1,
+      "image_id": "mcac_197",
+      "query_id": "d17_3",
+      "image_path": "data_external/mucca_zenodo_19231375/MUCCA_1.0/images/mcac_197.jpg",
+      "prompt": "boats"
+    }
+  ],
+  "input_sha256": "b7876c4587c82b3ef570a009244ff2bd458b7e39086d47a0dfb4c0ba1fc13c78",
+  "step0": "results/countgdpp/p_delta_step0_dev_20261204_0020",
+  "step0_summary_sha256": "d9a8768022f99f34b153c12df972dcf8c05335b4b71f4d672dd1ce93bd2f0243",
+  "checkpoint_sha256": "b89395d79711c9b9f13f3ef80cd2e528386fb1d70453f99443be4eccab33592f",
+  "source_sha256": "c6adbad84897f266d25ad6d1672ddea5ef52d1fcdd8f6ec54d94be04c8fa32e9",
+  "tool_sha256": "ea33e0f61e42b6c3dc0e85cce3da8a129c0b1e3d4768445b8fc49fd06c9f515a",
+  "common_sha256": "6d1269b30f5b4cfd2e88e0150d960ff06b5375c3027f3e3751fc1b71d26ddd32",
+  "tau_sample": 0.23,
+  "tau_final": 0.23,
+  "m": 5,
+  "max_pseudo": 3,
+  "tau_pseudo": 0.2,
+  "vocabulary": [
+    "amplifiers",
+    "apples",
+    "balconies",
+    "bananas",
+    "beach umbrellas",
+    "bicycles",
+    "blackberries",
+    "blueberries",
+    "boats",
+    "bowls",
+    "cars",
+    "cats",
+    "chairs",
+    "cherries",
+    "cigarettes",
+    "cows",
+    "cups",
+    "desks",
+    "dogs",
+    "forks",
+    "glasses",
+    "goats",
+    "grapes",
+    "guitars",
+    "key holders",
+    "keys",
+    "knives",
+    "lemons",
+    "lighters",
+    "motorbikes",
+    "oranges",
+    "padlocks",
+    "pears",
+    "pencils",
+    "pens",
+    "people",
+    "plates",
+    "raspberries",
+    "red currants",
+    "rulers",
+    "sheep",
+    "spoons",
+    "strawberries",
+    "trucks",
+    "windows"
+  ],
+  "variants": [
+    "B0",
+    "B2",
+    "P",
+    "PDelta",
+    "P_gate"
+  ],
+  "outputs": {
+    "B0": "predictions_B0.jsonl",
+    "B2": "predictions_B2.jsonl",
+    "P": "predictions_P.jsonl",
+    "PDelta": "predictions_PDelta.jsonl",
+    "P_gate": "predictions_P_gate.jsonl"
+  },
+  "uses_ground_truth": false,
+  "seed": 42,
+  "device": "Tesla T4",
+  "torch_version": "2.5.1+cu121",
+  "transformers_version": "4.44.2",
+  "clip_resolved_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "cuda_visible_devices": "0",
+  "completed_queries": 30,
+  "peak_gpu_memory_mb": 2197.6
+}

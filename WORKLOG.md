@@ -1,5 +1,30 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 04/12/2026 (tiếp) — bước 3 PΔ trên Kaggle 2×T4: Mức A/B không đạt, lợi ích chỉ do tắt lượt 2 (assistant)
+
+Trí chạy notebook `MODE="stage2"` (commit `989a71d`, stamp `20261204_0032`, 2× Tesla T4, mỗi GPU 30 query) và gửi `cs331_4_12.zip` (cả thư mục Output).
+
+- **Kiểm:**
+  - giải nén vào thư mục tạm riêng;
+  - sha256 18 file khớp `FILES_20261204_0032.json`, zip con `for_repo` khớp thư mục ngoài;
+  - `tool_sha256` runner/common/evaluate khớp repo;
+  - cả hai shard `complete`; mọi kiểm tái lập trong runner đạt (lượt 1, ứng viên, B2, P, mẫu PΔ/P-gate);
+  - cosine khung cuối lệch bundle 0.0.
+- **Đưa vào repo:** `results/countgdpp/p_delta_dev_kaggle_2xt4_20261204_0032_{g0,g1,eval,kaggle_meta}/` (json/jsonl/txt).
+- **Kết quả** (`reports/P_DELTA_DEV_KET_QUA_20261204.md`):
+  - MAE: PΔ 7.20, P 8.85, P-gate 7.18, B0 6.28; PΔ+F 4.27, P+F 3.53, B2+F 3.73, C6 4.02;
+  - PΔ − P −1.65 [−3.30; −0.25];
+  - **PΔ − P-gate +0.02 [−0.08; +0.12]** (50/60 query bằng nhau);
+  - PΔ − B0 +0.92 [+0.07; +1.92].
+  - Phần giảm lỗi so với P (−99) gần hết ở 16 query PΔ tắt lượt 2 (−94).
+  - A1, A2 không đạt nên **Mức A không đạt dù A3 ra sao**; Mức B không đạt.
+  - Đọc là: chọn mẫu nào trong top-5 gần như không đổi số đếm; nút thắt là cách lượt 2 dùng exemplar.
+- **Còn:**
+  - Triệu/Trí gán nhãn (để giải thích cơ chế, không đổi kết luận);
+  - tổng hợp nhãn + A3 cho đủ hồ sơ;
+  - soạn slide dự phòng;
+  - thống nhất vị trí slide và câu ghi công.
+
 ## 04/12/2026 — bước 0 PΔ trên Kaggle T4: RUN_STAGE2 (assistant)
 
 Trí chạy notebook `kaggle_p_delta_dev.ipynb` `MODE="step0"` (commit `c45e862`, Kaggle T4, stamp `20261204_0020`) và gửi `for_repo_20261204_0020.zip`.

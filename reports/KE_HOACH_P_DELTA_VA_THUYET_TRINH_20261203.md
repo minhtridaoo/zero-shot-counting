@@ -4,17 +4,17 @@
 
 ## Tiến độ (cập nhật live — sửa mục này mỗi khi xong một việc)
 
-*Cập nhật lần cuối: 04/12/2026 — đã có kết quả bước 0.*
+*Cập nhật lần cuối: 04/12/2026 — đã có kết quả bước 3.*
 
 | Bước | Trạng thái | Ai làm tiếp | File |
 |---|---|---|---|
 | Khóa giao thức | ✅ Đã khóa (v2 `e55532f3…`, khai báo bước 4 `e691a8c9…`) | — | [PROTOCOL_LOCK.json](../experiments/p_delta/PROTOCOL_LOCK.json) |
 | Code | ✅ Xong và tự kiểm trên dữ liệu giả. Chưa chạy thử được `run_p_delta.py` và `step0_clip_scores.py` (cần GPU) | — | [experiments/p_delta/README.md](../experiments/p_delta/README.md) |
-| 1. Kiểm người | 🟡 Gói đã xuất (198 crop) — **chờ Triệu gán 198, Trí gán 40** | Triệu, Trí | `HANDOFF/p_delta_label_package_20261203_1651.zip`; khóa `results/countgdpp/p_delta_human_eval_dev_20261203_1651/` |
+| 1. Kiểm người | 🟡 Gói đã xuất (198 crop) — **chờ Triệu gán 198, Trí gán 40**. Không còn đổi được kết luận Mức A (A1, A2 đã hỏng), nhưng vẫn cần để giải thích cơ chế (top-5 có mẫu tốt không) | Triệu, Trí | `HANDOFF/p_delta_label_package_20261203_1651.zip`; khóa `results/countgdpp/p_delta_human_eval_dev_20261203_1651/` |
 | 2. Bước 0 | ✅ Đã chạy Kaggle T4 (04/12, commit `c45e862`). K1/K2 đạt. **Quyết định: `RUN_STAGE2`** (PΔ = P ở 4/41; fallback 13/37; PΔ ≠ P-gate 19) | — | [results/countgdpp/p_delta_step0_dev_20261204_0020/summary.json](../results/countgdpp/p_delta_step0_dev_20261204_0020/summary.json) |
-| 3. Lượt 2 PΔ | 🟡 Trí đã duyệt, **đang chạy** (04/12). Chạy Kaggle `MODE="stage2"`, `STEP0_DIR="results/countgdpp/p_delta_step0_dev_20261204_0020"` | Trí | [kaggle_p_delta_dev.ipynb](../experiments/p_delta/kaggle_p_delta_dev.ipynb) |
+| 3. Lượt 2 PΔ | ✅ Đã chạy Kaggle 2×T4 (04/12, stamp `20261204_0032`), mọi kiểm tái lập đạt. **Mức A và Mức B không đạt**: PΔ − P −1.65 [−3.30; −0.25] nhưng **PΔ − P-gate +0.02 [−0.08; +0.12]** → lợi ích chỉ do tắt lượt 2 ([kết quả](P_DELTA_DEV_KET_QUA_20261204.md)). Lệnh đã chạy: Kaggle `MODE="stage2"`, `STEP0_DIR="results/countgdpp/p_delta_step0_dev_20261204_0020"` | Trí | [kaggle_p_delta_dev.ipynb](../experiments/p_delta/kaggle_p_delta_dev.ipynb) |
 | 4. Phân xử tranh chấp | ✅ Đã chạy: **đánh đổi** (khung dùng chung 61.6% → 3.1%, MAE có mặt +1.20 [−0.35; +2.83]) | — | [XY_TRANH_CHAP_DEV_KET_QUA_20261203.md](XY_TRANH_CHAP_DEV_KET_QUA_20261203.md) |
-| Slide | ⬜ Chưa làm — chờ kết quả bước 1 (+ bước 0) | Trí / assistant | — |
+| Slide | ⬜ Chưa làm. Đã đủ số cho slide PΔ và slide bước 4; slide "Vì sao P chưa đóng góp" chờ nhãn bước 1 | Trí / assistant | — |
 
 Đề xuất đã sửa: [HUONG_THU_P_DELTA_V2_20261203.md](HUONG_THU_P_DELTA_V2_20261203.md).
 
