@@ -1,5 +1,26 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 04/12/2026 — bước 0 PΔ trên Kaggle T4: RUN_STAGE2 (assistant)
+
+Trí chạy notebook `kaggle_p_delta_dev.ipynb` `MODE="step0"` (commit `c45e862`, Kaggle T4, stamp `20261204_0020`) và gửi `for_repo_20261204_0020.zip`.
+
+- **Kiểm:**
+  - giải nén vào thư mục tạm riêng;
+  - sha256 cả 5 file khớp `FILES_20261204_0020.json`;
+  - `tool_sha256` khớp script trong repo;
+  - protocol sha khớp bản khóa;
+  - Kiểm A lệch 3.28e-07, K1 4.47e-08, K2 1.10e-06 (188 crop khớp cache).
+- **Kết quả** (`results/countgdpp/p_delta_step0_dev_20261204_0020/`): quyết định `RUN_STAGE2`.
+  - PΔ = P 4/41;
+  - fallback có mặt 13/37;
+  - PΔ ≠ P-gate 19/24;
+  - k của PΔ: 0×36, 1×4, 2×1, 3×19;
+  - `people` fallback 4/5 (crop người thua `motorbikes`/`cars`).
+- **Còn:**
+  - Trí duyệt bước 3 (`MODE="stage2"`, `STEP0_DIR` như trên) — cần push commit này trước;
+  - Triệu gán nhãn (không mở thư mục bước 0 trước khi nộp);
+  - tổng hợp nhãn với `--selection` của bước 0.
+
 ## 03/12/2026 (tối) — triển khai PΔ: khóa giao thức, code + notebook Kaggle 2×T4, xuất gói gán nhãn, chạy bước 4 (assistant)
 
 Trí đồng ý triển khai ("rồi triển khai giúp tôi"; bước nặng chạy Kaggle 2×T4).

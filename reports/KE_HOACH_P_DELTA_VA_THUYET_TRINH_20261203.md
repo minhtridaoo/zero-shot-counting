@@ -4,15 +4,15 @@
 
 ## Tiến độ (cập nhật live — sửa mục này mỗi khi xong một việc)
 
-*Cập nhật lần cuối: 03/12/2026, 23:59.*
+*Cập nhật lần cuối: 04/12/2026 — đã có kết quả bước 0.*
 
 | Bước | Trạng thái | Ai làm tiếp | File |
 |---|---|---|---|
 | Khóa giao thức | ✅ Đã khóa (v2 `e55532f3…`, khai báo bước 4 `e691a8c9…`) | — | [PROTOCOL_LOCK.json](../experiments/p_delta/PROTOCOL_LOCK.json) |
 | Code | ✅ Xong và tự kiểm trên dữ liệu giả. Chưa chạy thử được `run_p_delta.py` và `step0_clip_scores.py` (cần GPU) | — | [experiments/p_delta/README.md](../experiments/p_delta/README.md) |
 | 1. Kiểm người | 🟡 Gói đã xuất (198 crop) — **chờ Triệu gán 198, Trí gán 40** | Triệu, Trí | `HANDOFF/p_delta_label_package_20261203_1651.zip`; khóa `results/countgdpp/p_delta_human_eval_dev_20261203_1651/` |
-| 2. Bước 0 | 🟡 Notebook sẵn sàng — **chờ push nhánh rồi chạy Kaggle `MODE="step0"`** | Trí hoặc Triệu | [kaggle_p_delta_dev.ipynb](../experiments/p_delta/kaggle_p_delta_dev.ipynb) |
-| 3. Lượt 2 PΔ | ⏸ Chờ bước 0 ra `RUN_STAGE2` **và** Trí duyệt | Trí | như trên, `MODE="stage2"` |
+| 2. Bước 0 | ✅ Đã chạy Kaggle T4 (04/12, commit `c45e862`). K1/K2 đạt. **Quyết định: `RUN_STAGE2`** (PΔ = P ở 4/41; fallback 13/37; PΔ ≠ P-gate 19) | — | [results/countgdpp/p_delta_step0_dev_20261204_0020/summary.json](../results/countgdpp/p_delta_step0_dev_20261204_0020/summary.json) |
+| 3. Lượt 2 PΔ | ⏸ Bước 0 đã ra `RUN_STAGE2` — **chờ Trí duyệt**, rồi push và chạy Kaggle `MODE="stage2"`, `STEP0_DIR="results/countgdpp/p_delta_step0_dev_20261204_0020"` | Trí | [kaggle_p_delta_dev.ipynb](../experiments/p_delta/kaggle_p_delta_dev.ipynb) |
 | 4. Phân xử tranh chấp | ✅ Đã chạy: **đánh đổi** (khung dùng chung 61.6% → 3.1%, MAE có mặt +1.20 [−0.35; +2.83]) | — | [XY_TRANH_CHAP_DEV_KET_QUA_20261203.md](XY_TRANH_CHAP_DEV_KET_QUA_20261203.md) |
 | Slide | ⬜ Chưa làm — chờ kết quả bước 1 (+ bước 0) | Trí / assistant | — |
 
@@ -104,6 +104,14 @@ Thêm một phép đọc thăm dò, không dùng để chọn gì: so sai số B
 **Luận điểm slide khi dừng:** "Đối chiếu với 44 lớp khác chỉ đổi bộ mẫu ở X/41 query (fallback Y), nên không đủ tạo khác biệt ở lượt 2. Cùng với bước 1, điều này cho thấy nút thắt nằm ở …"
 
 **Thời gian:** viết code 2–3 giờ, Kaggle dưới 15 phút (ước tính, chưa đo).
+
+**✅ Kết quả bước 0 (04/12, Kaggle T4, `results/countgdpp/p_delta_step0_dev_20261204_0020/`).** K1 lệch 4.5e-08, K2 lệch 1.1e-06 (188 crop khớp cache). Quyết định **`RUN_STAGE2`**, không chạm luật dừng nào:
+
+- PΔ trùng bộ mẫu với P ở **4/41** query có ứng viên. Trong 37 query khác P: 16 là PΔ bỏ hết mẫu (fallback B0), 20 là đổi một phần bộ mẫu, 1 là đổi hẳn.
+- PΔ fallback ở **13/37** query có mặt. Lượt 2 chạy 24 lần thay vì 40. PΔ không chọn mẫu nào ở query vắng mặt (P chọn ở 3).
+- PΔ ≠ P-gate ở **19/24** query có mẫu, nên tách được tác dụng "chọn mẫu nào" khỏi "có chạy lượt 2 không".
+- 89/198 ứng viên bị loại vì thua một lớp khác; lớp thắng hay gặp nhất là `motorbikes`, `cars`, `rulers`, `windows`.
+- **`people` fallback 4/5 query có mặt.** Crop người (người ngồi trên xe máy, người cạnh ô tô) bị CLIP thấy giống `motorbikes`/`cars` hơn. Đúng ví dụ người–xe của thầy: PΔ không chọn được mẫu người.
 
 ---
 
@@ -224,7 +232,7 @@ Luận điểm slide: nút thắt của X/Y là **bộ phân biệt** (CLIP trê
 - [x] Đã tạo `experiments/p_delta/` và script mới; không sửa `.py` cũ.
 - [x] Đã xuất crop (03/12, máy Trí).
 - [x] Đồng ý chạy bước 0 trên Kaggle. **Còn: push nhánh lên GitHub** (notebook clone từ đó) rồi bấm chạy.
-- [ ] Bước 3: duyệt **riêng** sau khi thấy kết quả bước 0.
+- [ ] Bước 3: duyệt **riêng** sau khi thấy kết quả bước 0. *Bước 0 đã ra `RUN_STAGE2` (04/12); chờ Trí ghi đồng ý ở đây.*
 - [x] Mọi script tự dừng nếu thư mục output đã có. Stamp theo giờ chạy.
 
 **Bước 4**
