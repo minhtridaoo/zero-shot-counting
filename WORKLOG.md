@@ -18,7 +18,7 @@ Trí chạy notebook `MODE="stage2"` (commit `989a71d`, stamp `20261204_0032`, 2
   - PΔ − B0 +0.92 [+0.07; +1.92].
   - Phần giảm lỗi so với P (−99) gần hết ở 16 query PΔ tắt lượt 2 (−94).
   - A1, A2 không đạt nên **Mức A không đạt dù A3 ra sao**; Mức B không đạt.
-  - Đọc là: chọn mẫu nào trong top-5 gần như không đổi số đếm; nút thắt là cách lượt 2 dùng exemplar.
+  - Đọc là: chọn mẫu nào trong top-5 gần như không đổi số đếm. *Sửa 04/12:* chưa chốt được nút thắt là "lượt 2 không nhạy với mẫu" hay "top-5 hiếm có mẫu tốt"; nhãn bước 1 dùng để tách hai cách này.
 - **Còn:**
   - Triệu/Trí gán nhãn (để giải thích cơ chế, không đổi kết luận);
   - tổng hợp nhãn + A3 cho đủ hồ sơ;

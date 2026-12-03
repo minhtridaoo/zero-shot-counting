@@ -74,11 +74,16 @@ Cách đọc cụ thể từ mục 3, chặt hơn câu trên:
 3. **Lượt 2 vẫn có hại dù mẫu nào.** Ở 24 query cả hai đều chạy lượt 2, B0 (141) tốt hơn cả P (201) lẫn PΔ (196). PΔ vẫn kém B0 tổng thể (+0.92, CI không chứa 0).
 4. **Thêm F thì PΔ kém hơn.** PΔ+F bớt đếm thừa (24) nhưng đếm thiếu tăng mạnh (232 so với 126 của P+F), FPR về 0. F được chọn cho đầu ra của P. Áp lên đầu ra PΔ (ít khung hơn vì nhiều query là B0) thì lọc quá tay, giống hiện tượng "lọc hai lần" ở thí nghiệm A.
 
-**Trả lời câu hỏi nghiên cứu (v2 §1):** dữ liệu dev nghiêng về **khả năng 2**. Vấn đề không nằm ở việc chọn mẫu nào trong top-5, mà ở **cách CountGD++ lượt 2 dùng exemplar** trên ảnh nhiều loại. Điều này khớp với B2 − B0 = +2.87 trên dev, +1.90 trên test. Nhãn người ở bước 1 sẽ cho biết thêm top-5 có chứa mẫu tốt hay không.
+**Trả lời câu hỏi nghiên cứu (v2 §1) — CHƯA chốt, cần nhãn bước 1.** Việc PΔ ≈ P-gate có hai cách giải thích, và số đếm không phân biệt được hai cách này:
+
+- **(a) Lượt 2 không nhạy với chất lượng mẫu:** dù đưa mẫu tốt hay mẫu xấu, CountGD++ lượt 2 vẫn cho số gần như nhau và vẫn gây hại trên ảnh nhiều loại. Khi đó nút thắt là cách lượt 2 dùng exemplar (khả năng 2). Cách này khớp với B2 − B0 = +2.87 trên dev, +1.90 trên test.
+- **(b) Top-5 hiếm có mẫu tốt:** PΔ và P-gate chỉ đổi qua lại giữa các mẫu cùng xấu, nên số đếm không đổi. Khi đó nút thắt là nguồn ứng viên của lượt 1.
+
+**Nhãn người (bước 1) dùng để tách (a) với (b).** Nếu top-5 thường có `single_target` và PΔ chọn được nhiều mẫu tốt hơn P-gate mà số đếm vẫn y hệt, thì nghiêng về (a). Nếu top-5 hiếm có `single_target`, thì nghiêng về (b).
 
 ## 5. Câu dùng cho slide (nháp)
 
-> "Nhóm thử sửa bước chọn mẫu P: chỉ nhận ô cắt mà CLIP thấy giống lớp đích hơn cả 44 lớp khác (PΔ). PΔ đổi bộ mẫu ở 37/41 query và giảm MAE so với P (8.85 → 7.20). Nhưng khi giữ nguyên việc có chạy lượt 2 và số mẫu (đối chứng P-gate), chọn mẫu khác gần như không đổi số đếm (+0.02). Lợi ích chỉ đến từ việc **tắt lượt 2**. Vì vậy nút thắt của P không phải *chọn mẫu nào*, mà là *lượt 2 của CountGD++ dùng mẫu như thế nào* trên ảnh nhiều loại."
+> "Nhóm thử sửa bước chọn mẫu P: chỉ nhận ô cắt mà CLIP thấy giống lớp đích hơn cả 44 lớp khác (PΔ). PΔ đổi bộ mẫu ở 37/41 query và giảm MAE so với P (8.85 → 7.20). Nhưng khi giữ nguyên việc có chạy lượt 2 và số mẫu (đối chứng P-gate), chọn mẫu khác gần như không đổi số đếm (+0.02). Lợi ích chỉ đến từ việc **tắt lượt 2**. Nút thắt nằm ở *lượt 2 dùng mẫu thế nào* hay ở *top-5 không có mẫu tốt*: [điền theo kết quả nhãn người]."
 
 Chi tiết đáng nói: với `people`, PΔ quay về B0 ở 4/5 query, vì CLIP thấy crop người ngồi trên xe giống "motorbikes"/"cars" hơn. Đây đúng ví dụ người–xe của thầy.
 
