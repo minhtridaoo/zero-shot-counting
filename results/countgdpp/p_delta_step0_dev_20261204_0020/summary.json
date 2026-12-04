@@ -1,0 +1,157 @@
+{
+  "status": "STEP0_DECISION",
+  "decision": "RUN_STAGE2",
+  "stop_reasons": [],
+  "protocol_sha256": "e55532f3b22923e3c3ec96a542afb8c9b4c173c6da51a316f51ca60193ccae80",
+  "n_queries": 60,
+  "n_with_candidates": 41,
+  "n_present_with_candidates": 37,
+  "same_pdelta_p": 4,
+  "pdelta_fallback_present": 13,
+  "pdelta_ne_pgate": 19,
+  "pdelta_ne_p_queries": [
+    "d01_1",
+    "d01_2",
+    "d02_1",
+    "d02_2",
+    "d03_1",
+    "d03_2",
+    "d04_1",
+    "d04_2",
+    "d04_3",
+    "d05_1",
+    "d05_2",
+    "d06_1",
+    "d06_2",
+    "d07_1",
+    "d07_2",
+    "d08_2",
+    "d08_3",
+    "d09_1",
+    "d09_2",
+    "d10_2",
+    "d11_1",
+    "d11_2",
+    "d12_1",
+    "d12_2",
+    "d14_1",
+    "d15_1",
+    "d16_1",
+    "d16_2",
+    "d17_1",
+    "d17_2",
+    "d18_1",
+    "d18_2",
+    "d18_3",
+    "d19_1",
+    "d19_2",
+    "d20_1",
+    "d20_2"
+  ],
+  "k_distribution": {
+    "P": {
+      "3": 38,
+      "0": 20,
+      "1": 2
+    },
+    "PDelta": {
+      "0": 36,
+      "1": 4,
+      "3": 19,
+      "2": 1
+    }
+  },
+  "stage2_runs": {
+    "P": 40,
+    "PDelta": 24
+  },
+  "absent_with_exemplars": {
+    "P": 3,
+    "PDelta": 0
+  },
+  "present_by_super_category": {
+    "tableware": {
+      "queries": 4,
+      "fallback": 3,
+      "changed_vs_p": 4
+    },
+    "fruit": {
+      "queries": 4,
+      "fallback": 0,
+      "changed_vs_p": 4
+    },
+    "furniture": {
+      "queries": 5,
+      "fallback": 4,
+      "changed_vs_p": 5
+    },
+    "beach": {
+      "queries": 1,
+      "fallback": 0,
+      "changed_vs_p": 1
+    },
+    "person": {
+      "queries": 5,
+      "fallback": 4,
+      "changed_vs_p": 5
+    },
+    "vehicle": {
+      "queries": 8,
+      "fallback": 1,
+      "changed_vs_p": 7
+    },
+    "music": {
+      "queries": 2,
+      "fallback": 1,
+      "changed_vs_p": 2
+    },
+    "animal": {
+      "queries": 3,
+      "fallback": 0,
+      "changed_vs_p": 2
+    },
+    "building": {
+      "queries": 2,
+      "fallback": 0,
+      "changed_vs_p": 1
+    },
+    "locks": {
+      "queries": 1,
+      "fallback": 0,
+      "changed_vs_p": 1
+    },
+    "stationery": {
+      "queries": 2,
+      "fallback": 0,
+      "changed_vs_p": 2
+    }
+  },
+  "reject_reasons": {
+    "loses_to": 89,
+    "target_cos_below_0.20": 22
+  },
+  "top_negative_when_rejected": {
+    "motorbikes": 9,
+    "cars": 9,
+    "rulers": 8,
+    "windows": 8,
+    "knives": 7,
+    "pencils": 6,
+    "guitars": 6,
+    "pens": 5,
+    "glasses": 4,
+    "bananas": 4,
+    "amplifiers": 3,
+    "cats": 3,
+    "keys": 2,
+    "plates": 2,
+    "sheep": 2
+  },
+  "thresholds": {
+    "same_as_p": 37,
+    "fallback_present": 34,
+    "min_diff_pgate": 5
+  },
+  "clip_scores_sha256": "f9a3c12df09ab616c3c97df406379dc7b8f6116202c3225bc3964b254e3b17e9",
+  "tool_sha256": "ae43587df2ffff22c14d82a49c27f0d2ec8dbbaf32616be6e0298bfb96b54f42"
+}

@@ -1,5 +1,51 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 04/12/2026 (tiếp) — bước 3 PΔ trên Kaggle 2×T4: Mức A/B không đạt, lợi ích chỉ do tắt lượt 2 (assistant)
+
+Trí chạy notebook `MODE="stage2"` (commit `989a71d`, stamp `20261204_0032`, 2× Tesla T4, mỗi GPU 30 query) và gửi `cs331_4_12.zip` (cả thư mục Output).
+
+- **Kiểm:**
+  - giải nén vào thư mục tạm riêng;
+  - sha256 18 file khớp `FILES_20261204_0032.json`, zip con `for_repo` khớp thư mục ngoài;
+  - `tool_sha256` runner/common/evaluate khớp repo;
+  - cả hai shard `complete`; mọi kiểm tái lập trong runner đạt (lượt 1, ứng viên, B2, P, mẫu PΔ/P-gate);
+  - cosine khung cuối lệch bundle 0.0.
+- **Đưa vào repo:** `results/countgdpp/p_delta_dev_kaggle_2xt4_20261204_0032_{g0,g1,eval,kaggle_meta}/` (json/jsonl/txt).
+- **Kết quả** (`reports/P_DELTA_DEV_KET_QUA_20261204.md`):
+  - MAE: PΔ 7.20, P 8.85, P-gate 7.18, B0 6.28; PΔ+F 4.27, P+F 3.53, B2+F 3.73, C6 4.02;
+  - PΔ − P −1.65 [−3.30; −0.25];
+  - **PΔ − P-gate +0.02 [−0.08; +0.12]** (50/60 query bằng nhau);
+  - PΔ − B0 +0.92 [+0.07; +1.92].
+  - Phần giảm lỗi so với P (−99) gần hết ở 16 query PΔ tắt lượt 2 (−94).
+  - A1, A2 không đạt nên **Mức A không đạt dù A3 ra sao**; Mức B không đạt.
+  - Đọc là: chọn mẫu nào trong top-5 gần như không đổi số đếm. *Sửa 04/12:* chưa chốt được nút thắt là "lượt 2 không nhạy với mẫu" hay "top-5 hiếm có mẫu tốt"; nhãn bước 1 dùng để tách hai cách này.
+- **Còn:**
+  - Triệu/Trí gán nhãn (để giải thích cơ chế, không đổi kết luận);
+  - tổng hợp nhãn + A3 cho đủ hồ sơ;
+  - soạn slide dự phòng;
+  - thống nhất vị trí slide và câu ghi công.
+
+## 04/12/2026 — bước 0 PΔ trên Kaggle T4: RUN_STAGE2 (assistant)
+
+Trí chạy notebook `kaggle_p_delta_dev.ipynb` `MODE="step0"` (commit `c45e862`, Kaggle T4, stamp `20261204_0020`) và gửi `for_repo_20261204_0020.zip`.
+
+- **Kiểm:**
+  - giải nén vào thư mục tạm riêng;
+  - sha256 cả 5 file khớp `FILES_20261204_0020.json`;
+  - `tool_sha256` khớp script trong repo;
+  - protocol sha khớp bản khóa;
+  - Kiểm A lệch 3.28e-07, K1 4.47e-08, K2 1.10e-06 (188 crop khớp cache).
+- **Kết quả** (`results/countgdpp/p_delta_step0_dev_20261204_0020/`): quyết định `RUN_STAGE2`.
+  - PΔ = P 4/41;
+  - fallback có mặt 13/37;
+  - PΔ ≠ P-gate 19/24;
+  - k của PΔ: 0×36, 1×4, 2×1, 3×19;
+  - `people` fallback 4/5 (crop người thua `motorbikes`/`cars`).
+- **Còn:**
+  - Trí duyệt bước 3 (`MODE="stage2"`, `STEP0_DIR` như trên) — cần push commit này trước;
+  - Triệu gán nhãn (không mở thư mục bước 0 trước khi nộp);
+  - tổng hợp nhãn với `--selection` của bước 0.
+
 ## 03/12/2026 (tối) — triển khai PΔ: khóa giao thức, code + notebook Kaggle 2×T4, xuất gói gán nhãn, chạy bước 4 (assistant)
 
 Trí đồng ý triển khai ("rồi triển khai giúp tôi"; bước nặng chạy Kaggle 2×T4).

@@ -1,0 +1,96 @@
+{
+  "commit": "989a71da822b76cce8010dbfe661e7e3a0023202",
+  "stamp": "20261204_0032",
+  "files": [
+    {
+      "path": "log_g0.txt",
+      "bytes": 5106,
+      "sha256": "dff4141863c2eceaf78c55599270073b5f665b7077cb1f96c401e21ea48d9104"
+    },
+    {
+      "path": "log_g1.txt",
+      "bytes": 5138,
+      "sha256": "38adc78cf05bcb9a6d4edb3112e3962963384f0c362b74bfe630adbafb78f9ec"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_eval/result.json",
+      "bytes": 30015,
+      "sha256": "f04b529cde764d899b11972a54c2d254a970f833d95be9f41b6f21be1289c03a"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g0/candidates_multiclass.jsonl",
+      "bytes": 23073,
+      "sha256": "ff79ff919c01c6e8e6653e6de3582a02be2677ba465c4dc6417494585bb42931"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g0/predictions_B0.jsonl",
+      "bytes": 66038,
+      "sha256": "bea603b75adca5a8021754de3ed9823c6ace71d31a8830f4c5dc36e1d0071724"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g0/predictions_B2.jsonl",
+      "bytes": 82360,
+      "sha256": "21d504b11395f8453ad2b2adad13599874b06251d0c477bda2c4a0221fcdca33"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g0/predictions_P.jsonl",
+      "bytes": 80787,
+      "sha256": "9b5ac6d03a4cdb28eb2d37a0f79a23d3064e6e5cf8ee0da352e3fb64f1b12d59"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g0/predictions_PDelta.jsonl",
+      "bytes": 71078,
+      "sha256": "31cf0d7bcf74132042db263031760af476e96e30517577489ac7aebc3af91ea2"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g0/predictions_P_gate.jsonl",
+      "bytes": 71543,
+      "sha256": "d689b7e08d0d5e30dc2967a432d65c7655016d4d7bb6108742c7bd8c7caef9c8"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g0/run_config.json",
+      "bytes": 8480,
+      "sha256": "2c064de35a033fec2accf16852b7b7242db49eb438fb40dac72ae1da6451fc4e"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g1/candidates_multiclass.jsonl",
+      "bytes": 28463,
+      "sha256": "4d051600fa61ba251dd4859e4c28ee8184cf323881c126f3766982c33a8c49ff"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g1/predictions_B0.jsonl",
+      "bytes": 55789,
+      "sha256": "757d9e1ce041079dce1f4967817c915a7b000ce01571d78a3829190c58866b3d"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g1/predictions_B2.jsonl",
+      "bytes": 74019,
+      "sha256": "9cc1dbd5379b4ea06584aa2f02d3fb84c4f53216d96385ee4a8ce398b6125b1e"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g1/predictions_P.jsonl",
+      "bytes": 72406,
+      "sha256": "3fb1304ca8f3e6ca30d9f21bd8ea59c1c2a3e4f6705a155c5c5a82a672b7a650"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g1/predictions_PDelta.jsonl",
+      "bytes": 63178,
+      "sha256": "0d9f0f8ccc1fd9ad1aa55145be03f1e527ff85236f5c3943342688eca5c845ec"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g1/predictions_P_gate.jsonl",
+      "bytes": 63074,
+      "sha256": "91e34b606b309b2c64a8015c0b72d1024ce17812a43de86f143c51a942231ccc"
+    },
+    {
+      "path": "p_delta_dev_kaggle_2xt4_20261204_0032_g1/run_config.json",
+      "bytes": 8456,
+      "sha256": "cc0eb9e8abab6957f6fcaca494b845f6fc9428d0df5a7e4212e8dadab8da00ce"
+    },
+    {
+      "path": "packages.txt",
+      "bytes": 1346,
+      "sha256": "1d53c2b31d7d75c2562f9c3585cefe8c4f9a32a49009a15f3422d2cefec003be"
+    }
+  ]
+}

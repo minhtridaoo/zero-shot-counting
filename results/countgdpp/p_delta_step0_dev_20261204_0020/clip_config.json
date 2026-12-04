@@ -1,0 +1,62 @@
+{
+  "status": "STEP0_CLIP_OK",
+  "protocol_sha256": "e55532f3b22923e3c3ec96a542afb8c9b4c173c6da51a316f51ca60193ccae80",
+  "device": "Tesla T4",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.44.2",
+  "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "prompt_fix": {
+    "sheeps": "sheep",
+    "cigaretts": "cigarettes"
+  },
+  "n_crops": 198,
+  "k1_max_abs_diff_vs_candidates": 4.470348358154297e-08,
+  "k2_max_abs_diff_vs_xy_cache": 1.1026859283447266e-06,
+  "k2_matched": 188,
+  "k2_unmatched": [
+    [
+      "d04_2",
+      4
+    ],
+    [
+      "d04_2",
+      2
+    ],
+    [
+      "d04_3",
+      5
+    ],
+    [
+      "d04_3",
+      6
+    ],
+    [
+      "d07_1",
+      33
+    ],
+    [
+      "d09_1",
+      11
+    ],
+    [
+      "d10_2",
+      2
+    ],
+    [
+      "d14_1",
+      5
+    ],
+    [
+      "d15_2",
+      2
+    ],
+    [
+      "d20_2",
+      6
+    ]
+  ],
+  "k2_texts": 43,
+  "seconds": 5.1,
+  "candidates_sha256": "c958870e0739d9e47458dacba361827f6556d688fcd104e0c0fb33dae85b917b",
+  "tool_sha256": "6ad6becd21c13926eebdd5751e0322c3e943ebf6b64be7acaed1f154eed5f464"
+}

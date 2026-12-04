@@ -1,0 +1,49 @@
+Validated 30 queries / 10 images; step0=RUN_STAGE2
+/tmp/venv310/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/tmp/venv310/lib/python3.10/site-packages/torch/functional.py:534: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3595.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+final text_encoder_type: checkpoints/bert-base-uncased
+load tokenizer done.
+Some weights of BertModel were not initialized from the model checkpoint at checkpoints/bert-base-uncased and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+final text_encoder_type: checkpoints/bert-base-uncased
+load tokenizer done.
+/tmp/CS331/CountGDPlusPlus/process_folder.py:138: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  checkpoint = torch.load(args.pretrain_model_path, map_location="cpu")["model"]
+/tmp/venv310/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+/tmp/venv310/lib/python3.10/site-packages/transformers/modeling_utils.py:1126: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+/tmp/CS331/CountGDPlusPlus/models/GroundingDINO/transformer.py:873: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+1/30 d01_1 plates: B0=20(0), B2=19(3), P=19(3), PDelta=20(0), P_gate=20(0)
+2/30 d01_2 cups: B0=7(0), B2=6(3), P=6(3), PDelta=8(1), P_gate=7(1)
+3/30 d01_3 forks: B0=0(0), B2=0(0), P=0(0), PDelta=0(0), P_gate=0(0)
+4/30 d02_1 bananas: B0=7(0), B2=9(3), P=9(3), PDelta=8(3), P_gate=9(3)
+5/30 d02_2 oranges: B0=12(0), B2=12(3), P=12(3), PDelta=12(3), P_gate=12(3)
+6/30 d02_3 pears: B0=0(0), B2=0(0), P=0(0), PDelta=0(0), P_gate=0(0)
+7/30 d03_1 chairs: B0=28(0), B2=43(3), P=44(3), PDelta=28(0), P_gate=28(0)
+8/30 d03_2 beach umbrellas: B0=3(0), B2=41(3), P=41(3), PDelta=33(1), P_gate=33(1)
+9/30 d03_3 cats: B0=0(0), B2=0(0), P=0(0), PDelta=0(0), P_gate=0(0)
+10/30 d04_1 people: B0=24(0), B2=30(3), P=29(3), PDelta=24(0), P_gate=24(0)
+11/30 d04_2 cars: B0=10(0), B2=10(3), P=10(3), PDelta=10(3), P_gate=10(3)
+12/30 d04_3 boats: B0=10(0), B2=10(3), P=10(1), PDelta=10(0), P_gate=10(0)
+13/30 d05_1 people: B0=11(0), B2=13(3), P=12(3), PDelta=11(0), P_gate=11(0)
+14/30 d05_2 motorbikes: B0=14(0), B2=13(3), P=13(3), PDelta=14(3), P_gate=13(3)
+15/30 d05_3 boats: B0=0(0), B2=0(0), P=0(0), PDelta=0(0), P_gate=0(0)
+16/30 d06_1 people: B0=9(0), B2=9(3), P=9(3), PDelta=9(0), P_gate=9(0)
+17/30 d06_2 motorbikes: B0=9(0), B2=9(3), P=9(3), PDelta=9(3), P_gate=9(3)
+18/30 d06_3 cars: B0=0(0), B2=0(0), P=0(0), PDelta=0(0), P_gate=0(0)
+19/30 d07_1 amplifiers: B0=30(0), B2=29(3), P=26(3), PDelta=30(0), P_gate=30(0)
+20/30 d07_2 guitars: B0=23(0), B2=23(3), P=23(3), PDelta=23(3), P_gate=23(3)
+21/30 d07_3 key holders: B0=18(0), B2=24(3), P=18(0), PDelta=18(0), P_gate=18(0)
+22/30 d18_1 rulers: B0=17(0), B2=17(3), P=17(3), PDelta=18(3), P_gate=17(3)
+23/30 d18_2 pencils: B0=18(0), B2=18(3), P=18(3), PDelta=18(3), P_gate=18(3)
+24/30 d18_3 pens: B0=16(0), B2=17(3), P=17(3), PDelta=16(0), P_gate=16(0)
+25/30 d19_1 forks: B0=27(0), B2=36(3), P=36(3), PDelta=27(0), P_gate=27(0)
+26/30 d19_2 knives: B0=3(0), B2=28(3), P=28(3), PDelta=3(0), P_gate=3(0)
+27/30 d19_3 plates: B0=0(0), B2=0(0), P=0(0), PDelta=0(0), P_gate=0(0)
+28/30 d20_1 lemons: B0=24(0), B2=23(3), P=23(3), PDelta=23(3), P_gate=23(3)
+29/30 d20_2 apples: B0=21(0), B2=30(3), P=30(3), PDelta=29(3), P_gate=30(3)
+30/30 d20_3 red currants: B0=0(0), B2=0(0), P=0(0), PDelta=0(0), P_gate=0(0)
