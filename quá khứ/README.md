@@ -20,3 +20,5 @@ Bổ sung [2026-10-22_truoc_dong_bo_P4.zip](snapshots/2026-10-22_truoc_dong_bo_P
 Bổ sung [2026-10-27_truoc_pull.zip](snapshots/2026-10-27_truoc_pull.zip): sao lưu 13 file tracked đang sửa và 20 file untracked trước pull d6db189, kèm patch và manifest SHA-256. Stash a34cf35 cũng được giữ để phục hồi; không apply lại sau khi đã hợp nhất. Không có đầu việc mới trong archive.
 
 Bổ sung [2026-10-27_truoc_sua_giao_viec_T1_T4.zip](snapshots/2026-10-27_truoc_sua_giao_viec_T1_T4.zip): 15 tài liệu trước sửa kế hoạch V2; manifest có hash tài liệu và 55 file code/dữ liệu/kết quả cần giữ nguyên. Chỉ dùng khôi phục hoặc đối chiếu, không có đầu việc mới.
+
+Bổ sung [2026-12-04_don_dep](2026-12-04_don_dep/README.md): bản đầy đủ của `BAT_DAU_SESSION_MOI.md` trước khi gọn lại còn trạng thái hiện tại (các mục cập nhật 10/11 → 04/12). Không có đầu việc mới.

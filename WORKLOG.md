@@ -1,5 +1,35 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 04/12/2026 (tối) — góp ý đề xuất của Triệu sau PΔ, lập đề xuất bản 2 + roadmap O → N, gọn workspace (assistant)
+
+Trí gửi kế hoạch nghiên cứu sau PΔ của Triệu (Codex soạn) và nhờ xem, rồi lập phương hướng triển khai, vẽ roadmap, cập nhật file liên quan và gọn workspace.
+
+- **File mới:**
+  - `reports/TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md`: bản gốc của Triệu, chép nguyên byte (sha256 `cb9cf76b…`).
+  - `reports/HUONG_THU_N_NEGATIVE_V2_20261204.md`: bản sửa 2, **chưa khóa**.
+  - `roadmap/ROADMAP_HUONG_N_20261204.md`: sơ đồ Mermaid S0 → S6, cổng G1, bảng tiến độ live, ước lượng công sức.
+- **4 điểm sửa** so với bản gốc:
+  1. Artifact PΔ đã có trên main nên bỏ A0. Bản gốc dựa trên checkout `880e5fa` (25/11).
+  2. A2 trùng bước 1 (198 crop), không mở đợt gán nhãn mới.
+  3. Phép kiểm mẫu đúng (O1, trước gọi A3) chạy trước, làm cổng G1 cho N+/N±. Lý do: ở 24 query cả hai đều chạy lượt 2, B0 141 < P 201 / PΔ 196.
+  4. **Rò thông tin cấu trúc dev:** mỗi ảnh có cặp X/Y có mặt + 1 lớp vắng mặt (`absent_candidates.csv`: 14 dễ nhầm, 6 khác hẳn; 15/20 lớp vắng cùng siêu lớp Y). Thêm đối chứng N0-rand.
+- **Đã đọc mã:**
+  - runner P truyền negative rỗng (`run_b2_verified_pseudo.py:146`);
+  - exemplar âm thứ i gắn vào tên âm thứ i qua nhãn nhóm `ind + 1` (`groundingdino_app.py:498-521`), nên lớp âm không có mẫu vẫn phải giữ entry rỗng;
+  - điểm âm ở bộ lọc cuối là max của mọi token sau dấu "." đầu, gồm cả token `*` và [SEP] (`process_folder.py:212-237`).
+- **Gọn workspace:**
+  - `BAT_DAU_SESSION_MOI.md` từ 290 dòng còn trạng thái hiện tại; bản đầy đủ chép nguyên ở `quá khứ/2026-12-04_don_dep/`;
+  - `README.md` thêm roadmap mới, `experiments/p_delta/`, `experiments/xy_clip_assign/` và các báo cáo sau đồ án;
+  - `AGENTS.md` trỏ roadmap hiện hành;
+  - `KE_HOACH_P_DELTA…` trỏ sang hướng mới;
+  - `.gitattributes` giữ byte cho bản gốc Triệu và bản 2.
+- **Không dọn:** các worktree `.claude/worktrees/` khác. `cam-nang-main` và `kind-chaplygin-249b83` sạch, không còn commit ngoài main, có thể gỡ khi Trí đồng ý. `compare-zero-shot-counting-d5c246` (4 file) và `git-push-guide-8f66a6` (8 file) còn thay đổi chưa commit. Checkout chính đang ở `6143ec8`, có 6 file chưa commit; không đụng.
+- Không chạy mô hình, evaluator hay thí nghiệm. Không sửa code, freeze, dữ liệu hay kết quả.
+- **Còn:**
+  - Trí duyệt checklist §9 bản 2 → khóa sha256 (S0);
+  - Triệu gán 198, Trí gán 40 (S1);
+  - assistant viết `experiments/n_negative/` khi được phép (S2).
+
 ## 04/12/2026 (tiếp) — bước 3 PΔ trên Kaggle 2×T4: Mức A/B không đạt, lợi ích chỉ do tắt lượt 2 (assistant)
 
 Trí chạy notebook `MODE="stage2"` (commit `989a71d`, stamp `20261204_0032`, 2× Tesla T4, mỗi GPU 30 query) và gửi `cs331_4_12.zip` (cả thư mục Output).

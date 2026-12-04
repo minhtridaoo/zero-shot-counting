@@ -18,6 +18,8 @@
 
 Đề xuất đã sửa: [HUONG_THU_P_DELTA_V2_20261203.md](HUONG_THU_P_DELTA_V2_20261203.md).
 
+**Hướng tiếp theo (04/12):** PΔ khép lại ở đây. Bước 1 (gán nhãn) chuyển sang làm đầu vào cho hướng O → N: [HUONG_THU_N_NEGATIVE_V2_20261204.md](HUONG_THU_N_NEGATIVE_V2_20261204.md), tiến độ theo dõi ở [roadmap/ROADMAP_HUONG_N_20261204.md](../roadmap/ROADMAP_HUONG_N_20261204.md).
+
 **Quy ước máy chạy (Trí, 03/12):** bước nào nạp mô hình (CLIP, CountGD++) thì chạy **Kaggle 2×T4**. Máy cá nhân chỉ làm việc nhẹ: cắt ảnh, đọc JSON, tính metric.
 
 ## Tóm tắt thứ tự
