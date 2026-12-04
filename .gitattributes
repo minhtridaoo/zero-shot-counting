@@ -16,3 +16,7 @@
 /experiments/p_delta/** -text
 /HANDOFF/p_delta_label_package_*/** -text
 /experiments/xy_clip_assign/contested_only_dev.py -text
+# Hướng O → N (04/12/2026): bản gốc Triệu chép nguyên; bản 2 sẽ khóa sha256 sau khi Trí duyệt
+/reports/TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md -text
+/reports/HUONG_THU_N_NEGATIVE_V2_20261204.md -text
+/qu*/2026-12-04_don_dep/BAT_DAU_SESSION_MOI_truoc_20261204.md -text
