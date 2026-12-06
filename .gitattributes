@@ -21,3 +21,5 @@
 /reports/HUONG_THU_N_NEGATIVE_V2_20261204.md -text
 /qu*/2026-12-04_don_dep/BAT_DAU_SESSION_MOI_truoc_20261204.md -text
 /reports/HUONG_THU_N_NEGATIVE_V3_20261205.md -text
+# Hướng O → N bản 3 (06/12/2026): code, tên âm, khóa — giữ đúng byte vì hash ghi trong experiments/n_negative/PROTOCOL_LOCK.json
+/experiments/n_negative/** -text

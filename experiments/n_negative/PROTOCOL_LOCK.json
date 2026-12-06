@@ -1,0 +1,47 @@
+{
+  "status": "LOCKED",
+  "locked_at": "2026-12-06T18:01:19",
+  "protocol": "reports/HUONG_THU_N_NEGATIVE_V3_20261205.md",
+  "decisions_record": {
+    "chosen_direction": "Trí chốt bản 3 của Triệu (chat 06/12): 'chốt hướng đề xuất đã sửa của Triệu rồi plan cho tôi hướng triển khai'",
+    "implementation_go": "Trí (chat 06/12): 'rồi triển khai đi'; tác vụ nặng chạy Kaggle T4 x2",
+    "defaults_applied_by_assistant": "synonym_exclusion rỗng; ngân sách 60 phút/chế độ; chạy N trước, O1 sau khi có nhãn. Là đề xuất mặc định mục 3 của reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md; Trí/Triệu sửa được TRƯỚC khi chạy Kaggle (sửa thì dựng lại file tên âm và khóa lại).",
+    "checklist_section_11": "Chưa tick; assistant không tick hộ.",
+    "labeler_exposure": "Chưa ghi; bắt buộc ghi khi dựng manifest O (make_oracle_manifest.py --labeler-exposure)."
+  },
+  "note": "Khóa trước khi chạy bất kỳ suy luận O/N nào. Assistant ghi; không ký thay. Checklist §11 bản 3 chưa tick. Muốn đổi mặc định (bảng đồng nghĩa, ngân sách...) thì sửa protocol_v3.json, dựng lại negative_names_v3.json, xóa file khóa này và khóa lại TRƯỚC khi chạy Kaggle.",
+  "sha256": {
+    "reports/HUONG_THU_N_NEGATIVE_V3_20261205.md": "6bb3e7c5b732948342a022de01e7959ad2ac8c577090aa7547e61f561fec84c6",
+    "experiments/n_negative/protocol_v3.json": "e35340c56ec32dc4633028c9f30f98d535cb34692aae697464971239019cb0f1",
+    "experiments/n_negative/negative_names_v3.json": "f2cc690f289ccd678e094c4a4887ad4bfc59304fb2a9a0b1c30a3f05c28aabf7",
+    "experiments/n_negative/common_n.py": "8ca64609bab6fdc05b0c9ae70a22af18c22c4fdf82611e2836182cf97575aa08",
+    "experiments/n_negative/evaluate_n.py": "542abba432e9a17548cd089487372ac77ef67f9ab86e3b5cbd4df6e8fde7f694",
+    "experiments/n_negative/evaluate_o1.py": "ea6f39f3b48e4a32ae1f08ba5225f5577fb2042a9a690befdab69e5bc0716386",
+    "experiments/n_negative/make_negative_names.py": "95c867a6dc312475580922ef0a89aaad6c201aea33e9017296e617caf6a205e1",
+    "experiments/n_negative/make_oracle_manifest.py": "3b23d7b738cb77f93323c35ce8b00e61e94116f98390037a67f5c905da7131ce",
+    "experiments/n_negative/model_io.py": "2663c4d839b800f0fb61d7bd3eb09675d040c9cb798fd125ad33365b3ef487c7",
+    "experiments/n_negative/run_n_negative.py": "56213f2b653e7aaff2d76844d01838e3d0aee7387b466487d860cf4f7ef1f415",
+    "experiments/n_negative/run_oracle_o1.py": "3267954d99699d5b3d798d34d4b1bf32bc208af03a3ebe554cc9b53c81558587",
+    "experiments/n_negative/selftest_fake.py": "1522a54505e0f4f43935280c68790f1b2dda7699d0d1705476d7c887bda99d4f",
+    "experiments/countgdpp/dev_test_v2/dev/inputs.jsonl": "e0b420fc7585a2bc06d33070a8d99a73a17fb7ba10324a7c5289c289a3bf7cfd",
+    "experiments/countgdpp/dev_test_v2/dev/manifest.csv": "52d3f667bcd1b8bd8a7537504e9d8b45d5df50faac98a62b3b051cb5abaf6854",
+    "experiments/countgdpp/dev_test_v2/selection_meta.json": "64b161eeb3fa4dbbeb8f5250c2f86dafa1b414048467e5ed5ae8836cfbe308ec",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5/candidates.jsonl": "c958870e0739d9e47458dacba361827f6556d688fcd104e0c0fb33dae85b917b",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5/predictions_B2.jsonl": "c58dd099c719a621e6d97ef2e876c6d370e3286803c13d8be0d4e4bde343de89",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5/predictions_tau0.200.jsonl": "4ff72a7d009fd1bcf2769b0fd15910638b7339ab70ea82729be0b44b5ca81f41",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5_offline_T/bundle.json": "651a01c140c96cb0eef2b079727d00155f7e49d48e0f2aa7de4c46f3ada34aa9",
+    "results/countgdpp/freeze_v2_20261111.json": "64e89ef53eab306fdbb33cfc39797749ff17cc8635f46ae381d96e45c4f6736d",
+    "experiments/p_delta/common.py": "6d1269b30f5b4cfd2e88e0150d960ff06b5375c3027f3e3751fc1b71d26ddd32",
+    "experiments/countgdpp/p4_clip_score.py": "c51666fab1ae354bac8b4a31b6b26ceae93fe1e8404a4672f5b9d54f841cd771",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/blind_key.json": "61fb59a90f31975c7fc2d86c3ea46fa92aecd117095733b51ee57301881d9881",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/export_config.json": "bb227b5f2988688d83ea8ad8bd59ac52116e7c6ab79479f82cee186d1004f3b3"
+  },
+  "sha256_lf": {
+    "experiments/countgdpp/run_b0_batch.py": "1324c29994cf49f29ee7b604e723d9bd5dabbf3f962db2fe8189f35b2b4a7b76",
+    "experiments/countgdpp/run_b2_pilot.py": "c3f34561befcfafdab6c35114a4fba43828589754ff7932dce596522f77febc8",
+    "experiments/countgdpp/run_b2_verified_pseudo.py": "95adcbdfed56330bc3467034a1975f16ec8b70cbee1d62b3e9cc942db2807dbc",
+    "experiments/countgdpp/pseudo_clip_verifier.py": "27ff080bcda50082350a02eff13107178df54b3ebb13254cb91c21812d3c6209",
+    "experiments/countgdpp/apply_freeze_v2.py": "e9878e8c8bfef4ffe85bec354bd8b92f0e2760c580f66e8e135f82dedf9a06ac",
+    "results/countgdpp/checkpoint_audit_2026-10-14.json": "a97281c8807355c5d4a9838df376265db130bb9a2189cf9adf5bd45a2f66b4d0"
+  }
+}

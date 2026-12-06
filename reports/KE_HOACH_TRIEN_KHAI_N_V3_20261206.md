@@ -2,6 +2,8 @@
 
 *Assistant (Claude) soạn. **Trí chốt dùng bản 3 của Triệu làm hướng chính** (chat 06/12: "chốt hướng đề xuất đã sửa của Triệu rồi plan cho tôi hướng triển khai"). Đề xuất: [HUONG_THU_N_NEGATIVE_V3_20261205.md](HUONG_THU_N_NEGATIVE_V3_20261205.md) (chép nguyên byte, sha256 `6bb3e7c5…`). Roadmap và bảng tiến độ live: [roadmap/ROADMAP_HUONG_N_20261204.md](../roadmap/ROADMAP_HUONG_N_20261204.md).*
 
+*Cập nhật 06/12 (tối): **đã triển khai B (code) và khóa A4**: `experiments/n_negative/` (commit `c0a55b7`), tự kiểm dữ liệu giả PASS. Runbook: [experiments/n_negative/README.md](../experiments/n_negative/README.md). Việc tiếp: Trí chạy Kaggle `MODE="n"`.*
+
 *File này chỉ nói **làm thế nào**. Mọi quy tắc khoa học (biến thể, contrast, ngưỡng, bootstrap) theo bản 3; chỗ nào hai file khác nhau thì bản 3 thắng. Chưa khóa, chưa viết code, chưa chạy gì.*
 
 ## 1. Bản 3 thay đổi gì cho việc triển khai

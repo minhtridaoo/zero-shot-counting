@@ -22,6 +22,7 @@
 | `reports/` | **Báo cáo kết quả** dùng để viết báo cáo cuối (xem danh sách dưới) |
 | `experiments/countgdpp/` | Code chạy model + **dữ liệu đã khóa** (`p4_unseen_v1/`, `dev_test_v2/`, `m4_inputs/`) |
 | `experiments/p_delta/` | PΔ (03–04/12): code, notebook Kaggle 2×T4, `PROTOCOL_LOCK.json` (đã khóa hash, không sửa). Runbook `README.md` |
+| `experiments/n_negative/` | Hướng O → N bản 3 (06/12): code, tên âm, `PROTOCOL_LOCK.json` (đã khóa, không sửa), notebook Kaggle 2×T4. Runbook `README.md` |
 | `experiments/xy_clip_assign/` | Phân xử khung tranh chấp X/Y (bước 4, đã chạy 03/12) |
 | `experiments/benchmark_fscd147/` | Notebook Kaggle tái lập benchmark FSCD-147 |
 | `reports/CAM_NANG_ON_TAP_CHI_TIET.md` (+ `.html`) | **Cẩm nang ôn tập chi tiết (27/11):** từng bước theo Vì sao → Là gì → Làm thế nào → số liệu từ đâu, đúng thứ tự slide 47 trang (bản 01/12) |

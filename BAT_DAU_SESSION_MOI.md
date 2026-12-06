@@ -6,21 +6,21 @@
 
 - **Đồ án chính đã xong:** kết quả P+F đã khóa, test đã chạy một lần ([KET_QUA_TEST_CUOI_20261111.md](reports/KET_QUA_TEST_CUOI_20261111.md)). Báo cáo `final/report/main.pdf` (22 trang), slide `final/slides/main.pdf` (47 trang, bản Trí sửa 01/12), cẩm nang [CAM_NANG_ON_TAP_CHI_TIET.md](reports/CAM_NANG_ON_TAP_CHI_TIET.md). Buổi 02/12 chưa tới lượt nhóm thuyết trình.
 - **PΔ (hướng của Triệu, 02–04/12) đã chạy xong, Mức A/B không đạt:** PΔ − P −1.65 nhưng PΔ − P-gate +0.02 [−0.08; +0.12]. Lợi ích chỉ do tắt lượt 2 ([P_DELTA_DEV_KET_QUA_20261204.md](reports/P_DELTA_DEV_KET_QUA_20261204.md)). Bước 4 (phân xử tranh chấp): đánh đổi ([XY_TRANH_CHAP_DEV_KET_QUA_20261203.md](reports/XY_TRANH_CHAP_DEV_KET_QUA_20261203.md)).
-- **Hướng mới: O → N, Trí đã chốt bản 3 của Triệu (06/12).** Họ N (N0-img, N0-rand, N+, N±) luôn chạy đủ, so sánh chính **N± − N0-img**. O1 (mẫu đúng do người xác nhận) chỉ là chẩn đoán. N không cần nhãn nên chạy được trước O1. **Chưa khóa, chưa viết code, chưa chạy gì.**
+- **Hướng mới: O → N, Trí đã chốt bản 3 của Triệu (06/12). Code đã viết và khóa (06/12 tối), chưa chạy GPU.** Họ N (N0-img, N0-rand, N+, N±) luôn chạy đủ, so sánh chính **N± − N0-img**. O1 chỉ là chẩn đoán. N không cần nhãn nên chạy được trước O1.
   - Đề xuất bản 3: [reports/HUONG_THU_N_NEGATIVE_V3_20261205.md](reports/HUONG_THU_N_NEGATIVE_V3_20261205.md)
   - Kế hoạch triển khai: [reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md](reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md)
+  - **Runbook từng bước:** [experiments/n_negative/README.md](experiments/n_negative/README.md)
   - Roadmap + bảng tiến độ live: [roadmap/ROADMAP_HUONG_N_20261204.md](roadmap/ROADMAP_HUONG_N_20261204.md)
-  - Bản gốc 04/12 và bản 2 (có cổng G1, đã bỏ) chỉ còn để tra lịch sử.
+  - Khóa: `experiments/n_negative/PROTOCOL_LOCK.json`, commit `c0a55b7`. Tự kiểm dữ liệu giả `selftest_fake.py`: PASS.
 - **Sửa diễn giải PΔ:** câu "PΔ và P-gate bằng nhau 50/60 query" phóng đại, vì 36 query trong đó cả hai cùng bỏ lượt 2. Trên 24 query thật sự chạy lượt 2, chỉ **14/24** bằng nhau. Slide dùng số 14/24.
 
 ## Việc ngay tiếp theo
 
-1. **Trí + Triệu** tick checklist §11 bản 3. Đề xuất mặc định ở mục 3 của kế hoạch triển khai.
-2. **Triệu** ghi mức tiếp xúc trước khi gán nhãn. `blind_key.json` đã nằm trên Git từ 03/12 (commit `c45e862`).
-3. **Trí** gửi `p_delta_label_package_20261203_1651.zip` cho Triệu (zip không có trên Git; trên máy Trí ở `.claude/worktrees/kind-chaplygin-249b83/HANDOFF/`). Triệu gán 198 crop, Trí gán 40 (`?subset=1`).
-4. **Trí cho phép → assistant** viết `experiments/n_negative/`, dựng `negative_names_v3.json`, khóa sha256 (S2, S0). Tự kiểm dữ liệu giả cần Trí đồng ý.
-5. Khóa xong → Trí chạy họ N trên Kaggle 2×T4 (S5). Có nhãn → O0 → O1 (S3, S4).
-6. Slide: thêm slide dự phòng PΔ + bước 4 (đã đủ số). Chưa chốt vị trí slide và câu ghi công.
+1. **Trí** push nhánh và merge PR bằng **merge commit** (không squash, không xóa nhánh).
+2. **Triệu chạy N** (Trí nhờ 06/12), theo [HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md](HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md). Thứ tự: ghi mức tiếp xúc → gán 198 crop và nộp nhãn → **rồi mới** chạy N, vì người gán không được xem output N trước khi nộp. Chi tiết chạy: import `experiments/n_negative/kaggle_n_negative_dev.ipynb`, chọn GPU T4 x2 + Internet On, giữ `MODE = "n"` (`REPO_REF` đã điền `c0a55b7…`), Save & Run All. Tải `for_repo_<stamp>.zip` → gửi assistant hoặc giải nén vào `results/countgdpp/` rồi commit.
+3. **Trí** gửi zip gán nhãn cho Triệu (trên máy Trí ở `.claude/worktrees/kind-chaplygin-249b83/HANDOFF/`). **Triệu** ghi mức tiếp xúc với `blind_key.json`, rồi gán 198 crop; Trí gán 40 crop.
+4. **Trí làm O1 tối 06/12:** gán 40 crop; có nhãn → assistant chạy `summarize_human_eval.py` (một lần) + `make_oracle_manifest.py` → commit → Trí chạy Kaggle `MODE = "o1"`.
+5. Có kết quả → assistant viết báo cáo + slide dự phòng; Triệu rà. Trí/Triệu vẫn cần tick checklist §11 bản 3.
 
 ## Quy tắc cần nhớ
 
