@@ -73,4 +73,9 @@ Như bước 1, nhưng Ô 1 đặt `MODE = "o1"` và `REPO_REF` = **mã commit c
 
 ## Mã commit để chạy
 
-*(assistant điền sau khi khóa — xem mục cuối file.)*
+| Chế độ | `REPO_REF` | Ghi chú |
+|---|---|---|
+| `MODE = "n"` | `c0a55b796ea7cae1dccac7fe3adf8910f970dc85` | Commit chứa code + `PROTOCOL_LOCK.json` (khóa 06/12/2026 18:01). Notebook đã điền sẵn giá trị này |
+| `MODE = "o1"` | *(mã commit mới sau bước 3, có `ORACLE_LOCK.json`)* | Chưa có: chờ nhãn |
+
+Commit `c0a55b7` nằm trên nhánh `claude/delta-p-research-direction-1a9100`. Khi merge PR, dùng **Create a merge commit** (không squash) và không xóa nhánh, để Kaggle luôn lấy được đúng commit này.

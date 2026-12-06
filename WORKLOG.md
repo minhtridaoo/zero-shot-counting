@@ -1,5 +1,45 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 06/12/2026 (tối) — triển khai O → N bản 3: code, tên âm, khóa, notebook Kaggle 2×T4 (assistant)
+
+Trí: "rồi triển khai đi"; tác vụ nặng giao Trí chạy Kaggle T4 x2. Phần chốt đề xuất đã merge (PR #11, `4980da1`).
+
+- **Code mới** `experiments/n_negative/` (không sửa `.py` cũ hay `experiments/p_delta/`):
+  - `common_n.py`, `protocol_v3.json`, `make_negative_names.py`, `model_io.py`;
+  - `run_n_negative.py`, `run_oracle_o1.py`;
+  - `make_oracle_manifest.py`, `evaluate_n.py`, `evaluate_o1.py`;
+  - `make_lock.py`, `selftest_fake.py`;
+  - `kaggle_n_negative_dev.ipynb` (`MODE` `n` / `o1`, `REPO_REF` = mã commit);
+  - `README.md` (runbook).
+- **Tên âm** `negative_names_v3.json` (sha256 `f2cc690f…`):
+  - dựng lại khớp byte;
+  - mỗi query có 2 tên N0-img và 2 tên N0-rand;
+  - N0-rand trùng ít nhất 1 tên với N0-img ở 10/60 query, không rút lại (bản 3 §6.2).
+- **Khóa** `PROTOCOL_LOCK.json` (06/12 18:01), commit `c0a55b7`:
+  - 24 file băm nguyên byte (`-text`);
+  - 6 helper cũ băm sau chuẩn hóa LF, vì các file này không đặt `-text` (CRLF trên Windows, LF trên Kaggle);
+  - đã kiểm lại khóa trên blob git (đúng nội dung Kaggle sẽ clone): khớp.
+- **Mặc định áp dụng** (đề xuất mục 3 của kế hoạch triển khai, sửa được trước khi chạy): bảng đồng nghĩa rỗng; ngân sách 60 phút suy luận mỗi chế độ; chạy N trước O1.
+- **Tự kiểm dữ liệu giả** (CPU, không nạp mô hình): PASS, gồm
+  - tên âm tất định;
+  - bộ chọn §6.3: hòa lớp, dưới ngưỡng, box suy biến, tối đa 3, max subword;
+  - token và entry rỗng;
+  - `evaluate_n` dựng lại đúng B0 6.28, B2 9.15, P 8.85, C6 4.02, P+F 3.53 và đủ PASS / FAIL / INSUFFICIENT;
+  - `evaluate_o1`;
+  - `make_oracle_manifest` với nhãn giả.
+- **Kiểm tự động trong job GPU (chưa chạy được ở máy cá nhân):**
+  - B0/B2/P khớp bản lưu; ứng viên và cosine khớp `candidates.jsonl`;
+  - số nhóm token = 1 + số tên âm; token đích ở N0-img trùng B0;
+  - số token exemplar theo nhóm đúng; hợp đồng entry rỗng (N± toàn rỗng = N+);
+  - trần 60 phút.
+- Không chạy CountGD++/CLIP. Không đụng test, freeze, dữ liệu hay kết quả chính.
+- **Còn:**
+  - Trí push + merge (merge commit) → chạy Kaggle `MODE="n"`;
+  - gửi zip nhãn cho Triệu, Triệu ghi mức tiếp xúc, gán nhãn;
+  - O0 → O1;
+  - báo cáo;
+  - tick §11.
+
 ## 06/12/2026 — chốt bản 3 O → N của Triệu, lập kế hoạch triển khai (assistant)
 
 Triệu gửi bản 3 (Codex soạn 05/12, phản hồi bản 2). Trí nhờ xem, rồi chốt: "chốt hướng đề xuất đã sửa của Triệu rồi plan cho tôi hướng triển khai".
