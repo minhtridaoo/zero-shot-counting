@@ -1,0 +1,984 @@
+{
+  "status": "NEGATIVE_NAMES_V3",
+  "protocol": "reports/HUONG_THU_N_NEGATIVE_V3_20261205.md",
+  "seed": "20261204",
+  "rule_n0_rand": "sha256('20261204|image_id|query_id|target|c') tăng dần, hòa theo tên; lấy 2 tên đầu; sắp chữ cái",
+  "synonym_exclusion": {},
+  "vocabulary": [
+    "amplifiers",
+    "apples",
+    "balconies",
+    "bananas",
+    "beach umbrellas",
+    "bicycles",
+    "blackberries",
+    "blueberries",
+    "boats",
+    "bowls",
+    "cars",
+    "cats",
+    "chairs",
+    "cherries",
+    "cigarettes",
+    "cows",
+    "cups",
+    "desks",
+    "dogs",
+    "forks",
+    "glasses",
+    "goats",
+    "grapes",
+    "guitars",
+    "key holders",
+    "keys",
+    "knives",
+    "lemons",
+    "lighters",
+    "motorbikes",
+    "oranges",
+    "padlocks",
+    "pears",
+    "pencils",
+    "pens",
+    "people",
+    "plates",
+    "raspberries",
+    "red currants",
+    "rulers",
+    "sheep",
+    "spoons",
+    "strawberries",
+    "trucks",
+    "windows"
+  ],
+  "prompt_fix": {
+    "sheeps": "sheep",
+    "cigaretts": "cigarettes"
+  },
+  "inputs_sha256": {
+    "experiments/countgdpp/dev_test_v2/dev/inputs.jsonl": "e0b420fc7585a2bc06d33070a8d99a73a17fb7ba10324a7c5289c289a3bf7cfd",
+    "experiments/countgdpp/dev_test_v2/selection_meta.json": "64b161eeb3fa4dbbeb8f5250c2f86dafa1b414048467e5ed5ae8836cfbe308ec"
+  },
+  "queries": [
+    {
+      "query_id": "d01_1",
+      "image_id": "mcac_9",
+      "prompt": "plates",
+      "target": "plates",
+      "n0_img": [
+        "cups",
+        "forks"
+      ],
+      "n0_rand": [
+        "cows",
+        "desks"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d01_2",
+      "image_id": "mcac_9",
+      "prompt": "cups",
+      "target": "cups",
+      "n0_img": [
+        "forks",
+        "plates"
+      ],
+      "n0_rand": [
+        "forks",
+        "glasses"
+      ],
+      "overlap_img_rand": [
+        "forks"
+      ]
+    },
+    {
+      "query_id": "d01_3",
+      "image_id": "mcac_9",
+      "prompt": "forks",
+      "target": "forks",
+      "n0_img": [
+        "cups",
+        "plates"
+      ],
+      "n0_rand": [
+        "amplifiers",
+        "glasses"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d02_1",
+      "image_id": "mcac_43",
+      "prompt": "bananas",
+      "target": "bananas",
+      "n0_img": [
+        "oranges",
+        "pears"
+      ],
+      "n0_rand": [
+        "bicycles",
+        "pears"
+      ],
+      "overlap_img_rand": [
+        "pears"
+      ]
+    },
+    {
+      "query_id": "d02_2",
+      "image_id": "mcac_43",
+      "prompt": "oranges",
+      "target": "oranges",
+      "n0_img": [
+        "bananas",
+        "pears"
+      ],
+      "n0_rand": [
+        "pears",
+        "pencils"
+      ],
+      "overlap_img_rand": [
+        "pears"
+      ]
+    },
+    {
+      "query_id": "d02_3",
+      "image_id": "mcac_43",
+      "prompt": "pears",
+      "target": "pears",
+      "n0_img": [
+        "bananas",
+        "oranges"
+      ],
+      "n0_rand": [
+        "forks",
+        "pencils"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d03_1",
+      "image_id": "mcac_60",
+      "prompt": "chairs",
+      "target": "chairs",
+      "n0_img": [
+        "beach umbrellas",
+        "cats"
+      ],
+      "n0_rand": [
+        "apples",
+        "forks"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d03_2",
+      "image_id": "mcac_60",
+      "prompt": "beach umbrellas",
+      "target": "beach umbrellas",
+      "n0_img": [
+        "cats",
+        "chairs"
+      ],
+      "n0_rand": [
+        "goats",
+        "lemons"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d03_3",
+      "image_id": "mcac_60",
+      "prompt": "cats",
+      "target": "cats",
+      "n0_img": [
+        "beach umbrellas",
+        "chairs"
+      ],
+      "n0_rand": [
+        "blueberries",
+        "goats"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d04_1",
+      "image_id": "mcac_79",
+      "prompt": "people",
+      "target": "people",
+      "n0_img": [
+        "boats",
+        "cars"
+      ],
+      "n0_rand": [
+        "balconies",
+        "oranges"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d04_2",
+      "image_id": "mcac_79",
+      "prompt": "cars",
+      "target": "cars",
+      "n0_img": [
+        "boats",
+        "people"
+      ],
+      "n0_rand": [
+        "blueberries",
+        "windows"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d04_3",
+      "image_id": "mcac_79",
+      "prompt": "boats",
+      "target": "boats",
+      "n0_img": [
+        "cars",
+        "people"
+      ],
+      "n0_rand": [
+        "blueberries",
+        "goats"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d05_1",
+      "image_id": "mcac_85",
+      "prompt": "people",
+      "target": "people",
+      "n0_img": [
+        "boats",
+        "motorbikes"
+      ],
+      "n0_rand": [
+        "balconies",
+        "forks"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d05_2",
+      "image_id": "mcac_85",
+      "prompt": "motorbikes",
+      "target": "motorbikes",
+      "n0_img": [
+        "boats",
+        "people"
+      ],
+      "n0_rand": [
+        "apples",
+        "spoons"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d05_3",
+      "image_id": "mcac_85",
+      "prompt": "boats",
+      "target": "boats",
+      "n0_img": [
+        "motorbikes",
+        "people"
+      ],
+      "n0_rand": [
+        "plates",
+        "red currants"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d06_1",
+      "image_id": "mcac_96",
+      "prompt": "people",
+      "target": "people",
+      "n0_img": [
+        "cars",
+        "motorbikes"
+      ],
+      "n0_rand": [
+        "knives",
+        "padlocks"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d06_2",
+      "image_id": "mcac_96",
+      "prompt": "motorbikes",
+      "target": "motorbikes",
+      "n0_img": [
+        "cars",
+        "people"
+      ],
+      "n0_rand": [
+        "lemons",
+        "strawberries"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d06_3",
+      "image_id": "mcac_96",
+      "prompt": "cars",
+      "target": "cars",
+      "n0_img": [
+        "motorbikes",
+        "people"
+      ],
+      "n0_rand": [
+        "rulers",
+        "strawberries"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d07_1",
+      "image_id": "mcac_99",
+      "prompt": "amplifiers",
+      "target": "amplifiers",
+      "n0_img": [
+        "guitars",
+        "key holders"
+      ],
+      "n0_rand": [
+        "cows",
+        "keys"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d07_2",
+      "image_id": "mcac_99",
+      "prompt": "guitars",
+      "target": "guitars",
+      "n0_img": [
+        "amplifiers",
+        "key holders"
+      ],
+      "n0_rand": [
+        "bicycles",
+        "bowls"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d07_3",
+      "image_id": "mcac_99",
+      "prompt": "key holders",
+      "target": "key holders",
+      "n0_img": [
+        "amplifiers",
+        "guitars"
+      ],
+      "n0_rand": [
+        "balconies",
+        "keys"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d08_1",
+      "image_id": "mcac_116",
+      "prompt": "cats",
+      "target": "cats",
+      "n0_img": [
+        "dogs",
+        "goats"
+      ],
+      "n0_rand": [
+        "knives",
+        "pens"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d08_2",
+      "image_id": "mcac_116",
+      "prompt": "dogs",
+      "target": "dogs",
+      "n0_img": [
+        "cats",
+        "goats"
+      ],
+      "n0_rand": [
+        "chairs",
+        "glasses"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d08_3",
+      "image_id": "mcac_116",
+      "prompt": "goats",
+      "target": "goats",
+      "n0_img": [
+        "cats",
+        "dogs"
+      ],
+      "n0_rand": [
+        "plates",
+        "sheep"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d09_1",
+      "image_id": "mcac_119",
+      "prompt": "people",
+      "target": "people",
+      "n0_img": [
+        "cows",
+        "dogs"
+      ],
+      "n0_rand": [
+        "dogs",
+        "pens"
+      ],
+      "overlap_img_rand": [
+        "dogs"
+      ]
+    },
+    {
+      "query_id": "d09_2",
+      "image_id": "mcac_119",
+      "prompt": "dogs",
+      "target": "dogs",
+      "n0_img": [
+        "cows",
+        "people"
+      ],
+      "n0_rand": [
+        "cherries",
+        "desks"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d09_3",
+      "image_id": "mcac_119",
+      "prompt": "cows",
+      "target": "cows",
+      "n0_img": [
+        "dogs",
+        "people"
+      ],
+      "n0_rand": [
+        "desks",
+        "lemons"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d10_1",
+      "image_id": "mcac_130",
+      "prompt": "balconies",
+      "target": "balconies",
+      "n0_img": [
+        "grapes",
+        "windows"
+      ],
+      "n0_rand": [
+        "pens",
+        "windows"
+      ],
+      "overlap_img_rand": [
+        "windows"
+      ]
+    },
+    {
+      "query_id": "d10_2",
+      "image_id": "mcac_130",
+      "prompt": "windows",
+      "target": "windows",
+      "n0_img": [
+        "balconies",
+        "grapes"
+      ],
+      "n0_rand": [
+        "lighters",
+        "trucks"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d10_3",
+      "image_id": "mcac_130",
+      "prompt": "grapes",
+      "target": "grapes",
+      "n0_img": [
+        "balconies",
+        "windows"
+      ],
+      "n0_rand": [
+        "cows",
+        "cups"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d11_1",
+      "image_id": "mcac_145",
+      "prompt": "chairs",
+      "target": "chairs",
+      "n0_img": [
+        "desks",
+        "lemons"
+      ],
+      "n0_rand": [
+        "oranges",
+        "sheep"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d11_2",
+      "image_id": "mcac_145",
+      "prompt": "desks",
+      "target": "desks",
+      "n0_img": [
+        "chairs",
+        "lemons"
+      ],
+      "n0_rand": [
+        "balconies",
+        "cars"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d11_3",
+      "image_id": "mcac_145",
+      "prompt": "lemons",
+      "target": "lemons",
+      "n0_img": [
+        "chairs",
+        "desks"
+      ],
+      "n0_rand": [
+        "bananas",
+        "cigarettes"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d12_1",
+      "image_id": "mcac_146",
+      "prompt": "chairs",
+      "target": "chairs",
+      "n0_img": [
+        "desks",
+        "pencils"
+      ],
+      "n0_rand": [
+        "cigarettes",
+        "pencils"
+      ],
+      "overlap_img_rand": [
+        "pencils"
+      ]
+    },
+    {
+      "query_id": "d12_2",
+      "image_id": "mcac_146",
+      "prompt": "desks",
+      "target": "desks",
+      "n0_img": [
+        "chairs",
+        "pencils"
+      ],
+      "n0_rand": [
+        "dogs",
+        "lighters"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d12_3",
+      "image_id": "mcac_146",
+      "prompt": "pencils",
+      "target": "pencils",
+      "n0_img": [
+        "chairs",
+        "desks"
+      ],
+      "n0_rand": [
+        "boats",
+        "chairs"
+      ],
+      "overlap_img_rand": [
+        "chairs"
+      ]
+    },
+    {
+      "query_id": "d13_1",
+      "image_id": "mcac_152",
+      "prompt": "keys",
+      "target": "keys",
+      "n0_img": [
+        "key holders",
+        "padlocks"
+      ],
+      "n0_rand": [
+        "bananas",
+        "cups"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d13_2",
+      "image_id": "mcac_152",
+      "prompt": "padlocks",
+      "target": "padlocks",
+      "n0_img": [
+        "key holders",
+        "keys"
+      ],
+      "n0_rand": [
+        "bicycles",
+        "trucks"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d13_3",
+      "image_id": "mcac_152",
+      "prompt": "key holders",
+      "target": "key holders",
+      "n0_img": [
+        "keys",
+        "padlocks"
+      ],
+      "n0_rand": [
+        "beach umbrellas",
+        "pears"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d14_1",
+      "image_id": "mcac_164",
+      "prompt": "keys",
+      "target": "keys",
+      "n0_img": [
+        "key holders",
+        "padlocks"
+      ],
+      "n0_rand": [
+        "blackberries",
+        "motorbikes"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d14_2",
+      "image_id": "mcac_164",
+      "prompt": "key holders",
+      "target": "key holders",
+      "n0_img": [
+        "keys",
+        "padlocks"
+      ],
+      "n0_rand": [
+        "cherries",
+        "windows"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d14_3",
+      "image_id": "mcac_164",
+      "prompt": "padlocks",
+      "target": "padlocks",
+      "n0_img": [
+        "key holders",
+        "keys"
+      ],
+      "n0_rand": [
+        "cigarettes",
+        "windows"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d15_1",
+      "image_id": "mcac_190",
+      "prompt": "cars",
+      "target": "cars",
+      "n0_img": [
+        "boats",
+        "trucks"
+      ],
+      "n0_rand": [
+        "blackberries",
+        "knives"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d15_2",
+      "image_id": "mcac_190",
+      "prompt": "trucks",
+      "target": "trucks",
+      "n0_img": [
+        "boats",
+        "cars"
+      ],
+      "n0_rand": [
+        "cats",
+        "pencils"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d15_3",
+      "image_id": "mcac_190",
+      "prompt": "boats",
+      "target": "boats",
+      "n0_img": [
+        "cars",
+        "trucks"
+      ],
+      "n0_rand": [
+        "bowls",
+        "goats"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d16_1",
+      "image_id": "mcac_191",
+      "prompt": "people",
+      "target": "people",
+      "n0_img": [
+        "boats",
+        "trucks"
+      ],
+      "n0_rand": [
+        "amplifiers",
+        "spoons"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d16_2",
+      "image_id": "mcac_191",
+      "prompt": "trucks",
+      "target": "trucks",
+      "n0_img": [
+        "boats",
+        "people"
+      ],
+      "n0_rand": [
+        "balconies",
+        "cows"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d16_3",
+      "image_id": "mcac_191",
+      "prompt": "boats",
+      "target": "boats",
+      "n0_img": [
+        "people",
+        "trucks"
+      ],
+      "n0_rand": [
+        "rulers",
+        "sheep"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d17_1",
+      "image_id": "mcac_197",
+      "prompt": "cars",
+      "target": "cars",
+      "n0_img": [
+        "boats",
+        "trucks"
+      ],
+      "n0_rand": [
+        "dogs",
+        "pencils"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d17_2",
+      "image_id": "mcac_197",
+      "prompt": "trucks",
+      "target": "trucks",
+      "n0_img": [
+        "boats",
+        "cars"
+      ],
+      "n0_rand": [
+        "blueberries",
+        "boats"
+      ],
+      "overlap_img_rand": [
+        "boats"
+      ]
+    },
+    {
+      "query_id": "d17_3",
+      "image_id": "mcac_197",
+      "prompt": "boats",
+      "target": "boats",
+      "n0_img": [
+        "cars",
+        "trucks"
+      ],
+      "n0_rand": [
+        "guitars",
+        "strawberries"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d18_1",
+      "image_id": "mcac_206",
+      "prompt": "rulers",
+      "target": "rulers",
+      "n0_img": [
+        "pencils",
+        "pens"
+      ],
+      "n0_rand": [
+        "apples",
+        "beach umbrellas"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d18_2",
+      "image_id": "mcac_206",
+      "prompt": "pencils",
+      "target": "pencils",
+      "n0_img": [
+        "pens",
+        "rulers"
+      ],
+      "n0_rand": [
+        "blackberries",
+        "dogs"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d18_3",
+      "image_id": "mcac_206",
+      "prompt": "pens",
+      "target": "pens",
+      "n0_img": [
+        "pencils",
+        "rulers"
+      ],
+      "n0_rand": [
+        "bananas",
+        "rulers"
+      ],
+      "overlap_img_rand": [
+        "rulers"
+      ]
+    },
+    {
+      "query_id": "d19_1",
+      "image_id": "mcac_212",
+      "prompt": "forks",
+      "target": "forks",
+      "n0_img": [
+        "knives",
+        "plates"
+      ],
+      "n0_rand": [
+        "cows",
+        "pens"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d19_2",
+      "image_id": "mcac_212",
+      "prompt": "knives",
+      "target": "knives",
+      "n0_img": [
+        "forks",
+        "plates"
+      ],
+      "n0_rand": [
+        "sheep",
+        "windows"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d19_3",
+      "image_id": "mcac_212",
+      "prompt": "plates",
+      "target": "plates",
+      "n0_img": [
+        "forks",
+        "knives"
+      ],
+      "n0_rand": [
+        "cherries",
+        "pens"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d20_1",
+      "image_id": "mcac_228",
+      "prompt": "lemons",
+      "target": "lemons",
+      "n0_img": [
+        "apples",
+        "red currants"
+      ],
+      "n0_rand": [
+        "apples",
+        "people"
+      ],
+      "overlap_img_rand": [
+        "apples"
+      ]
+    },
+    {
+      "query_id": "d20_2",
+      "image_id": "mcac_228",
+      "prompt": "apples",
+      "target": "apples",
+      "n0_img": [
+        "lemons",
+        "red currants"
+      ],
+      "n0_rand": [
+        "grapes",
+        "oranges"
+      ],
+      "overlap_img_rand": []
+    },
+    {
+      "query_id": "d20_3",
+      "image_id": "mcac_228",
+      "prompt": "red currants",
+      "target": "red currants",
+      "n0_img": [
+        "apples",
+        "lemons"
+      ],
+      "n0_rand": [
+        "lighters",
+        "pears"
+      ],
+      "overlap_img_rand": []
+    }
+  ]
+}

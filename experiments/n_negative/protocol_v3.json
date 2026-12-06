@@ -1,0 +1,89 @@
+{
+  "status": "PROTOCOL_V3_MACHINE_READABLE",
+  "protocol_doc": "reports/HUONG_THU_N_NEGATIVE_V3_20261205.md",
+  "note": "Bản máy đọc của bản 3; chỗ nào khác tài liệu thì tài liệu thắng và phải viết bản khóa mới. Thăm dò trên dev tái sử dụng, không thay kết quả chính P+F, không chạy test.",
+  "data": {
+    "split": "dev_test_v2/dev",
+    "n_images": 20,
+    "n_queries": 60,
+    "present": 40,
+    "absent": 20
+  },
+  "constants": {
+    "tau_select": 0.23,
+    "tau_final": 0.23,
+    "max_exemplars_per_class": 3,
+    "seed_model": 42,
+    "seed_names": "20261204",
+    "n_rand_names": 2,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261204,
+    "bootstrap_unit": "image_id",
+    "gap_mae": 0.30,
+    "present_slack": 0.25,
+    "gpu_budget_minutes_per_mode": 60,
+    "tol_box_px": 0.001,
+    "tol_score": 1e-05
+  },
+  "negative_names": {
+    "n0_img": "tên query còn lại của cùng ảnh (input-only), áp prompt_fix, bỏ tên đích, sắp chữ cái",
+    "n0_rand": "2 tên từ 45 tên (đã áp prompt_fix); sha256('20261204|image_id|query_id|target|c') tăng dần, hòa theo tên; bỏ tên đích; sắp chữ cái",
+    "synonym_exclusion": {},
+    "synonym_note": "Rà 45 tên theo 13 siêu lớp: không thấy cặp đồng nghĩa thật. Ghi chú, KHÔNG loại: keys / key holders, glasses (nhiều nghĩa). Dễ nhầm không phải đồng nghĩa (bản 3 §6.2)."
+  },
+  "variants_n": {
+    "B0": "một lượt, không exemplar, không negative",
+    "B2": "pipeline gốc: lượt 1 -> 3 mẫu điểm cao nhất -> lượt 2",
+    "P": "CLIP tau 0.20, M = 5, tối đa 3 mẫu (freeze v2)",
+    "N0_img": "một lượt, tên đích + tên âm N0-img, không exemplar",
+    "N0_rand": "một lượt, tên đích + tên âm N0-rand, không exemplar",
+    "N_plus": "lượt 2 từ raw N0-img: <= 3 mẫu dương + mọi tên âm N0-img, không exemplar âm; không có mẫu dương -> = N0_img",
+    "N_pm": "như N_plus + <= 3 mẫu cho mỗi lớp âm (entry rỗng giữ vị trí); không mẫu dương -> = N0_img; không mẫu âm -> = N_plus"
+  },
+  "companions": {
+    "C6": "B0 + F riêng đã khóa trong freeze v2",
+    "P+F": "P + F chính đã khóa trong freeze v2",
+    "no_new_F": true,
+    "no_N_plus_F": true
+  },
+  "contrasts_n": {
+    "primary": ["N_pm", "N0_img"],
+    "ablation_negative_exemplar": ["N_pm", "N_plus"],
+    "ablation_positive_exemplar": ["N_plus", "N0_img"],
+    "text_secondary": [["N0_img", "B0"], ["N0_rand", "B0"], ["N0_img", "N0_rand"]],
+    "practical_secondary": [["N_pm", "C6"], ["N_pm", "P+F"]]
+  },
+  "decision_n": {
+    "guardrail_vs_B": "MAE_present(X) <= MAE_present(B) + 0.25 và FPR_absent(X) <= FPR_absent(B) và MeanAbsentCount(X) <= MeanAbsentCount(B)",
+    "main_signal": "MAE(N_pm) - MAE(N0_img) <= -0.30 và guardrail so N0_img",
+    "negative_exemplar_signal": "MAE(N_pm) - MAE(N_plus) <= -0.30 và guardrail so N_plus",
+    "practical_signal": "main_signal và với mỗi B in {C6, P+F}: MAE(N_pm) - MAE(B) <= -0.30 và guardrail so B",
+    "text_only_signal": "MAE(N0_img) < MAE(B0) nhưng main_signal hoặc negative_exemplar_signal không đạt",
+    "tradeoff": "MAE(N_pm) < MAE(N0_img) nhưng vi phạm guardrail so N0_img",
+    "states": ["PASS", "FAIL", "INSUFFICIENT"],
+    "ci_rule": "Đạt ngưỡng điểm nhưng CI 95% chứa 0 -> ghi 'tín hiệu chưa chắc'"
+  },
+  "o1": {
+    "subsets": {
+      "Q_ok": "query có mặt có >= 1 crop hợp lệ gán single_target trong top-5",
+      "Q_change": "Q_ok mà proposal của O-true khác O-top1",
+      "Q_same": "Q_ok trừ Q_change"
+    },
+    "variants": {
+      "O_top1": "1 bbox hợp lệ có rank CountGD nhỏ nhất trong top-5",
+      "O_true": "1 bbox single_target hợp lệ có rank nhỏ nhất trong top-5",
+      "B0": "không exemplar, không negative"
+    },
+    "primary": "Delta_select = MAE(O_true) - MAE(O_top1) trên Q_change",
+    "secondary": ["MAE(O_true) - MAE(O_top1) trên Q_ok", "Delta_use = MAE(O_true) - MAE(B0) trên Q_ok"],
+    "signal": "Delta_select <= -0.30; Delta_use <= 0 đọc độc lập",
+    "not_a_gate": true
+  },
+  "decisions_record": {
+    "chosen_direction": "Trí chốt bản 3 của Triệu (chat 06/12): 'chốt hướng đề xuất đã sửa của Triệu rồi plan cho tôi hướng triển khai'",
+    "implementation_go": "Trí (chat 06/12): 'rồi triển khai đi'; tác vụ nặng chạy Kaggle T4 x2",
+    "defaults_applied_by_assistant": "synonym_exclusion rỗng; ngân sách 60 phút/chế độ; chạy N trước, O1 sau khi có nhãn. Là đề xuất mặc định mục 3 của reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md; Trí/Triệu sửa được TRƯỚC khi chạy Kaggle (sửa thì dựng lại file tên âm và khóa lại).",
+    "checklist_section_11": "Chưa tick; assistant không tick hộ.",
+    "labeler_exposure": "Chưa ghi; bắt buộc ghi khi dựng manifest O (make_oracle_manifest.py --labeler-exposure)."
+  }
+}
