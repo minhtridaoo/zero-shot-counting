@@ -1,5 +1,7 @@
 # Hướng thử tiếp sau PΔ — bản 2: kiểm mẫu đúng (O) rồi mới thử negative prompting gốc (N)
 
+> **Đã thay bằng bản 3 (06/12):** [HUONG_THU_N_NEGATIVE_V3_20261205.md](HUONG_THU_N_NEGATIVE_V3_20261205.md). Trí chốt dùng bản 3. File này giữ để tra lịch sử; cổng G1 ở đây đã bỏ.
+
 - **Ngày:** 04/12/2026. **Trạng thái:** đề xuất bản 2, **chưa khóa, chưa chạy gì**. Trí duyệt checklist ở §9, sau đó mới khóa sha256 (giống PΔ).
 - **Nguồn:** bản gốc của Triệu (Codex soạn), chép nguyên ở [TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md](TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md). Bản này do assistant (Claude) sửa theo góp ý ngày 04/12, đã đối chiếu kết quả PΔ trên main và mã CountGD++.
 - **Roadmap (sơ đồ + lịch):** [roadmap/ROADMAP_HUONG_N_20261204.md](../roadmap/ROADMAP_HUONG_N_20261204.md).
