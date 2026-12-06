@@ -5,7 +5,7 @@
 
 **Bài toán:** cùng một ảnh có hai loại X và Y. Hỏi X thì phải đếm X; đổi sang Y thì phải đếm Y, không đếm lại vật của X. Hỏi loại không có trong ảnh thì phải trả 0.
 **Model:** CountGD++, không train lại. Cải tiến chính (đã khóa, test đã chạy) là **P+F**: CLIP kiểm mẫu tự chọn trước lượt 2 + lọc khung F.
-**Đang thử thêm sau đồ án (04/12):** PΔ đã xong (không đạt); hướng mới **O → N** (kiểm mẫu đúng, rồi negative prompting gốc), xem [roadmap/ROADMAP_HUONG_N_20261204.md](roadmap/ROADMAP_HUONG_N_20261204.md).
+**Đang thử thêm sau đồ án (04/12):** PΔ đã xong (không đạt); hướng mới **O → N** theo bản 3 của Triệu (Trí chốt 06/12): negative prompting gốc + chẩn đoán mẫu đúng, xem [roadmap/ROADMAP_HUONG_N_20261204.md](roadmap/ROADMAP_HUONG_N_20261204.md).
 
 ## Bản đồ thư mục
 
@@ -47,7 +47,7 @@
 8. [TOM_TAT_DU_AN_20261027.md](reports/TOM_TAT_DU_AN_20261027.md): tóm tắt dự án cho demo (bản 27/10). -> Hạn 2/12 báo cáo đồ án.
 9. [KET_QUA_TEST_CUOI_20261111.md](reports/KET_QUA_TEST_CUOI_20261111.md): kết quả test cuối (chạy một lần).
 10. Sau đồ án — PΔ: [HUONG_THU_P_DELTA_V2_20261203.md](reports/HUONG_THU_P_DELTA_V2_20261203.md) (đã khóa), [KE_HOACH_P_DELTA_VA_THUYET_TRINH_20261203.md](reports/KE_HOACH_P_DELTA_VA_THUYET_TRINH_20261203.md), [P_DELTA_DEV_KET_QUA_20261204.md](reports/P_DELTA_DEV_KET_QUA_20261204.md), [XY_TRANH_CHAP_DEV_KET_QUA_20261203.md](reports/XY_TRANH_CHAP_DEV_KET_QUA_20261203.md).
-11. Sau PΔ — hướng O → N: [TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md](reports/TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md) (bản gốc Triệu), [HUONG_THU_N_NEGATIVE_V2_20261204.md](reports/HUONG_THU_N_NEGATIVE_V2_20261204.md) (bản 2, chưa khóa).
+11. Sau PΔ — hướng O → N: [TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md](reports/TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md) (bản gốc Triệu), [HUONG_THU_N_NEGATIVE_V2_20261204.md](reports/HUONG_THU_N_NEGATIVE_V2_20261204.md) (bản 2, đã thay), **[HUONG_THU_N_NEGATIVE_V3_20261205.md](reports/HUONG_THU_N_NEGATIVE_V3_20261205.md) (bản 3, đang dùng)**, [KE_HOACH_TRIEN_KHAI_N_V3_20261206.md](reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md) (kế hoạch triển khai).
 
 ## Môi trường chạy
 

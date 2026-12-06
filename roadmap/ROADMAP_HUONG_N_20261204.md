@@ -1,61 +1,72 @@
-# Roadmap hướng thử tiếp sau PΔ: O (mẫu đúng) → N (negative prompting) — 04/12/2026
+# Roadmap hướng thử tiếp sau PΔ: O (chẩn đoán mẫu) + N (negative prompting gốc)
 
-*Assistant (Claude) soạn. Đề xuất chi tiết: [reports/HUONG_THU_N_NEGATIVE_V2_20261204.md](../reports/HUONG_THU_N_NEGATIVE_V2_20261204.md) (bản 2, **chưa khóa**). Bản gốc của Triệu: [reports/TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md](../reports/TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md). Kế hoạch cũ (đến 02/12): [KE_HOACH_HOAN_THANH_20261110.md](KE_HOACH_HOAN_THANH_20261110.md), đã xong phần chính.*
+*Cập nhật 06/12/2026 theo **bản 3 của Triệu, Trí đã chốt dùng** (chat 06/12).*
+
+- Đề xuất: [reports/HUONG_THU_N_NEGATIVE_V3_20261205.md](../reports/HUONG_THU_N_NEGATIVE_V3_20261205.md).
+- Kế hoạch triển khai chi tiết: [reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md](../reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md).
+- Lịch sử, không dùng nữa:
+  - bản gốc Triệu 04/12: [TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md](../reports/TRIEU_KE_HOACH_NGHIEN_CUU_P_SAU_PDELTA_20261204.md);
+  - bản 2 04/12, có cổng G1, nay đã bỏ: [HUONG_THU_N_NEGATIVE_V2_20261204.md](../reports/HUONG_THU_N_NEGATIVE_V2_20261204.md).
+
+**Khác bản 2:**
+- Không còn cổng G1: họ N (N0-img, N0-rand, N+, N±) **luôn chạy đủ**, so sánh chính cố định là **N± − N0-img**.
+- O1 chỉ là chẩn đoán, đọc trên Q_change và Q_ok.
+- N không cần nhãn, nên chạy được trước O1.
 
 ## Tiến độ (cập nhật live — sửa mỗi khi xong một việc)
 
-*Cập nhật lần cuối: 04/12/2026 — mới lập kế hoạch.*
+*Cập nhật lần cuối: 06/12/2026 — đã chốt bản 3, lập kế hoạch triển khai.*
 
 | Bước | Việc | Trạng thái | Ai làm tiếp |
 |---|---|---|---|
-| S0 | Trí duyệt bản 2 → khóa sha256 | ⬜ Chờ Trí đọc checklist §9 | Trí |
-| S1 | Gán nhãn bước 1 (198 crop + 40 đo đồng thuận) | 🟡 Gói đã xuất 03/12, chờ người gán | Triệu (198), Trí (40) |
-| S2 | Viết code `experiments/n_negative/` + tự kiểm dữ liệu giả | ⬜ Chờ S0 | assistant |
-| S3 | O0: tổng hợp nhãn → Q_ok | ⬜ Chờ S1 | assistant |
-| S4 | O1 trên Kaggle T4 → **cổng G1** | ⬜ Chờ S2, S3, Trí duyệt chạy | Trí |
-| S5 | N0-img, N0-rand (+ N+, N± nếu G1 đạt) | ⬜ Chờ S4 | Trí |
-| S6 | Phân tích → báo cáo kết quả, slide dự phòng / Future Work | ⬜ Chờ S5 | assistant, Triệu rà |
+| S0 | Chốt hướng | ✅ Trí chốt bản 3 (06/12) | — |
+| S0 | Tick checklist §11 bản 3; Triệu ghi mức tiếp xúc với `blind_key.json`; khóa sha256 | ⬜ Chờ | Trí, Triệu → assistant khóa |
+| S1 | Gán nhãn 198 crop + 40 đo đồng thuận | 🟡 Gói đã xuất 03/12, **chưa gửi Triệu** (zip không có trên Git) | Trí gửi zip → Triệu (198), Trí (40) |
+| S2 | Code `experiments/n_negative/` + `negative_names_v3.json` + notebook + README; tự kiểm dữ liệu giả | ⬜ Chờ Trí cho viết | assistant viết, Triệu rà |
+| S5 | Họ N + B0/B2/P/C6/P+F trên Kaggle 2×T4 | ⬜ Chờ S0 khóa + S2 | Trí |
+| S3 | O0: tổng hợp nhãn, dựng + khóa `oracle_manifest_v3.json` (Q_ok, Q_change) | ⬜ Chờ S1 | assistant |
+| S4 | O1 trên Kaggle (O-top1, O-true, B0) | ⬜ Chờ S2, S3 | Trí |
+| S6 | Báo cáo kết quả + slide dự phòng | ⬜ Chờ S4, S5 | assistant, Triệu rà |
 
 ## Sơ đồ
 
 ```mermaid
 flowchart TD
-    PD["PΔ xong 04/12<br/>PΔ − P-gate = +0.02 [−0.08; +0.12]<br/>lợi ích chỉ do tắt lượt 2"] --> Q{"Nút thắt là gì?<br/>(a) lượt 2 không nhạy với mẫu<br/>(b) top-5 hiếm có mẫu tốt"}
-    S0["S0 · Trí duyệt + khóa sha256 bản 2"] --> S2["S2 · Viết code experiments/n_negative/<br/>(máy cá nhân, dữ liệu giả)"]
-    Q --> S1["S1 · Gán nhãn 198 crop (Triệu) + 40 (Trí)"]
-    S1 --> S3["S3 · O0: tổng hợp nhãn → Q_ok<br/>(CPU, chạy một lần)"]
-    S3 --> K{"Q_ok có ≥ 8 query?"}
-    K -- "Không" --> B["Ghi kết luận (b): nguồn ứng viên thiếu<br/>O2 bbox người vẽ — chỉ nếu Trí duyệt"]
-    K -- "Có" --> S4["S4 · O1 (Kaggle T4)<br/>O-true vs O-top1 vs B0, k = 1"]
+    PD["PΔ xong 04/12<br/>PΔ − P-gate = +0.02 [−0.08; +0.12]<br/>24 query chạy lượt 2: B0 141 · P 201 · PΔ 196 · P-gate 195"] --> V3["Bản 3 (Triệu, 05/12)<br/>Trí chốt 06/12"]
+    V3 --> S0["S0 · Tick checklist §11<br/>Triệu ghi mức tiếp xúc<br/>khóa sha256"]
+    V3 --> S1["S1 · Gán nhãn 198 + 40<br/>(Triệu, Trí)"]
+    S0 --> S2["S2 · Code experiments/n_negative/<br/>negative_names_v3.json · notebook · README<br/>tự kiểm dữ liệu giả (Trí cho phép)"]
+    S2 --> S5["S5 · Họ N trên Kaggle 2×T4<br/>N0-img · N0-rand · N+ · N±<br/>+ B0 · B2 · P · C6 · P+F cùng job"]
+    S1 --> S3["S3 · O0: tổng hợp nhãn<br/>khóa oracle manifest (Q_ok, Q_change)"]
+    S3 --> S4["S4 · O1 trên Kaggle<br/>O-true vs O-top1 (Q_change, Q_ok)<br/>O-true vs B0 (Q_ok)"]
     S2 --> S4
-    S4 --> G1{"Cổng G1<br/>O-true − O-top1 ≤ −0.30<br/>và O-true không kém B0"}
-    G1 -- "Đạt: lượt 2 nhạy với mẫu" --> NF["S5 · N0-img, N0-rand, N+, N±<br/>chính: N± − N0-img"]
-    G1 -- "Không đạt: nghiêng (a)" --> NT["S5 · Chỉ N0-img, N0-rand<br/>chính: N0-img − B0"]
-    B --> NT
-    NF --> S6["S6 · Báo cáo kết quả + slide dự phòng / Future Work<br/>cột đối chiếu: B0, C6, P+F đã khóa"]
-    NT --> S6
+    S5 --> S6["S6 · Báo cáo kết quả + slide<br/>chính: N± − N0-img<br/>trạng thái PASS / FAIL / INSUFFICIENT"]
+    S4 --> S6
 ```
 
 *(GitHub và VS Code hiển thị được sơ đồ Mermaid. Nếu trình xem không hỗ trợ, đọc bảng tiến độ ở trên.)*
 
+## Đường găng
+
+**S0 → S2 → S5.** Họ N không cần nhãn nên không phải chờ S1. Nhánh O (S1 → S3 → S4) chạy song song và chỉ phục vụ chẩn đoán.
+
 ## Ước lượng công sức
 
-| Bước | Thời gian người | GPU |
+| Bước | Người | GPU |
 |---|---|---|
-| S0 duyệt | 20–30 phút | — |
-| S1 gán nhãn | Triệu 2–3 giờ, Trí khoảng 30 phút | — |
-| S2 code + tự kiểm | assistant, 1 phiên | — |
-| S3 tổng hợp | vài phút | — |
-| S4 O1 | Trí bấm chạy + tải kết quả khoảng 20 phút | Vài phút (cài môi trường 10–15 phút) |
-| S5 N | như S4 | Vài phút |
-| S6 báo cáo/slide | 1 phiên + Triệu rà | — |
-
-Đường găng là **S1 (gán nhãn)**. S2 làm song song được với S1.
+| S0 | Trí + Triệu khoảng 30–45 phút | — |
+| S1 | Triệu 2–3 giờ, Trí khoảng 30 phút | — |
+| S2 | assistant 1–2 phiên; Triệu rà khoảng 1 giờ | — |
+| S5 | Trí bấm chạy + tải kết quả | Trần 60 phút suy luận (chưa đo) |
+| S3 | vài phút | — |
+| S4 | như S5 | Trần 60 phút |
+| S6 | assistant 1 phiên + Triệu rà | — |
 
 ## Luật chung (giữ từ PΔ)
 
 - Mọi bước nạp mô hình chạy **Kaggle T4**. Máy cá nhân chỉ cắt ảnh, đọc JSON, tính metric.
-- Hỏi Trí trước mỗi lần chạy (AGENTS.md, quy tắc 4).
-- Script tự dừng nếu thư mục output đã có, và tự dừng nếu hash bản khóa lệch.
-- Không sửa `.py` đã khóa hash, freeze v2, test, kết quả chính P+F.
+- Hỏi Trí trước mỗi lần chạy, kể cả tự kiểm dữ liệu giả (AGENTS.md, quy tắc 4).
+- Notebook ghim **mã commit**, không dùng tên nhánh.
+- Script tự dừng nếu thư mục output đã có, hash bản khóa lệch hoặc kiểm parity lệch.
+- Không sửa `.py` đã khóa hash, freeze v2, test, kết quả chính P+F. Không fit lại F.
 - Sau mỗi bước: sửa bảng tiến độ ở trên, thêm mục WORKLOG, cập nhật `BAT_DAU_SESSION_MOI.md`, commit.

@@ -1,5 +1,29 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 06/12/2026 — chốt bản 3 O → N của Triệu, lập kế hoạch triển khai (assistant)
+
+Triệu gửi bản 3 (Codex soạn 05/12, phản hồi bản 2). Trí nhờ xem, rồi chốt: "chốt hướng đề xuất đã sửa của Triệu rồi plan cho tôi hướng triển khai".
+
+- **Kiểm số của bản 3 với prediction PΔ** (`p_delta_dev_kaggle_2xt4_20261204_0032_g*`), đều khớp:
+  - PΔ = P-gate ở 50/60 query, nhưng 36 trong đó là cả hai cùng bỏ lượt 2;
+  - trên 24 query chạy lượt 2: bằng nhau 14/24; tổng lỗi B0 141, P 201, PΔ 196, P-gate 195.
+  - → Câu "50/60 bằng nhau" trong báo cáo PΔ và bản 2 bị phóng đại.
+- **File mới:**
+  - `reports/HUONG_THU_N_NEGATIVE_V3_20261205.md`: chép nguyên byte, sha256 `6bb3e7c5b732948342a022de01e7959ad2ac8c577090aa7547e61f561fec84c6`, thêm `-text` vào `.gitattributes`.
+  - `reports/KE_HOACH_TRIEN_KHAI_N_V3_20261206.md`: giai đoạn A–F, đặc tả từng file `experiments/n_negative/`, kiểm parity, đề xuất mặc định cho checklist §11, lịch dự kiến.
+- **Sửa:**
+  - `roadmap/ROADMAP_HUONG_N_20261204.md` viết lại theo bản 3: bỏ cổng G1, N luôn chạy đủ, đường găng S0 → S2 → S5;
+  - bản 2 thêm dòng "đã thay bằng bản 3";
+  - `BAT_DAU_SESSION_MOI.md`, `README.md`.
+- **Rủi ro đã nêu:** `blind_key.json` đã trên Git từ 03/12 (`c45e862`). Triệu cần ghi mức tiếp xúc trước khi gán nhãn.
+- Rà 45 tên MUCCA theo 13 siêu lớp: không thấy cặp đồng nghĩa thật. Đề xuất bảng loại chỉ gồm chính tên đích.
+- Không tick checklist hộ ai. Không viết code, không chạy gì, không sửa code/freeze/dữ liệu/kết quả.
+- **Còn:**
+  - Trí + Triệu tick §11;
+  - Triệu ghi mức tiếp xúc;
+  - gửi zip, gán nhãn;
+  - Trí cho phép viết code S2.
+
 ## 04/12/2026 (tối) — góp ý đề xuất của Triệu sau PΔ, lập đề xuất bản 2 + roadmap O → N, gọn workspace (assistant)
 
 Trí gửi kế hoạch nghiên cứu sau PΔ của Triệu (Codex soạn) và nhờ xem, rồi lập phương hướng triển khai, vẽ roadmap, cập nhật file liên quan và gọn workspace.
