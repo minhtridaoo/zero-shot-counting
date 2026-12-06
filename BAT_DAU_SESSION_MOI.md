@@ -17,9 +17,9 @@
 ## Việc ngay tiếp theo
 
 1. **Trí** push nhánh và merge PR bằng **merge commit** (không squash, không xóa nhánh).
-2. **Trí** chạy Kaggle: import `experiments/n_negative/kaggle_n_negative_dev.ipynb`, chọn GPU T4 x2 + Internet On, giữ `MODE = "n"` (`REPO_REF` đã điền `c0a55b7…`), Save & Run All. Tải `for_repo_<stamp>.zip` → gửi assistant hoặc giải nén vào `results/countgdpp/` rồi commit.
+2. **Triệu chạy N** (Trí nhờ 06/12), theo [HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md](HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md). Thứ tự: ghi mức tiếp xúc → gán 198 crop và nộp nhãn → **rồi mới** chạy N, vì người gán không được xem output N trước khi nộp. Chi tiết chạy: import `experiments/n_negative/kaggle_n_negative_dev.ipynb`, chọn GPU T4 x2 + Internet On, giữ `MODE = "n"` (`REPO_REF` đã điền `c0a55b7…`), Save & Run All. Tải `for_repo_<stamp>.zip` → gửi assistant hoặc giải nén vào `results/countgdpp/` rồi commit.
 3. **Trí** gửi zip gán nhãn cho Triệu (trên máy Trí ở `.claude/worktrees/kind-chaplygin-249b83/HANDOFF/`). **Triệu** ghi mức tiếp xúc với `blind_key.json`, rồi gán 198 crop; Trí gán 40 crop.
-4. Có nhãn → assistant chạy `summarize_human_eval.py` (một lần) + `make_oracle_manifest.py` → commit → Trí chạy Kaggle `MODE = "o1"`.
+4. **Trí làm O1 tối 06/12:** gán 40 crop; có nhãn → assistant chạy `summarize_human_eval.py` (một lần) + `make_oracle_manifest.py` → commit → Trí chạy Kaggle `MODE = "o1"`.
 5. Có kết quả → assistant viết báo cáo + slide dự phòng; Triệu rà. Trí/Triệu vẫn cần tick checklist §11 bản 3.
 
 ## Quy tắc cần nhớ

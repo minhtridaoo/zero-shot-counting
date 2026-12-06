@@ -1,5 +1,16 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 06/12/2026 (tối, tiếp) — giao Triệu chạy N, Trí làm O1 (assistant)
+
+- Trí: "tôi muốn nhờ Triệu chạy hộ cái N … còn cái O1 thì để tối tôi làm".
+- File mới `HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md`:
+  1. ghi mức tiếp xúc;
+  2. gán 198 crop và nộp nhãn;
+  3. **rồi mới** chạy Kaggle `MODE="n"` (`REPO_REF=c0a55b7`), vì bản 3 §4/§9 cấm người gán xem output N trước khi nộp nhãn;
+  - kèm bảng xử lý lỗi và những việc không được làm.
+- Commit `c0a55b7` đã có trên `origin/claude/delta-p-research-direction-1a9100`, **chưa merge vào main**. Notebook fetch được commit từ nhánh.
+- Cập nhật roadmap và BAT_DAU. Không chạy gì.
+
 ## 06/12/2026 (tối) — triển khai O → N bản 3: code, tên âm, khóa, notebook Kaggle 2×T4 (assistant)
 
 Trí: "rồi triển khai đi"; tác vụ nặng giao Trí chạy Kaggle T4 x2. Phần chốt đề xuất đã merge (PR #11, `4980da1`).
