@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "record_date_vn": "2026-12-08",
+  "labeler": "Triệu",
+  "n_crops": 198,
+  "status": "TRIEU_RECEIPT_VERIFIED_TRI_SUBSET_PENDING",
+  "local_lock_time_from_receipt_utc": "2026-12-08T04:52:39.019Z",
+  "csv_sha256": "1c832b7e46639fa7a209f6420c9faae1848e289aa5586ededc472d73671d43b8",
+  "receipt_sha256": "272c5f7d31add2c4a0d7ee42f2125a5d0ed87118fe84eeb8a768193c96a1e6df",
+  "package_fingerprint": "f0b18b6641c78c90683bb90f5b32e7a8e7a2e39bbc7a8782bbcc2e7678873c3d",
+  "manifest_sha256": "38e70b1255558446178c2fea3803d77880b7edf50d4fff3577c820364c0c9040",
+  "checks": {
+    "expected_unique_crop_ids": 198,
+    "valid_label_values": true,
+    "receipt_matches_csv": true
+  },
+  "labels_included": false,
+  "receipt_content_included": false,
+  "scope": "AI-generated format/integrity record. Human label correctness not assessed. No approval or exposure declaration signed on behalf of either labeler. Full CSV and receipt preserved privately until independent 40-crop submission is locked."
+}

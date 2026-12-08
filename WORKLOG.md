@@ -1,5 +1,15 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 08/12/2026 — Triệu nộp 198 nhãn local; bàn giao app để Trí gán 40 crop (Codex)
+
+- Theo yêu cầu Triệu, chuẩn bị mini app offline UI 1.1 trong `tools/annotation_app/`: 198 crop, 594 ảnh nguyên byte, 40 crop đối chiếu cố định. 42 kiểm tra phần mềm đạt; không chạy model/evaluator khi chuẩn bị app.
+- Triệu đã tự gán 198 nhãn và tải CSV/phiếu nộp; kiểm cấu trúc và SHA-256 khớp. Nhãn chi tiết giữ riêng đến khi Trí nộp 40 nhãn độc lập. Public record chỉ chứa hash: `reports/TRIEU_LABEL_COMMITMENT_20261208.json`.
+- N đã hoàn tất suy luận private ngày 07/12, chưa chấm hiệu quả/chưa công bố output. Chạy trước lúc nộp nhãn là thay đổi thứ tự thực thi, đã ghi rõ trong handoff; không suy ra người gán đã xem output. O1 chưa chạy.
+- Trí tiếp tục tại `HANDOFF/TRI_GAN_40_CROP_APP_20261208.md`: gán 40 crop độc lập, khai tiếp xúc, nộp CSV và phiếu nộp; sau đó mới tổng hợp O0 và mở bước chấm N.
+- Codex chỉ chuẩn bị file và lệnh Git theo yêu cầu; Triệu tự thực hiện commit/push. Không có phê duyệt người nào được ký thay.
+
+
+
 ## 06/12/2026 (tối, tiếp) — giao Triệu chạy N, Trí làm O1 (assistant)
 
 - Trí: "tôi muốn nhờ Triệu chạy hộ cái N … còn cái O1 thì để tối tôi làm".

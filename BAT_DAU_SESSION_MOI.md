@@ -1,5 +1,9 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Cập nhật 08/12 — Trí gán 40 crop đối chiếu:** Triệu đã tự gán/khóa local 198 nhãn; CSV và phiếu nộp khớp hash, giữ riêng để không ảnh hưởng nhãn độc lập của Trí. Mở [bàn giao 40 crop](HANDOFF/TRI_GAN_40_CROP_APP_20261208.md) và [mini app](tools/annotation_app/README.md). N đã chạy private 07/12, chưa chấm/công bố outcome; O1 chưa chạy. Bước tiếp: Trí khai tiếp xúc, gán 40 crop, nộp `labels_subset.csv` + `phieu_nop_TRI.json`; khóa cả hai bộ rồi tổng hợp O0 và chấm N. Thay đổi thứ tự chạy N trước lúc nộp nhãn được ghi rõ trong handoff.
+
+
+
 *Gọn lại ngày 04/12/2026: file này chỉ giữ trạng thái hiện tại. Toàn bộ các mục cập nhật cũ (10/11 → 04/12) nằm nguyên văn ở [quá khứ/2026-12-04_don_dep/BAT_DAU_SESSION_MOI_truoc_20261204.md](<quá khứ/2026-12-04_don_dep/BAT_DAU_SESSION_MOI_truoc_20261204.md>).*
 
 ## Đang ở đâu (06/12/2026)
