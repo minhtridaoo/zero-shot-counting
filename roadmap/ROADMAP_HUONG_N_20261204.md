@@ -22,9 +22,9 @@
 | S0 | Chốt hướng | ✅ Trí chốt bản 3 (06/12) | — |
 | S0 | Khóa sha256 | ✅ `experiments/n_negative/PROTOCOL_LOCK.json` (06/12 18:01), commit `c0a55b7`. Mặc định áp dụng: bảng đồng nghĩa rỗng, ngân sách 60 phút/chế độ | — |
 | S0 | Tick checklist §11 bản 3; Triệu ghi mức tiếp xúc với `blind_key.json` | ⬜ Chờ. Không chặn chạy N; mức tiếp xúc bắt buộc trước S3 | Trí, Triệu |
-| S1 | Gán nhãn 198 crop + 40 đo đồng thuận | 🟡 Gói đã xuất 03/12, **chưa gửi Triệu** (zip không có trên Git) | Trí gửi zip → Triệu (198), Trí (40) |
+| S1 | Gán nhãn 198 crop + 40 đo đồng thuận | 🟡 Triệu khóa local 198/198 (08/12, chỉ công bố hash: `reports/TRIEU_LABEL_COMMITMENT_20261208.json`). **Trí nộp 40/40 (09/12)**: `labels_subset.csv` sha256 `f295cbd04156…`, đã đưa vào repo. Còn: phiếu nộp của Trí; Triệu đưa `labels.csv` + phiếu nộp vào repo | Trí (phiếu nộp), Triệu (labels.csv) |
 | S2 | Code `experiments/n_negative/` + `negative_names_v3.json` + notebook + README; tự kiểm dữ liệu giả | ✅ Xong 06/12; `selftest_fake.py` PASS (dựng lại B0 6.28, B2 9.15, P 8.85, C6 4.02, P+F 3.53). Chưa chạy được phần GPU | Triệu rà diff (không chặn) |
-| S5 | Họ N + B0/B2/P/C6/P+F trên Kaggle 2×T4 | 🟡 **Sẵn sàng chạy**: notebook `experiments/n_negative/kaggle_n_negative_dev.ipynb`, `MODE="n"`, `REPO_REF=c0a55b7` (đã điền) | **Triệu** (Trí nhờ, 06/12), **sau khi nộp nhãn**: [HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md](../HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md) |
+| S5 | Họ N + B0/B2/P/C6/P+F trên Kaggle 2×T4 | 🟡 **Triệu đã chạy suy luận 07/12** (trước khi nộp nhãn, output giữ kín, chưa chấm). Còn: Triệu đưa zip kết quả vào repo → assistant chấm. Ghi chú cũ:: notebook `experiments/n_negative/kaggle_n_negative_dev.ipynb`, `MODE="n"`, `REPO_REF=c0a55b7` (đã điền) | **Triệu** (Trí nhờ, 06/12), **sau khi nộp nhãn**: [HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md](../HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md) |
 | S3 | O0: tổng hợp nhãn, dựng + khóa `oracle_manifest_v3.json` (Q_ok, Q_change) | ⬜ Chờ S1 | assistant |
 | S4 | O1 trên Kaggle (O-top1, O-true, B0) | ⬜ Chờ S2, S3 | Trí |
 | S6 | Báo cáo kết quả + slide dự phòng | ⬜ Chờ S4, S5 | assistant, Triệu rà |

@@ -1,5 +1,20 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 09/12/2026 — Trí nộp 40 nhãn đối chiếu (assistant)
+
+- Trí gán xong 40 crop đối chiếu bằng app `tools/annotation_app/` (nhánh Triệu `codex/annotation-app-20261208`).
+- Assistant kiểm cấu trúc `labels_subset.csv` từ thư mục Downloads của Trí, **không đọc từng nhãn**:
+  - đủ 40 dòng, khớp đúng `agreement_subset` trong `export_config.json`, không trùng;
+  - 4 nhãn hợp lệ; `labeler` = Trí;
+  - UTF-8 không BOM, LF; sha256 `f295cbd04156632734ee9e2b31b1f4b0026b8e9bbbfc46cfd752baea234689c4`.
+- Chép nguyên byte vào `results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels_subset.csv` (thư mục đã `-text`).
+- Nhánh mới `claude/nhan-40-tri-20261209`, dựng trên nhánh app của Triệu, để một PR đưa cả app lẫn nhãn vào main.
+- **Còn thiếu:**
+  - `phieu_nop_TRI.json`: chưa tải từ app, nên chưa đối chiếu hash phiếu với CSV;
+  - `labels.csv` của Triệu;
+  - zip kết quả N.
+- Chưa tổng hợp O0, chưa chấm N. Không chạy mô hình.
+
 ## 08/12/2026 — Triệu nộp 198 nhãn local; bàn giao app để Trí gán 40 crop (Codex)
 
 - Theo yêu cầu Triệu, chuẩn bị mini app offline UI 1.1 trong `tools/annotation_app/`: 198 crop, 594 ảnh nguyên byte, 40 crop đối chiếu cố định. 42 kiểm tra phần mềm đạt; không chạy model/evaluator khi chuẩn bị app.
