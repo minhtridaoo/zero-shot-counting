@@ -1,5 +1,9 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Cập nhật 09/12 — bàn giao file, chưa tổng hợp/chấm:** Đã thêm 198 nhãn Triệu + phiếu nộp nguyên byte, khớp cam kết 08/12; ZIP artifact N cùng bản ghi nguồn tại `results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_artifacts/` đã kiểm CRC/hash. Xem [bàn giao](HANDOFF/TRIEU_BAN_GIAO_NHAN_VA_N_20261209.md). **Chưa chạy O0, chưa chấm N, chưa dựng oracle manifest, O1 chưa chạy.** 40 nhãn Trí đã có; cần hợp nhất bản ghi tiếp xúc qua chat `24cdbfb` nếu chưa vào main và ghi rõ đánh giá của Trí có tiếp xúc. Các bước tổng hợp/chấm chờ yêu cầu tiếp theo.
+
+
+
 **Cập nhật 09/12 — Trí đã nộp 40 nhãn đối chiếu:** `results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels_subset.csv` (40/40 đúng tập cố định, 4 nhãn hợp lệ, sha256 `f295cbd04156…`). **Việc kế tiếp:** (1) Trí tải `phieu_nop_TRI.json` từ app (nút **Tải phiếu nộp**) và commit cạnh CSV; (2) Triệu đưa `labels.csv` + `phieu_nop_TRIEU.json` (hash phải khớp `reports/TRIEU_LABEL_COMMITMENT_20261208.json`) và zip kết quả N vào repo; (3) assistant tổng hợp O0 một lần → khóa manifest O → chấm N; (4) Trí chạy Kaggle `MODE="o1"`.
 
 **Cập nhật 08/12 — Trí gán 40 crop đối chiếu:** Triệu đã tự gán/khóa local 198 nhãn; CSV và phiếu nộp khớp hash, giữ riêng để không ảnh hưởng nhãn độc lập của Trí. Mở [bàn giao 40 crop](HANDOFF/TRI_GAN_40_CROP_APP_20261208.md) và [mini app](tools/annotation_app/README.md). N đã chạy private 07/12, chưa chấm/công bố outcome; O1 chưa chạy. Bước tiếp: Trí khai tiếp xúc, gán 40 crop, nộp `labels_subset.csv` + `phieu_nop_TRI.json`; khóa cả hai bộ rồi tổng hợp O0 và chấm N. Thay đổi thứ tự chạy N trước lúc nộp nhãn được ghi rõ trong handoff.

@@ -1,5 +1,9 @@
 # Roadmap hướng thử tiếp sau PΔ: O (chẩn đoán mẫu) + N (negative prompting gốc)
 
+**Bổ sung 09/12 — trạng thái bàn giao mới nhất:** S1 đã có CSV 198 nhãn Triệu, phiếu app và CSV 40 nhãn Trí trong repo sau lần bàn giao này. Bản ghi tiếp xúc của Trí ở commit `24cdbfb` cần được hợp nhất nếu chưa có; 40 nhãn được ghi là có tiếp xúc. S5 đã có ZIP suy luận N ngày 07/12, kiểm hash/CRC, **chưa chấm hiệu quả**. Theo yêu cầu hiện tại, **S3 (O0/oracle), phần chấm của S5 và S4 (O1) chưa được chạy trong phiên bàn giao**. Xem [bàn giao nhãn và N](../HANDOFF/TRIEU_BAN_GIAO_NHAN_VA_N_20261209.md); các dòng lịch sử phía dưới không thay thế cập nhật này.
+
+
+
 *Cập nhật 06/12/2026 theo **bản 3 của Triệu, Trí đã chốt dùng** (chat 06/12).*
 
 - Đề xuất: [reports/HUONG_THU_N_NEGATIVE_V3_20261205.md](../reports/HUONG_THU_N_NEGATIVE_V3_20261205.md).

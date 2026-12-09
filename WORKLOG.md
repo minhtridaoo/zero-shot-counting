@@ -1,5 +1,15 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 09/12/2026 — Triệu bàn giao 198 nhãn và ZIP N; chưa tổng hợp/chấm (Codex)
+
+- Theo yêu cầu Triệu, thêm nguyên byte `labels.csv` (198 crop) + `phieu_nop_TRIEU.json` vào `results/countgdpp/p_delta_human_eval_dev_20261203_1651/`. Hash CSV `1c832b7e4663…`, phiếu `272c5f7d31ad…`, khớp cam kết 08/12. Không đổi nội dung nhãn.
+- Thêm ZIP N vào `results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_artifacts/`, hash `a4e0f1120ee34…`, 10.771.564 byte. CRC và hash đủ 258 file khớp manifest; chép kèm bản ghi nguồn/kỹ thuật nguyên byte. Không diễn giải prediction theo query.
+- Bàn giao: `HANDOFF/TRIEU_BAN_GIAO_NHAN_VA_N_20261209.md`. N đã suy luận trước lúc nộp nhãn, kết quả được giữ riêng khi Triệu gán; thứ tự thực tế đã được ghi rõ.
+- 40 nhãn Trí đã có trên main; bản ghi tiếp xúc qua chat tại `24cdbfb` cần được đưa vào main nếu chưa có. Trí khai có tiếp xúc, không gọi 40 nhãn là mù; không thay phiếu qua chat bằng phiếu app giả.
+- **Theo yêu cầu hiện tại: chưa chạy O0, chưa tính đồng thuận/κ, chưa dựng oracle manifest, chưa chấm N, chưa chạy O1 hoặc suy luận mới.** Không commit/push tự động; Triệu tự chạy lệnh Git.
+
+
+
 ## 09/12/2026 — Trí nộp 40 nhãn đối chiếu (assistant)
 
 - Trí gán xong 40 crop đối chiếu bằng app `tools/annotation_app/` (nhánh Triệu `codex/annotation-app-20261208`).
