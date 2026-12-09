@@ -9,8 +9,8 @@
   - UTF-8 không BOM, LF; sha256 `f295cbd04156632734ee9e2b31b1f4b0026b8e9bbbfc46cfd752baea234689c4`.
 - Chép nguyên byte vào `results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels_subset.csv` (thư mục đã `-text`).
 - Nhánh mới `claude/nhan-40-tri-20261209`, dựng trên nhánh app của Triệu, để một PR đưa cả app lẫn nhãn vào main.
+- **Phiếu nộp của Trí:** Trí không tải phiếu từ app mà nhờ assistant ghi. Assistant hỏi mức tiếp xúc; Trí chọn "candidates / selection, Output PΔ chi tiết, Output N" (không chọn blind_key.json). Ghi vào `phieu_nop_TRI_ghi_nhan_chat_20261209.json`, ghi rõ đây không phải phiếu do app xuất. Nhãn của Trí là gán nhãn có tiếp xúc.
 - **Còn thiếu:**
-  - `phieu_nop_TRI.json`: chưa tải từ app, nên chưa đối chiếu hash phiếu với CSV;
   - `labels.csv` của Triệu;
   - zip kết quả N.
 - Chưa tổng hợp O0, chưa chấm N. Không chạy mô hình.

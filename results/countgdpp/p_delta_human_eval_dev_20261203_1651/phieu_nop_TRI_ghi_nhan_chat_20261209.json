@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "PHIEU_NOP_GHI_NHAN_QUA_CHAT",
+  "not_app_receipt": "Đây KHÔNG phải phieu_nop_TRI.json do app tools/annotation_app xuất. Trí không tải phiếu từ app; assistant (Claude) ghi lại theo lời khai của Trí trong chat 09/12/2026. Không ký thay.",
+  "record_date_vn": "2026-12-09",
+  "labeler": "Trí",
+  "mode": "40 crop đối chiếu (agreement_subset trong export_config.json)",
+  "csv": "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels_subset.csv",
+  "csv_sha256": "f295cbd04156632734ee9e2b31b1f4b0026b8e9bbbfc46cfd752baea234689c4",
+  "csv_downloaded_local_time": "2026-12-09 13:16 (thời gian sửa file trong Downloads)",
+  "checks_by_assistant": {
+    "rows": 40,
+    "matches_agreement_subset": true,
+    "duplicates": 0,
+    "valid_label_values": true,
+    "labeler_column": "Trí",
+    "encoding": "UTF-8 không BOM, LF"
+  },
+  "exposure_declared_by_tri_in_chat": {
+    "question": "Trước khi gán 40 crop, bạn đã từng mở những file nào?",
+    "blind_key_json": "không chọn",
+    "candidates_or_selection_jsonl": "đã mở",
+    "pdelta_per_query_output": "đã mở",
+    "n_output": "đã mở",
+    "answer_verbatim": "candidates / selection, Output PΔ chi tiết, Output N"
+  },
+  "consequence": "Nhãn của Trí là 'gán nhãn có tiếp xúc' (không gọi là mù). Đồng thuận 40 crop báo kèm giới hạn này. Manifest O1 dựng từ nhãn 198 crop của Triệu (tools/annotation_app/KE_HOACH_VA_HUONG_DAN_GAN_NHAN.md §6.3); 40 nhãn của Trí chỉ dùng đo đồng thuận."
+}
