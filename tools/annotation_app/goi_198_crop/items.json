@@ -1,0 +1,2378 @@
+[
+  {
+    "crop_id": "crop_001",
+    "prompt": "guitars",
+    "crop": "img/crop_001.png",
+    "zoom": "img/zoom_crop_001.jpg",
+    "full": "img/full_crop_001.jpg",
+    "crop_size": [
+      95,
+      295
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_002",
+    "prompt": "trucks",
+    "crop": "img/crop_002.png",
+    "zoom": "img/zoom_crop_002.jpg",
+    "full": "img/full_crop_002.jpg",
+    "crop_size": [
+      205,
+      294
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_003",
+    "prompt": "cats",
+    "crop": "img/crop_003.png",
+    "zoom": "img/zoom_crop_003.jpg",
+    "full": "img/full_crop_003.jpg",
+    "crop_size": [
+      144,
+      197
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_004",
+    "prompt": "people",
+    "crop": "img/crop_004.png",
+    "zoom": "img/zoom_crop_004.jpg",
+    "full": "img/full_crop_004.jpg",
+    "crop_size": [
+      81,
+      38
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_005",
+    "prompt": "goats",
+    "crop": "img/crop_005.png",
+    "zoom": "img/zoom_crop_005.jpg",
+    "full": "img/full_crop_005.jpg",
+    "crop_size": [
+      211,
+      308
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_006",
+    "prompt": "beach umbrellas",
+    "crop": "img/crop_006.png",
+    "zoom": "img/zoom_crop_006.jpg",
+    "full": "img/full_crop_006.jpg",
+    "crop_size": [
+      26,
+      26
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_007",
+    "prompt": "chairs",
+    "crop": "img/crop_007.png",
+    "zoom": "img/zoom_crop_007.jpg",
+    "full": "img/full_crop_007.jpg",
+    "crop_size": [
+      24,
+      11
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_008",
+    "prompt": "plates",
+    "crop": "img/crop_008.png",
+    "zoom": "img/zoom_crop_008.jpg",
+    "full": "img/full_crop_008.jpg",
+    "crop_size": [
+      122,
+      7
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_009",
+    "prompt": "people",
+    "crop": "img/crop_009.png",
+    "zoom": "img/zoom_crop_009.jpg",
+    "full": "img/full_crop_009.jpg",
+    "crop_size": [
+      69,
+      41
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_010",
+    "prompt": "key holders",
+    "crop": "img/crop_010.png",
+    "zoom": "img/zoom_crop_010.jpg",
+    "full": "img/full_crop_010.jpg",
+    "crop_size": [
+      100,
+      292
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_011",
+    "prompt": "boats",
+    "crop": "img/crop_011.png",
+    "zoom": "img/zoom_crop_011.jpg",
+    "full": "img/full_crop_011.jpg",
+    "crop_size": [
+      340,
+      238
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_012",
+    "prompt": "amplifiers",
+    "crop": "img/crop_012.png",
+    "zoom": "img/zoom_crop_012.jpg",
+    "full": "img/full_crop_012.jpg",
+    "crop_size": [
+      119,
+      361
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_013",
+    "prompt": "cups",
+    "crop": "img/crop_013.png",
+    "zoom": "img/zoom_crop_013.jpg",
+    "full": "img/full_crop_013.jpg",
+    "crop_size": [
+      89,
+      36
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_014",
+    "prompt": "boats",
+    "crop": "img/crop_014.png",
+    "zoom": "img/zoom_crop_014.jpg",
+    "full": "img/full_crop_014.jpg",
+    "crop_size": [
+      377,
+      324
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_015",
+    "prompt": "key holders",
+    "crop": "img/crop_015.png",
+    "zoom": "img/zoom_crop_015.jpg",
+    "full": "img/full_crop_015.jpg",
+    "crop_size": [
+      107,
+      301
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_016",
+    "prompt": "chairs",
+    "crop": "img/crop_016.png",
+    "zoom": "img/zoom_crop_016.jpg",
+    "full": "img/full_crop_016.jpg",
+    "crop_size": [
+      19,
+      9
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_017",
+    "prompt": "chairs",
+    "crop": "img/crop_017.png",
+    "zoom": "img/zoom_crop_017.jpg",
+    "full": "img/full_crop_017.jpg",
+    "crop_size": [
+      15,
+      25
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_018",
+    "prompt": "motorbikes",
+    "crop": "img/crop_018.png",
+    "zoom": "img/zoom_crop_018.jpg",
+    "full": "img/full_crop_018.jpg",
+    "crop_size": [
+      100,
+      125
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_019",
+    "prompt": "cats",
+    "crop": "img/crop_019.png",
+    "zoom": "img/zoom_crop_019.jpg",
+    "full": "img/full_crop_019.jpg",
+    "crop_size": [
+      104,
+      187
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_020",
+    "prompt": "desks",
+    "crop": "img/crop_020.png",
+    "zoom": "img/zoom_crop_020.jpg",
+    "full": "img/full_crop_020.jpg",
+    "crop_size": [
+      68,
+      13
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_021",
+    "prompt": "rulers",
+    "crop": "img/crop_021.png",
+    "zoom": "img/zoom_crop_021.jpg",
+    "full": "img/full_crop_021.jpg",
+    "crop_size": [
+      23,
+      286
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_022",
+    "prompt": "trucks",
+    "crop": "img/crop_022.png",
+    "zoom": "img/zoom_crop_022.jpg",
+    "full": "img/full_crop_022.jpg",
+    "crop_size": [
+      77,
+      73
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_023",
+    "prompt": "dogs",
+    "crop": "img/crop_023.png",
+    "zoom": "img/zoom_crop_023.jpg",
+    "full": "img/full_crop_023.jpg",
+    "crop_size": [
+      26,
+      70
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_024",
+    "prompt": "trucks",
+    "crop": "img/crop_024.png",
+    "zoom": "img/zoom_crop_024.jpg",
+    "full": "img/full_crop_024.jpg",
+    "crop_size": [
+      105,
+      57
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_025",
+    "prompt": "trucks",
+    "crop": "img/crop_025.png",
+    "zoom": "img/zoom_crop_025.jpg",
+    "full": "img/full_crop_025.jpg",
+    "crop_size": [
+      251,
+      200
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_026",
+    "prompt": "motorbikes",
+    "crop": "img/crop_026.png",
+    "zoom": "img/zoom_crop_026.jpg",
+    "full": "img/full_crop_026.jpg",
+    "crop_size": [
+      127,
+      221
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_027",
+    "prompt": "pens",
+    "crop": "img/crop_027.png",
+    "zoom": "img/zoom_crop_027.jpg",
+    "full": "img/full_crop_027.jpg",
+    "crop_size": [
+      18,
+      244
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_028",
+    "prompt": "cups",
+    "crop": "img/crop_028.png",
+    "zoom": "img/zoom_crop_028.jpg",
+    "full": "img/full_crop_028.jpg",
+    "crop_size": [
+      79,
+      29
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_029",
+    "prompt": "motorbikes",
+    "crop": "img/crop_029.png",
+    "zoom": "img/zoom_crop_029.jpg",
+    "full": "img/full_crop_029.jpg",
+    "crop_size": [
+      114,
+      241
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_030",
+    "prompt": "dogs",
+    "crop": "img/crop_030.png",
+    "zoom": "img/zoom_crop_030.jpg",
+    "full": "img/full_crop_030.jpg",
+    "crop_size": [
+      23,
+      47
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_031",
+    "prompt": "chairs",
+    "crop": "img/crop_031.png",
+    "zoom": "img/zoom_crop_031.jpg",
+    "full": "img/full_crop_031.jpg",
+    "crop_size": [
+      21,
+      10
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_032",
+    "prompt": "dogs",
+    "crop": "img/crop_032.png",
+    "zoom": "img/zoom_crop_032.jpg",
+    "full": "img/full_crop_032.jpg",
+    "crop_size": [
+      61,
+      53
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_033",
+    "prompt": "people",
+    "crop": "img/crop_033.png",
+    "zoom": "img/zoom_crop_033.jpg",
+    "full": "img/full_crop_033.jpg",
+    "crop_size": [
+      16,
+      24
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_034",
+    "prompt": "motorbikes",
+    "crop": "img/crop_034.png",
+    "zoom": "img/zoom_crop_034.jpg",
+    "full": "img/full_crop_034.jpg",
+    "crop_size": [
+      118,
+      235
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_035",
+    "prompt": "motorbikes",
+    "crop": "img/crop_035.png",
+    "zoom": "img/zoom_crop_035.jpg",
+    "full": "img/full_crop_035.jpg",
+    "crop_size": [
+      115,
+      227
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_036",
+    "prompt": "windows",
+    "crop": "img/crop_036.png",
+    "zoom": "img/zoom_crop_036.jpg",
+    "full": "img/full_crop_036.jpg",
+    "crop_size": [
+      53,
+      62
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_037",
+    "prompt": "key holders",
+    "crop": "img/crop_037.png",
+    "zoom": "img/zoom_crop_037.jpg",
+    "full": "img/full_crop_037.jpg",
+    "crop_size": [
+      101,
+      311
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_038",
+    "prompt": "people",
+    "crop": "img/crop_038.png",
+    "zoom": "img/zoom_crop_038.jpg",
+    "full": "img/full_crop_038.jpg",
+    "crop_size": [
+      126,
+      224
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_039",
+    "prompt": "people",
+    "crop": "img/crop_039.png",
+    "zoom": "img/zoom_crop_039.jpg",
+    "full": "img/full_crop_039.jpg",
+    "crop_size": [
+      91,
+      153
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_040",
+    "prompt": "plates",
+    "crop": "img/crop_040.png",
+    "zoom": "img/zoom_crop_040.jpg",
+    "full": "img/full_crop_040.jpg",
+    "crop_size": [
+      183,
+      13
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_041",
+    "prompt": "people",
+    "crop": "img/crop_041.png",
+    "zoom": "img/zoom_crop_041.jpg",
+    "full": "img/full_crop_041.jpg",
+    "crop_size": [
+      94,
+      152
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_042",
+    "prompt": "people",
+    "crop": "img/crop_042.png",
+    "zoom": "img/zoom_crop_042.jpg",
+    "full": "img/full_crop_042.jpg",
+    "crop_size": [
+      138,
+      206
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_043",
+    "prompt": "chairs",
+    "crop": "img/crop_043.png",
+    "zoom": "img/zoom_crop_043.jpg",
+    "full": "img/full_crop_043.jpg",
+    "crop_size": [
+      15,
+      29
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_044",
+    "prompt": "motorbikes",
+    "crop": "img/crop_044.png",
+    "zoom": "img/zoom_crop_044.jpg",
+    "full": "img/full_crop_044.jpg",
+    "crop_size": [
+      101,
+      146
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_045",
+    "prompt": "chairs",
+    "crop": "img/crop_045.png",
+    "zoom": "img/zoom_crop_045.jpg",
+    "full": "img/full_crop_045.jpg",
+    "crop_size": [
+      41,
+      21
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_046",
+    "prompt": "desks",
+    "crop": "img/crop_046.png",
+    "zoom": "img/zoom_crop_046.jpg",
+    "full": "img/full_crop_046.jpg",
+    "crop_size": [
+      27,
+      13
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_047",
+    "prompt": "desks",
+    "crop": "img/crop_047.png",
+    "zoom": "img/zoom_crop_047.jpg",
+    "full": "img/full_crop_047.jpg",
+    "crop_size": [
+      28,
+      12
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_048",
+    "prompt": "people",
+    "crop": "img/crop_048.png",
+    "zoom": "img/zoom_crop_048.jpg",
+    "full": "img/full_crop_048.jpg",
+    "crop_size": [
+      53,
+      80
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_049",
+    "prompt": "trucks",
+    "crop": "img/crop_049.png",
+    "zoom": "img/zoom_crop_049.jpg",
+    "full": "img/full_crop_049.jpg",
+    "crop_size": [
+      87,
+      73
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_050",
+    "prompt": "dogs",
+    "crop": "img/crop_050.png",
+    "zoom": "img/zoom_crop_050.jpg",
+    "full": "img/full_crop_050.jpg",
+    "crop_size": [
+      30,
+      67
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_051",
+    "prompt": "pens",
+    "crop": "img/crop_051.png",
+    "zoom": "img/zoom_crop_051.jpg",
+    "full": "img/full_crop_051.jpg",
+    "crop_size": [
+      16,
+      170
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_052",
+    "prompt": "chairs",
+    "crop": "img/crop_052.png",
+    "zoom": "img/zoom_crop_052.jpg",
+    "full": "img/full_crop_052.jpg",
+    "crop_size": [
+      17,
+      26
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_053",
+    "prompt": "pens",
+    "crop": "img/crop_053.png",
+    "zoom": "img/zoom_crop_053.jpg",
+    "full": "img/full_crop_053.jpg",
+    "crop_size": [
+      16,
+      261
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_054",
+    "prompt": "people",
+    "crop": "img/crop_054.png",
+    "zoom": "img/zoom_crop_054.jpg",
+    "full": "img/full_crop_054.jpg",
+    "crop_size": [
+      56,
+      52
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_055",
+    "prompt": "cars",
+    "crop": "img/crop_055.png",
+    "zoom": "img/zoom_crop_055.jpg",
+    "full": "img/full_crop_055.jpg",
+    "crop_size": [
+      200,
+      148
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_056",
+    "prompt": "people",
+    "crop": "img/crop_056.png",
+    "zoom": "img/zoom_crop_056.jpg",
+    "full": "img/full_crop_056.jpg",
+    "crop_size": [
+      80,
+      138
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_057",
+    "prompt": "oranges",
+    "crop": "img/crop_057.png",
+    "zoom": "img/zoom_crop_057.jpg",
+    "full": "img/full_crop_057.jpg",
+    "crop_size": [
+      152,
+      149
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_058",
+    "prompt": "trucks",
+    "crop": "img/crop_058.png",
+    "zoom": "img/zoom_crop_058.jpg",
+    "full": "img/full_crop_058.jpg",
+    "crop_size": [
+      113,
+      100
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_059",
+    "prompt": "oranges",
+    "crop": "img/crop_059.png",
+    "zoom": "img/zoom_crop_059.jpg",
+    "full": "img/full_crop_059.jpg",
+    "crop_size": [
+      265,
+      257
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_060",
+    "prompt": "pencils",
+    "crop": "img/crop_060.png",
+    "zoom": "img/zoom_crop_060.jpg",
+    "full": "img/full_crop_060.jpg",
+    "crop_size": [
+      16,
+      261
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_061",
+    "prompt": "boats",
+    "crop": "img/crop_061.png",
+    "zoom": "img/zoom_crop_061.jpg",
+    "full": "img/full_crop_061.jpg",
+    "crop_size": [
+      284,
+      206
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_062",
+    "prompt": "people",
+    "crop": "img/crop_062.png",
+    "zoom": "img/zoom_crop_062.jpg",
+    "full": "img/full_crop_062.jpg",
+    "crop_size": [
+      49,
+      58
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_063",
+    "prompt": "key holders",
+    "crop": "img/crop_063.png",
+    "zoom": "img/zoom_crop_063.jpg",
+    "full": "img/full_crop_063.jpg",
+    "crop_size": [
+      106,
+      297
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_064",
+    "prompt": "boats",
+    "crop": "img/crop_064.png",
+    "zoom": "img/zoom_crop_064.jpg",
+    "full": "img/full_crop_064.jpg",
+    "crop_size": [
+      107,
+      182
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_065",
+    "prompt": "apples",
+    "crop": "img/crop_065.png",
+    "zoom": "img/zoom_crop_065.jpg",
+    "full": "img/full_crop_065.jpg",
+    "crop_size": [
+      285,
+      252
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_066",
+    "prompt": "motorbikes",
+    "crop": "img/crop_066.png",
+    "zoom": "img/zoom_crop_066.jpg",
+    "full": "img/full_crop_066.jpg",
+    "crop_size": [
+      97,
+      122
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_067",
+    "prompt": "bananas",
+    "crop": "img/crop_067.png",
+    "zoom": "img/zoom_crop_067.jpg",
+    "full": "img/full_crop_067.jpg",
+    "crop_size": [
+      505,
+      195
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_068",
+    "prompt": "people",
+    "crop": "img/crop_068.png",
+    "zoom": "img/zoom_crop_068.jpg",
+    "full": "img/full_crop_068.jpg",
+    "crop_size": [
+      98,
+      49
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_069",
+    "prompt": "people",
+    "crop": "img/crop_069.png",
+    "zoom": "img/zoom_crop_069.jpg",
+    "full": "img/full_crop_069.jpg",
+    "crop_size": [
+      119,
+      209
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_070",
+    "prompt": "people",
+    "crop": "img/crop_070.png",
+    "zoom": "img/zoom_crop_070.jpg",
+    "full": "img/full_crop_070.jpg",
+    "crop_size": [
+      70,
+      32
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_071",
+    "prompt": "cars",
+    "crop": "img/crop_071.png",
+    "zoom": "img/zoom_crop_071.jpg",
+    "full": "img/full_crop_071.jpg",
+    "crop_size": [
+      339,
+      238
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_072",
+    "prompt": "keys",
+    "crop": "img/crop_072.png",
+    "zoom": "img/zoom_crop_072.jpg",
+    "full": "img/full_crop_072.jpg",
+    "crop_size": [
+      63,
+      30
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_073",
+    "prompt": "people",
+    "crop": "img/crop_073.png",
+    "zoom": "img/zoom_crop_073.jpg",
+    "full": "img/full_crop_073.jpg",
+    "crop_size": [
+      130,
+      234
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_074",
+    "prompt": "cars",
+    "crop": "img/crop_074.png",
+    "zoom": "img/zoom_crop_074.jpg",
+    "full": "img/full_crop_074.jpg",
+    "crop_size": [
+      377,
+      326
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_075",
+    "prompt": "pencils",
+    "crop": "img/crop_075.png",
+    "zoom": "img/zoom_crop_075.jpg",
+    "full": "img/full_crop_075.jpg",
+    "crop_size": [
+      18,
+      242
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_076",
+    "prompt": "desks",
+    "crop": "img/crop_076.png",
+    "zoom": "img/zoom_crop_076.jpg",
+    "full": "img/full_crop_076.jpg",
+    "crop_size": [
+      33,
+      17
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_077",
+    "prompt": "apples",
+    "crop": "img/crop_077.png",
+    "zoom": "img/zoom_crop_077.jpg",
+    "full": "img/full_crop_077.jpg",
+    "crop_size": [
+      288,
+      310
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_078",
+    "prompt": "cars",
+    "crop": "img/crop_078.png",
+    "zoom": "img/zoom_crop_078.jpg",
+    "full": "img/full_crop_078.jpg",
+    "crop_size": [
+      77,
+      71
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_079",
+    "prompt": "key holders",
+    "crop": "img/crop_079.png",
+    "zoom": "img/zoom_crop_079.jpg",
+    "full": "img/full_crop_079.jpg",
+    "crop_size": [
+      106,
+      264
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_080",
+    "prompt": "amplifiers",
+    "crop": "img/crop_080.png",
+    "zoom": "img/zoom_crop_080.jpg",
+    "full": "img/full_crop_080.jpg",
+    "crop_size": [
+      114,
+      296
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_081",
+    "prompt": "trucks",
+    "crop": "img/crop_081.png",
+    "zoom": "img/zoom_crop_081.jpg",
+    "full": "img/full_crop_081.jpg",
+    "crop_size": [
+      85,
+      43
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_082",
+    "prompt": "pencils",
+    "crop": "img/crop_082.png",
+    "zoom": "img/zoom_crop_082.jpg",
+    "full": "img/full_crop_082.jpg",
+    "crop_size": [
+      16,
+      169
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_083",
+    "prompt": "guitars",
+    "crop": "img/crop_083.png",
+    "zoom": "img/zoom_crop_083.jpg",
+    "full": "img/full_crop_083.jpg",
+    "crop_size": [
+      95,
+      331
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_084",
+    "prompt": "windows",
+    "crop": "img/crop_084.png",
+    "zoom": "img/zoom_crop_084.jpg",
+    "full": "img/full_crop_084.jpg",
+    "crop_size": [
+      53,
+      60
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_085",
+    "prompt": "bananas",
+    "crop": "img/crop_085.png",
+    "zoom": "img/zoom_crop_085.jpg",
+    "full": "img/full_crop_085.jpg",
+    "crop_size": [
+      419,
+      112
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_086",
+    "prompt": "oranges",
+    "crop": "img/crop_086.png",
+    "zoom": "img/zoom_crop_086.jpg",
+    "full": "img/full_crop_086.jpg",
+    "crop_size": [
+      239,
+      215
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_087",
+    "prompt": "keys",
+    "crop": "img/crop_087.png",
+    "zoom": "img/zoom_crop_087.jpg",
+    "full": "img/full_crop_087.jpg",
+    "crop_size": [
+      63,
+      88
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_088",
+    "prompt": "bananas",
+    "crop": "img/crop_088.png",
+    "zoom": "img/zoom_crop_088.jpg",
+    "full": "img/full_crop_088.jpg",
+    "crop_size": [
+      269,
+      207
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_089",
+    "prompt": "windows",
+    "crop": "img/crop_089.png",
+    "zoom": "img/zoom_crop_089.jpg",
+    "full": "img/full_crop_089.jpg",
+    "crop_size": [
+      71,
+      59
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_090",
+    "prompt": "balconies",
+    "crop": "img/crop_090.png",
+    "zoom": "img/zoom_crop_090.jpg",
+    "full": "img/full_crop_090.jpg",
+    "crop_size": [
+      548,
+      89
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_091",
+    "prompt": "apples",
+    "crop": "img/crop_091.png",
+    "zoom": "img/zoom_crop_091.jpg",
+    "full": "img/full_crop_091.jpg",
+    "crop_size": [
+      219,
+      236
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_092",
+    "prompt": "desks",
+    "crop": "img/crop_092.png",
+    "zoom": "img/zoom_crop_092.jpg",
+    "full": "img/full_crop_092.jpg",
+    "crop_size": [
+      35,
+      17
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_093",
+    "prompt": "boats",
+    "crop": "img/crop_093.png",
+    "zoom": "img/zoom_crop_093.jpg",
+    "full": "img/full_crop_093.jpg",
+    "crop_size": [
+      199,
+      279
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_094",
+    "prompt": "pens",
+    "crop": "img/crop_094.png",
+    "zoom": "img/zoom_crop_094.jpg",
+    "full": "img/full_crop_094.jpg",
+    "crop_size": [
+      17,
+      284
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_095",
+    "prompt": "guitars",
+    "crop": "img/crop_095.png",
+    "zoom": "img/zoom_crop_095.jpg",
+    "full": "img/full_crop_095.jpg",
+    "crop_size": [
+      97,
+      369
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_096",
+    "prompt": "people",
+    "crop": "img/crop_096.png",
+    "zoom": "img/zoom_crop_096.jpg",
+    "full": "img/full_crop_096.jpg",
+    "crop_size": [
+      102,
+      62
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_097",
+    "prompt": "plates",
+    "crop": "img/crop_097.png",
+    "zoom": "img/zoom_crop_097.jpg",
+    "full": "img/full_crop_097.jpg",
+    "crop_size": [
+      122,
+      8
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_098",
+    "prompt": "dogs",
+    "crop": "img/crop_098.png",
+    "zoom": "img/zoom_crop_098.jpg",
+    "full": "img/full_crop_098.jpg",
+    "crop_size": [
+      198,
+      293
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_099",
+    "prompt": "dogs",
+    "crop": "img/crop_099.png",
+    "zoom": "img/zoom_crop_099.jpg",
+    "full": "img/full_crop_099.jpg",
+    "crop_size": [
+      337,
+      511
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_100",
+    "prompt": "people",
+    "crop": "img/crop_100.png",
+    "zoom": "img/zoom_crop_100.jpg",
+    "full": "img/full_crop_100.jpg",
+    "crop_size": [
+      22,
+      26
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_101",
+    "prompt": "desks",
+    "crop": "img/crop_101.png",
+    "zoom": "img/zoom_crop_101.jpg",
+    "full": "img/full_crop_101.jpg",
+    "crop_size": [
+      54,
+      15
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_102",
+    "prompt": "lemons",
+    "crop": "img/crop_102.png",
+    "zoom": "img/zoom_crop_102.jpg",
+    "full": "img/full_crop_102.jpg",
+    "crop_size": [
+      266,
+      254
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_103",
+    "prompt": "pencils",
+    "crop": "img/crop_103.png",
+    "zoom": "img/zoom_crop_103.jpg",
+    "full": "img/full_crop_103.jpg",
+    "crop_size": [
+      15,
+      329
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_104",
+    "prompt": "trucks",
+    "crop": "img/crop_104.png",
+    "zoom": "img/zoom_crop_104.jpg",
+    "full": "img/full_crop_104.jpg",
+    "crop_size": [
+      81,
+      45
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_105",
+    "prompt": "apples",
+    "crop": "img/crop_105.png",
+    "zoom": "img/zoom_crop_105.jpg",
+    "full": "img/full_crop_105.jpg",
+    "crop_size": [
+      164,
+      169
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_106",
+    "prompt": "chairs",
+    "crop": "img/crop_106.png",
+    "zoom": "img/zoom_crop_106.jpg",
+    "full": "img/full_crop_106.jpg",
+    "crop_size": [
+      126,
+      107
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_107",
+    "prompt": "trucks",
+    "crop": "img/crop_107.png",
+    "zoom": "img/zoom_crop_107.jpg",
+    "full": "img/full_crop_107.jpg",
+    "crop_size": [
+      79,
+      44
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_108",
+    "prompt": "beach umbrellas",
+    "crop": "img/crop_108.png",
+    "zoom": "img/zoom_crop_108.jpg",
+    "full": "img/full_crop_108.jpg",
+    "crop_size": [
+      33,
+      31
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_109",
+    "prompt": "amplifiers",
+    "crop": "img/crop_109.png",
+    "zoom": "img/zoom_crop_109.jpg",
+    "full": "img/full_crop_109.jpg",
+    "crop_size": [
+      107,
+      346
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_110",
+    "prompt": "dogs",
+    "crop": "img/crop_110.png",
+    "zoom": "img/zoom_crop_110.jpg",
+    "full": "img/full_crop_110.jpg",
+    "crop_size": [
+      360,
+      269
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_111",
+    "prompt": "oranges",
+    "crop": "img/crop_111.png",
+    "zoom": "img/zoom_crop_111.jpg",
+    "full": "img/full_crop_111.jpg",
+    "crop_size": [
+      153,
+      126
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_112",
+    "prompt": "amplifiers",
+    "crop": "img/crop_112.png",
+    "zoom": "img/zoom_crop_112.jpg",
+    "full": "img/full_crop_112.jpg",
+    "crop_size": [
+      101,
+      291
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_113",
+    "prompt": "trucks",
+    "crop": "img/crop_113.png",
+    "zoom": "img/zoom_crop_113.jpg",
+    "full": "img/full_crop_113.jpg",
+    "crop_size": [
+      152,
+      207
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_114",
+    "prompt": "forks",
+    "crop": "img/crop_114.png",
+    "zoom": "img/zoom_crop_114.jpg",
+    "full": "img/full_crop_114.jpg",
+    "crop_size": [
+      65,
+      442
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_115",
+    "prompt": "balconies",
+    "crop": "img/crop_115.png",
+    "zoom": "img/zoom_crop_115.jpg",
+    "full": "img/full_crop_115.jpg",
+    "crop_size": [
+      530,
+      87
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_116",
+    "prompt": "rulers",
+    "crop": "img/crop_116.png",
+    "zoom": "img/zoom_crop_116.jpg",
+    "full": "img/full_crop_116.jpg",
+    "crop_size": [
+      25,
+      304
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_117",
+    "prompt": "plates",
+    "crop": "img/crop_117.png",
+    "zoom": "img/zoom_crop_117.jpg",
+    "full": "img/full_crop_117.jpg",
+    "crop_size": [
+      174,
+      9
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_118",
+    "prompt": "chairs",
+    "crop": "img/crop_118.png",
+    "zoom": "img/zoom_crop_118.jpg",
+    "full": "img/full_crop_118.jpg",
+    "crop_size": [
+      60,
+      62
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_119",
+    "prompt": "balconies",
+    "crop": "img/crop_119.png",
+    "zoom": "img/zoom_crop_119.jpg",
+    "full": "img/full_crop_119.jpg",
+    "crop_size": [
+      568,
+      89
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_120",
+    "prompt": "desks",
+    "crop": "img/crop_120.png",
+    "zoom": "img/zoom_crop_120.jpg",
+    "full": "img/full_crop_120.jpg",
+    "crop_size": [
+      106,
+      21
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_121",
+    "prompt": "plates",
+    "crop": "img/crop_121.png",
+    "zoom": "img/zoom_crop_121.jpg",
+    "full": "img/full_crop_121.jpg",
+    "crop_size": [
+      122,
+      7
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_122",
+    "prompt": "people",
+    "crop": "img/crop_122.png",
+    "zoom": "img/zoom_crop_122.jpg",
+    "full": "img/full_crop_122.jpg",
+    "crop_size": [
+      88,
+      51
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_123",
+    "prompt": "goats",
+    "crop": "img/crop_123.png",
+    "zoom": "img/zoom_crop_123.jpg",
+    "full": "img/full_crop_123.jpg",
+    "crop_size": [
+      290,
+      441
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_124",
+    "prompt": "chairs",
+    "crop": "img/crop_124.png",
+    "zoom": "img/zoom_crop_124.jpg",
+    "full": "img/full_crop_124.jpg",
+    "crop_size": [
+      19,
+      24
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_125",
+    "prompt": "forks",
+    "crop": "img/crop_125.png",
+    "zoom": "img/zoom_crop_125.jpg",
+    "full": "img/full_crop_125.jpg",
+    "crop_size": [
+      68,
+      473
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_126",
+    "prompt": "oranges",
+    "crop": "img/crop_126.png",
+    "zoom": "img/zoom_crop_126.jpg",
+    "full": "img/full_crop_126.jpg",
+    "crop_size": [
+      283,
+      284
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_127",
+    "prompt": "dogs",
+    "crop": "img/crop_127.png",
+    "zoom": "img/zoom_crop_127.jpg",
+    "full": "img/full_crop_127.jpg",
+    "crop_size": [
+      32,
+      65
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_128",
+    "prompt": "keys",
+    "crop": "img/crop_128.png",
+    "zoom": "img/zoom_crop_128.jpg",
+    "full": "img/full_crop_128.jpg",
+    "crop_size": [
+      71,
+      42
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_129",
+    "prompt": "people",
+    "crop": "img/crop_129.png",
+    "zoom": "img/zoom_crop_129.jpg",
+    "full": "img/full_crop_129.jpg",
+    "crop_size": [
+      19,
+      23
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_130",
+    "prompt": "cars",
+    "crop": "img/crop_130.png",
+    "zoom": "img/zoom_crop_130.jpg",
+    "full": "img/full_crop_130.jpg",
+    "crop_size": [
+      380,
+      188
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_131",
+    "prompt": "bananas",
+    "crop": "img/crop_131.png",
+    "zoom": "img/zoom_crop_131.jpg",
+    "full": "img/full_crop_131.jpg",
+    "crop_size": [
+      414,
+      184
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_132",
+    "prompt": "desks",
+    "crop": "img/crop_132.png",
+    "zoom": "img/zoom_crop_132.jpg",
+    "full": "img/full_crop_132.jpg",
+    "crop_size": [
+      75,
+      13
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_133",
+    "prompt": "people",
+    "crop": "img/crop_133.png",
+    "zoom": "img/zoom_crop_133.jpg",
+    "full": "img/full_crop_133.jpg",
+    "crop_size": [
+      97,
+      153
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_134",
+    "prompt": "people",
+    "crop": "img/crop_134.png",
+    "zoom": "img/zoom_crop_134.jpg",
+    "full": "img/full_crop_134.jpg",
+    "crop_size": [
+      126,
+      233
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_135",
+    "prompt": "people",
+    "crop": "img/crop_135.png",
+    "zoom": "img/zoom_crop_135.jpg",
+    "full": "img/full_crop_135.jpg",
+    "crop_size": [
+      108,
+      56
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_136",
+    "prompt": "lemons",
+    "crop": "img/crop_136.png",
+    "zoom": "img/zoom_crop_136.jpg",
+    "full": "img/full_crop_136.jpg",
+    "crop_size": [
+      261,
+      261
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_137",
+    "prompt": "goats",
+    "crop": "img/crop_137.png",
+    "zoom": "img/zoom_crop_137.jpg",
+    "full": "img/full_crop_137.jpg",
+    "crop_size": [
+      412,
+      390
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_138",
+    "prompt": "rulers",
+    "crop": "img/crop_138.png",
+    "zoom": "img/zoom_crop_138.jpg",
+    "full": "img/full_crop_138.jpg",
+    "crop_size": [
+      27,
+      243
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_139",
+    "prompt": "motorbikes",
+    "crop": "img/crop_139.png",
+    "zoom": "img/zoom_crop_139.jpg",
+    "full": "img/full_crop_139.jpg",
+    "crop_size": [
+      103,
+      145
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_140",
+    "prompt": "trucks",
+    "crop": "img/crop_140.png",
+    "zoom": "img/zoom_crop_140.jpg",
+    "full": "img/full_crop_140.jpg",
+    "crop_size": [
+      48,
+      45
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_141",
+    "prompt": "lemons",
+    "crop": "img/crop_141.png",
+    "zoom": "img/zoom_crop_141.jpg",
+    "full": "img/full_crop_141.jpg",
+    "crop_size": [
+      237,
+      211
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_142",
+    "prompt": "knives",
+    "crop": "img/crop_142.png",
+    "zoom": "img/zoom_crop_142.jpg",
+    "full": "img/full_crop_142.jpg",
+    "crop_size": [
+      76,
+      435
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_143",
+    "prompt": "cups",
+    "crop": "img/crop_143.png",
+    "zoom": "img/zoom_crop_143.jpg",
+    "full": "img/full_crop_143.jpg",
+    "crop_size": [
+      79,
+      39
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_144",
+    "prompt": "chairs",
+    "crop": "img/crop_144.png",
+    "zoom": "img/zoom_crop_144.jpg",
+    "full": "img/full_crop_144.jpg",
+    "crop_size": [
+      46,
+      23
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_145",
+    "prompt": "cats",
+    "crop": "img/crop_145.png",
+    "zoom": "img/zoom_crop_145.jpg",
+    "full": "img/full_crop_145.jpg",
+    "crop_size": [
+      203,
+      296
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_146",
+    "prompt": "lemons",
+    "crop": "img/crop_146.png",
+    "zoom": "img/zoom_crop_146.jpg",
+    "full": "img/full_crop_146.jpg",
+    "crop_size": [
+      266,
+      191
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_147",
+    "prompt": "motorbikes",
+    "crop": "img/crop_147.png",
+    "zoom": "img/zoom_crop_147.jpg",
+    "full": "img/full_crop_147.jpg",
+    "crop_size": [
+      99,
+      138
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_148",
+    "prompt": "cars",
+    "crop": "img/crop_148.png",
+    "zoom": "img/zoom_crop_148.jpg",
+    "full": "img/full_crop_148.jpg",
+    "crop_size": [
+      59,
+      39
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_149",
+    "prompt": "forks",
+    "crop": "img/crop_149.png",
+    "zoom": "img/zoom_crop_149.jpg",
+    "full": "img/full_crop_149.jpg",
+    "crop_size": [
+      64,
+      469
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_150",
+    "prompt": "cars",
+    "crop": "img/crop_150.png",
+    "zoom": "img/zoom_crop_150.jpg",
+    "full": "img/full_crop_150.jpg",
+    "crop_size": [
+      127,
+      103
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_151",
+    "prompt": "lemons",
+    "crop": "img/crop_151.png",
+    "zoom": "img/zoom_crop_151.jpg",
+    "full": "img/full_crop_151.jpg",
+    "crop_size": [
+      203,
+      214
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_152",
+    "prompt": "cars",
+    "crop": "img/crop_152.png",
+    "zoom": "img/zoom_crop_152.jpg",
+    "full": "img/full_crop_152.jpg",
+    "crop_size": [
+      283,
+      203
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_153",
+    "prompt": "cups",
+    "crop": "img/crop_153.png",
+    "zoom": "img/zoom_crop_153.jpg",
+    "full": "img/full_crop_153.jpg",
+    "crop_size": [
+      72,
+      55
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_154",
+    "prompt": "chairs",
+    "crop": "img/crop_154.png",
+    "zoom": "img/zoom_crop_154.jpg",
+    "full": "img/full_crop_154.jpg",
+    "crop_size": [
+      27,
+      13
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_155",
+    "prompt": "cups",
+    "crop": "img/crop_155.png",
+    "zoom": "img/zoom_crop_155.jpg",
+    "full": "img/full_crop_155.jpg",
+    "crop_size": [
+      91,
+      29
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_156",
+    "prompt": "pens",
+    "crop": "img/crop_156.png",
+    "zoom": "img/zoom_crop_156.jpg",
+    "full": "img/full_crop_156.jpg",
+    "crop_size": [
+      15,
+      330
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_157",
+    "prompt": "desks",
+    "crop": "img/crop_157.png",
+    "zoom": "img/zoom_crop_157.jpg",
+    "full": "img/full_crop_157.jpg",
+    "crop_size": [
+      103,
+      21
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_158",
+    "prompt": "keys",
+    "crop": "img/crop_158.png",
+    "zoom": "img/zoom_crop_158.jpg",
+    "full": "img/full_crop_158.jpg",
+    "crop_size": [
+      45,
+      59
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_159",
+    "prompt": "cars",
+    "crop": "img/crop_159.png",
+    "zoom": "img/zoom_crop_159.jpg",
+    "full": "img/full_crop_159.jpg",
+    "crop_size": [
+      55,
+      35
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_160",
+    "prompt": "guitars",
+    "crop": "img/crop_160.png",
+    "zoom": "img/zoom_crop_160.jpg",
+    "full": "img/full_crop_160.jpg",
+    "crop_size": [
+      103,
+      300
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_161",
+    "prompt": "people",
+    "crop": "img/crop_161.png",
+    "zoom": "img/zoom_crop_161.jpg",
+    "full": "img/full_crop_161.jpg",
+    "crop_size": [
+      60,
+      52
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_162",
+    "prompt": "trucks",
+    "crop": "img/crop_162.png",
+    "zoom": "img/zoom_crop_162.jpg",
+    "full": "img/full_crop_162.jpg",
+    "crop_size": [
+      319,
+      446
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_163",
+    "prompt": "knives",
+    "crop": "img/crop_163.png",
+    "zoom": "img/zoom_crop_163.jpg",
+    "full": "img/full_crop_163.jpg",
+    "crop_size": [
+      65,
+      384
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_164",
+    "prompt": "chairs",
+    "crop": "img/crop_164.png",
+    "zoom": "img/zoom_crop_164.jpg",
+    "full": "img/full_crop_164.jpg",
+    "crop_size": [
+      26,
+      28
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_165",
+    "prompt": "apples",
+    "crop": "img/crop_165.png",
+    "zoom": "img/zoom_crop_165.jpg",
+    "full": "img/full_crop_165.jpg",
+    "crop_size": [
+      264,
+      204
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_166",
+    "prompt": "trucks",
+    "crop": "img/crop_166.png",
+    "zoom": "img/zoom_crop_166.jpg",
+    "full": "img/full_crop_166.jpg",
+    "crop_size": [
+      48,
+      35
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_167",
+    "prompt": "cars",
+    "crop": "img/crop_167.png",
+    "zoom": "img/zoom_crop_167.jpg",
+    "full": "img/full_crop_167.jpg",
+    "crop_size": [
+      53,
+      45
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_168",
+    "prompt": "cats",
+    "crop": "img/crop_168.png",
+    "zoom": "img/zoom_crop_168.jpg",
+    "full": "img/full_crop_168.jpg",
+    "crop_size": [
+      142,
+      160
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_169",
+    "prompt": "cars",
+    "crop": "img/crop_169.png",
+    "zoom": "img/zoom_crop_169.jpg",
+    "full": "img/full_crop_169.jpg",
+    "crop_size": [
+      199,
+      276
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_170",
+    "prompt": "motorbikes",
+    "crop": "img/crop_170.png",
+    "zoom": "img/zoom_crop_170.jpg",
+    "full": "img/full_crop_170.jpg",
+    "crop_size": [
+      127,
+      262
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_171",
+    "prompt": "cars",
+    "crop": "img/crop_171.png",
+    "zoom": "img/zoom_crop_171.jpg",
+    "full": "img/full_crop_171.jpg",
+    "crop_size": [
+      51,
+      47
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_172",
+    "prompt": "balconies",
+    "crop": "img/crop_172.png",
+    "zoom": "img/zoom_crop_172.jpg",
+    "full": "img/full_crop_172.jpg",
+    "crop_size": [
+      593,
+      85
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_173",
+    "prompt": "dogs",
+    "crop": "img/crop_173.png",
+    "zoom": "img/zoom_crop_173.jpg",
+    "full": "img/full_crop_173.jpg",
+    "crop_size": [
+      278,
+      472
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_174",
+    "prompt": "trucks",
+    "crop": "img/crop_174.png",
+    "zoom": "img/zoom_crop_174.jpg",
+    "full": "img/full_crop_174.jpg",
+    "crop_size": [
+      61,
+      42
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_175",
+    "prompt": "keys",
+    "crop": "img/crop_175.png",
+    "zoom": "img/zoom_crop_175.jpg",
+    "full": "img/full_crop_175.jpg",
+    "crop_size": [
+      41,
+      42
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_176",
+    "prompt": "guitars",
+    "crop": "img/crop_176.png",
+    "zoom": "img/zoom_crop_176.jpg",
+    "full": "img/full_crop_176.jpg",
+    "crop_size": [
+      103,
+      285
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_177",
+    "prompt": "cars",
+    "crop": "img/crop_177.png",
+    "zoom": "img/zoom_crop_177.jpg",
+    "full": "img/full_crop_177.jpg",
+    "crop_size": [
+      48,
+      39
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_178",
+    "prompt": "forks",
+    "crop": "img/crop_178.png",
+    "zoom": "img/zoom_crop_178.jpg",
+    "full": "img/full_crop_178.jpg",
+    "crop_size": [
+      73,
+      425
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_179",
+    "prompt": "bananas",
+    "crop": "img/crop_179.png",
+    "zoom": "img/zoom_crop_179.jpg",
+    "full": "img/full_crop_179.jpg",
+    "crop_size": [
+      468,
+      239
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_180",
+    "prompt": "windows",
+    "crop": "img/crop_180.png",
+    "zoom": "img/zoom_crop_180.jpg",
+    "full": "img/full_crop_180.jpg",
+    "crop_size": [
+      52,
+      57
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_181",
+    "prompt": "cars",
+    "crop": "img/crop_181.png",
+    "zoom": "img/zoom_crop_181.jpg",
+    "full": "img/full_crop_181.jpg",
+    "crop_size": [
+      250,
+      198
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_182",
+    "prompt": "forks",
+    "crop": "img/crop_182.png",
+    "zoom": "img/zoom_crop_182.jpg",
+    "full": "img/full_crop_182.jpg",
+    "crop_size": [
+      57,
+      476
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_183",
+    "prompt": "chairs",
+    "crop": "img/crop_183.png",
+    "zoom": "img/zoom_crop_183.jpg",
+    "full": "img/full_crop_183.jpg",
+    "crop_size": [
+      25,
+      10
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_184",
+    "prompt": "pencils",
+    "crop": "img/crop_184.png",
+    "zoom": "img/zoom_crop_184.jpg",
+    "full": "img/full_crop_184.jpg",
+    "crop_size": [
+      14,
+      164
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_185",
+    "prompt": "windows",
+    "crop": "img/crop_185.png",
+    "zoom": "img/zoom_crop_185.jpg",
+    "full": "img/full_crop_185.jpg",
+    "crop_size": [
+      50,
+      62
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_186",
+    "prompt": "people",
+    "crop": "img/crop_186.png",
+    "zoom": "img/zoom_crop_186.jpg",
+    "full": "img/full_crop_186.jpg",
+    "crop_size": [
+      79,
+      40
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_187",
+    "prompt": "dogs",
+    "crop": "img/crop_187.png",
+    "zoom": "img/zoom_crop_187.jpg",
+    "full": "img/full_crop_187.jpg",
+    "crop_size": [
+      306,
+      586
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_188",
+    "prompt": "rulers",
+    "crop": "img/crop_188.png",
+    "zoom": "img/zoom_crop_188.jpg",
+    "full": "img/full_crop_188.jpg",
+    "crop_size": [
+      39,
+      478
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_189",
+    "prompt": "cars",
+    "crop": "img/crop_189.png",
+    "zoom": "img/zoom_crop_189.jpg",
+    "full": "img/full_crop_189.jpg",
+    "crop_size": [
+      46,
+      30
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_190",
+    "prompt": "desks",
+    "crop": "img/crop_190.png",
+    "zoom": "img/zoom_crop_190.jpg",
+    "full": "img/full_crop_190.jpg",
+    "crop_size": [
+      24,
+      9
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_191",
+    "prompt": "chairs",
+    "crop": "img/crop_191.png",
+    "zoom": "img/zoom_crop_191.jpg",
+    "full": "img/full_crop_191.jpg",
+    "crop_size": [
+      36,
+      17
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_192",
+    "prompt": "rulers",
+    "crop": "img/crop_192.png",
+    "zoom": "img/zoom_crop_192.jpg",
+    "full": "img/full_crop_192.jpg",
+    "crop_size": [
+      19,
+      287
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_193",
+    "prompt": "beach umbrellas",
+    "crop": "img/crop_193.png",
+    "zoom": "img/zoom_crop_193.jpg",
+    "full": "img/full_crop_193.jpg",
+    "crop_size": [
+      31,
+      34
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_194",
+    "prompt": "trucks",
+    "crop": "img/crop_194.png",
+    "zoom": "img/zoom_crop_194.jpg",
+    "full": "img/full_crop_194.jpg",
+    "crop_size": [
+      147,
+      202
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_195",
+    "prompt": "amplifiers",
+    "crop": "img/crop_195.png",
+    "zoom": "img/zoom_crop_195.jpg",
+    "full": "img/full_crop_195.jpg",
+    "crop_size": [
+      85,
+      209
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_196",
+    "prompt": "people",
+    "crop": "img/crop_196.png",
+    "zoom": "img/zoom_crop_196.jpg",
+    "full": "img/full_crop_196.jpg",
+    "crop_size": [
+      84,
+      108
+    ],
+    "agreement_subset": true
+  },
+  {
+    "crop_id": "crop_197",
+    "prompt": "cats",
+    "crop": "img/crop_197.png",
+    "zoom": "img/zoom_crop_197.jpg",
+    "full": "img/full_crop_197.jpg",
+    "crop_size": [
+      138,
+      174
+    ],
+    "agreement_subset": false
+  },
+  {
+    "crop_id": "crop_198",
+    "prompt": "knives",
+    "crop": "img/crop_198.png",
+    "zoom": "img/zoom_crop_198.jpg",
+    "full": "img/full_crop_198.jpg",
+    "crop_size": [
+      67,
+      356
+    ],
+    "agreement_subset": false
+  }
+]

@@ -1,0 +1,9 @@
+# Human labels and private artifacts are not part of the app distribution.
+labels*.csv
+phieu_nop*.json
+tien_do*.json
+blind_key.json
+candidates.jsonl
+selection.jsonl
+private*/
+__pycache__/
