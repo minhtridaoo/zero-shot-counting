@@ -1,0 +1,13 @@
+{
+  "started_vn": "2026-12-09T18:48:57+07:00",
+  "argv": [
+    "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\tmp\\kaggle_api_env\\Scripts\\python.exe",
+    "experiments/n_negative/evaluate_n.py",
+    "--runs",
+    "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_g0",
+    "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_g1",
+    "--out",
+    "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_eval"
+  ],
+  "cwd": "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\o0_n_eval_20261209\\repo"
+}

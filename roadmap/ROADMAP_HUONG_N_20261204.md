@@ -1,5 +1,11 @@
 # Roadmap hướng thử tiếp sau PΔ: O (chẩn đoán mẫu) + N (negative prompting gốc)
 
+**Bàn giao Git 09/12:** Đã chuẩn bị gói kết quả O0/N và oracle để Triệu tự commit/push nhánh `codex/labels-n-artifacts-20261209`. S3/S5 đã xong; S4 O1 chưa chạy. Không có evaluator hoặc inference mới trong phiên chuẩn bị Git.
+
+
+**Cập nhật 09/12 — hoàn tất O0/oracle và chấm N:** S1/S3 xong; S5 đủ artifact và đã chấm. N± FAIL tiêu chí chính/thực dụng, PASS ablation âm; mọi kết quả là thăm dò dev. S4 O1 **chưa chạy**; Q_change chỉ 3 query/3 ảnh. [Báo cáo](../reports/O0_N_V3_KET_QUA_20261209.md), [handoff](../HANDOFF/O0_N_KET_QUA_GUI_TRI_20261209.md). File mới nằm trong gói local, chưa commit/push. Cập nhật này thay các thông báo chờ ở phía dưới.
+
+
 **Bổ sung 09/12 — trạng thái bàn giao mới nhất:** S1 đã có CSV 198 nhãn Triệu, phiếu app và CSV 40 nhãn Trí trong repo sau lần bàn giao này. Bản ghi tiếp xúc của Trí ở commit `24cdbfb` cần được hợp nhất nếu chưa có; 40 nhãn được ghi là có tiếp xúc. S5 đã có ZIP suy luận N ngày 07/12, kiểm hash/CRC, **chưa chấm hiệu quả**. Theo yêu cầu hiện tại, **S3 (O0/oracle), phần chấm của S5 và S4 (O1) chưa được chạy trong phiên bàn giao**. Xem [bàn giao nhãn và N](../HANDOFF/TRIEU_BAN_GIAO_NHAN_VA_N_20261209.md); các dòng lịch sử phía dưới không thay thế cập nhật này.
 
 
@@ -19,19 +25,19 @@
 
 ## Tiến độ (cập nhật live — sửa mỗi khi xong một việc)
 
-*Cập nhật lần cuối: 06/12/2026 (tối) — đã viết code, khóa giao thức, tự kiểm dữ liệu giả PASS. Chờ Trí chạy Kaggle `MODE="n"`.*
+*Cập nhật lần cuối: 09/12/2026 — O0/oracle và chấm N đã xong; chờ đưa artifact lên commit và chạy O1.*
 
 | Bước | Việc | Trạng thái | Ai làm tiếp |
 |---|---|---|---|
 | S0 | Chốt hướng | ✅ Trí chốt bản 3 (06/12) | — |
 | S0 | Khóa sha256 | ✅ `experiments/n_negative/PROTOCOL_LOCK.json` (06/12 18:01), commit `c0a55b7`. Mặc định áp dụng: bảng đồng nghĩa rỗng, ngân sách 60 phút/chế độ | — |
-| S0 | Tick checklist §11 bản 3; Triệu ghi mức tiếp xúc với `blind_key.json` | ⬜ Chờ. Không chặn chạy N; mức tiếp xúc bắt buộc trước S3 | Trí, Triệu |
-| S1 | Gán nhãn 198 crop + 40 đo đồng thuận | 🟡 Triệu khóa local 198/198 (08/12, chỉ công bố hash: `reports/TRIEU_LABEL_COMMITMENT_20261208.json`). **Trí nộp 40/40 (09/12)**: `labels_subset.csv` sha256 `f295cbd04156…`, đã đưa vào repo. Còn: phiếu nộp của Trí; Triệu đưa `labels.csv` + phiếu nộp vào repo | Trí (phiếu nộp), Triệu (labels.csv) |
+| S0 | Tick checklist §11; ghi mức tiếp xúc | Checklist người duyệt giữ nguyên. Triệu đã khai qua phiếu app; Trí có bản ghi qua chat và có tiếp xúc | Nhóm tự duyệt checklist, assistant không tick hộ |
+| S1 | Gán nhãn 198 crop + 40 đo đồng thuận | ✅ Đủ và khớp hash; Trí có phiếu qua chat (không phải app); đồng thuận 38/40, κ=0.8611 có giới hạn tiếp xúc | — |
 | S2 | Code `experiments/n_negative/` + `negative_names_v3.json` + notebook + README; tự kiểm dữ liệu giả | ✅ Xong 06/12; `selftest_fake.py` PASS (dựng lại B0 6.28, B2 9.15, P 8.85, C6 4.02, P+F 3.53). Chưa chạy được phần GPU | Triệu rà diff (không chặn) |
-| S5 | Họ N + B0/B2/P/C6/P+F trên Kaggle 2×T4 | 🟡 **Triệu đã chạy suy luận 07/12** (trước khi nộp nhãn, output giữ kín, chưa chấm). Còn: Triệu đưa zip kết quả vào repo → assistant chấm. Ghi chú cũ:: notebook `experiments/n_negative/kaggle_n_negative_dev.ipynb`, `MODE="n"`, `REPO_REF=c0a55b7` (đã điền) | **Triệu** (Trí nhờ, 06/12), **sau khi nộp nhãn**: [HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md](../HANDOFF/GIAO_VIEC_TRIEU_CHAY_N_20261206.md) |
-| S3 | O0: tổng hợp nhãn, dựng + khóa `oracle_manifest_v3.json` (Q_ok, Q_change) | ⬜ Chờ S1 | assistant |
-| S4 | O1 trên Kaggle (O-top1, O-true, B0) | ⬜ Chờ S2, S3 | Trí |
-| S6 | Báo cáo kết quả + slide dự phòng | ⬜ Chờ S4, S5 | assistant, Triệu rà |
+| S5 | Họ N + đối chứng cùng job T4 | ✅ Suy luận 07/12; chấm 09/12 đủ 60 query. Chính FAIL, ablation âm PASS, thực dụng FAIL; không đổi cấu hình | Nhóm rà báo cáo |
+| S3 | O0 và khóa oracle manifest | ✅ Nguồn tốt 33/40; Q_ok 33/19 ảnh, Q_change 3/3 ảnh; khóa từ 198 nhãn Triệu | Triệu đưa file lên commit |
+| S4 | O1 trên Kaggle | ⬜ Chưa chạy; manifest đã khóa, cần commit có thể tải và ghim ref mới theo runbook | Trí |
+| S6 | Báo cáo và slide | 🟡 Đã có báo cáo O0/N riêng; O1 chưa có; báo cáo/slide chính chưa sửa | Nhóm rà; bổ sung O1 khi có |
 
 ## Sơ đồ
 
@@ -60,12 +66,12 @@ flowchart TD
 | Bước | Người | GPU |
 |---|---|---|
 | S0 | Trí + Triệu khoảng 30–45 phút | — |
-| S1 | Triệu 2–3 giờ, Trí khoảng 30 phút | — |
+| S1 | Gán nhãn 198 crop + 40 đo đồng thuận | ✅ Đủ và khớp hash; Trí có phiếu qua chat (không phải app); đồng thuận 38/40, κ=0.8611 có giới hạn tiếp xúc | — |
 | S2 | assistant 1–2 phiên; Triệu rà khoảng 1 giờ | — |
-| S5 | Trí bấm chạy + tải kết quả | Trần 60 phút suy luận (chưa đo) |
-| S3 | vài phút | — |
-| S4 | như S5 | Trần 60 phút |
-| S6 | assistant 1 phiên + Triệu rà | — |
+| S5 | Họ N + đối chứng cùng job T4 | ✅ Suy luận 07/12; chấm 09/12 đủ 60 query. Chính FAIL, ablation âm PASS, thực dụng FAIL; không đổi cấu hình | Nhóm rà báo cáo |
+| S3 | O0 và khóa oracle manifest | ✅ Nguồn tốt 33/40; Q_ok 33/19 ảnh, Q_change 3/3 ảnh; khóa từ 198 nhãn Triệu | Triệu đưa file lên commit |
+| S4 | O1 trên Kaggle | ⬜ Chưa chạy; manifest đã khóa, cần commit có thể tải và ghim ref mới theo runbook | Trí |
+| S6 | Báo cáo và slide | 🟡 Đã có báo cáo O0/N riêng; O1 chưa có; báo cáo/slide chính chưa sửa | Nhóm rà; bổ sung O1 khi có |
 
 ## Luật chung (giữ từ PΔ)
 

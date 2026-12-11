@@ -1,0 +1,141 @@
+{
+  "status": "POST_EVALUATION_VERIFIED",
+  "created_vn": "2026-12-09T18:50:59+07:00",
+  "author": "Codex (AI); descriptive audit only; no model or bootstrap rerun",
+  "source_files_unchanged": 53,
+  "extracted_shard_files_unchanged": 247,
+  "locked_hashes_pass": true,
+  "metrics_independently_recomputed_from_saved_counts": "9 branches, all/present/absent and both pair types; frozen F verified",
+  "bootstrap_point_differences_and_pairwise_signs_verified": true,
+  "ci_resampled_again": false,
+  "agreement_disagreements": [
+    {
+      "crop_id": "crop_140",
+      "query_id": "d15_2",
+      "Trieu": "wrong_class",
+      "Tri": "single_target"
+    },
+    {
+      "crop_id": "crop_183",
+      "query_id": "d11_1",
+      "Trieu": "wrong_class",
+      "Tri": "single_target"
+    }
+  ],
+  "no_relabeling": true,
+  "actual_added_negative_exemplar_queries": {
+    "n": 20,
+    "images": 10,
+    "queries": [
+      "d01_1",
+      "d01_2",
+      "d02_1",
+      "d02_2",
+      "d03_1",
+      "d03_2",
+      "d04_1",
+      "d04_2",
+      "d08_1",
+      "d08_2",
+      "d10_1",
+      "d10_2",
+      "d11_1",
+      "d11_2",
+      "d12_1",
+      "d12_2",
+      "d17_1",
+      "d17_2",
+      "d20_1",
+      "d20_2"
+    ]
+  },
+  "N_pm_and_N_plus_same_positive_boxes_k_and_negative_texts": true,
+  "forward_measurements": {
+    "B0": {
+      "records_without_fallback_with_ms": 60,
+      "mean_forward_ms": 965.2936666666667,
+      "max_record_peak_mib": 2201.2,
+      "positive_exemplars_total": 0,
+      "negative_exemplars_total": 0
+    },
+    "B2": {
+      "records_without_fallback_with_ms": 41,
+      "mean_forward_ms": 902.3404878048781,
+      "max_record_peak_mib": 2201.2,
+      "positive_exemplars_total": 123,
+      "negative_exemplars_total": 0
+    },
+    "P": {
+      "records_without_fallback_with_ms": 40,
+      "mean_forward_ms": 902.4532499999999,
+      "max_record_peak_mib": 2201.2,
+      "positive_exemplars_total": 116,
+      "negative_exemplars_total": 0
+    },
+    "N0_img": {
+      "records_without_fallback_with_ms": 60,
+      "mean_forward_ms": 903.3311666666667,
+      "max_record_peak_mib": 2201.2,
+      "positive_exemplars_total": 0,
+      "negative_exemplars_total": 0
+    },
+    "N0_rand": {
+      "records_without_fallback_with_ms": 60,
+      "mean_forward_ms": 904.5251666666667,
+      "max_record_peak_mib": 2201.2,
+      "positive_exemplars_total": 0,
+      "negative_exemplars_total": 0
+    },
+    "N_plus": {
+      "records_without_fallback_with_ms": 29,
+      "mean_forward_ms": 895.6358620689655,
+      "max_record_peak_mib": 2201.2,
+      "positive_exemplars_total": 87,
+      "negative_exemplars_total": 0
+    },
+    "N_pm": {
+      "records_without_fallback_with_ms": 20,
+      "mean_forward_ms": 1264.7095,
+      "max_record_peak_mib": 2292.1,
+      "positive_exemplars_total": 87,
+      "negative_exemplars_total": 60
+    }
+  },
+  "runtime_caveats": [
+    "N_pm stage2_runs=29 includes 9 cached copies of N_plus; only 20 N_pm forwards add negative exemplars.",
+    "Original mean_ms for N+/N_pm mixes fallback and cache timings; supplemental means exclude fallback records.",
+    "run_config peak_gpu_memory_mb is sampled after reset_peak_memory_stats on each predict; use max per-record peaks, not final config value, for observed peak."
+  ],
+  "guards_N_pm_minus_baseline": {
+    "N0_img": {
+      "mae_gap": 1.0166666666666666,
+      "present_gap": 1.5249999999999995,
+      "absent_fpr_gap": 0.0,
+      "absent_mean_gap": 0.0
+    },
+    "N_plus": {
+      "mae_gap": -0.9333333333333336,
+      "present_gap": -1.3999999999999995,
+      "absent_fpr_gap": 0.0,
+      "absent_mean_gap": 0.0
+    },
+    "C6": {
+      "mae_gap": 1.5499999999999998,
+      "present_gap": 2.125,
+      "absent_fpr_gap": 0.0,
+      "absent_mean_gap": 0.39999999999999997
+    },
+    "P+F": {
+      "mae_gap": 2.033333333333333,
+      "present_gap": 2.875,
+      "absent_fpr_gap": 0.0,
+      "absent_mean_gap": 0.35
+    }
+  },
+  "output_sha256": {
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/summary.json": "3f6f3275013f4cb0cf30b9a8a58f53c06ad8c25f8295ea855513f3697cc298e7",
+    "experiments/n_negative/oracle_manifest_v3.json": "0eb2890eff8505f20f21b318e2ec2417ea720528c9ae5f1b2dc2923ce8236d8d",
+    "experiments/n_negative/ORACLE_LOCK.json": "8994de69b42ebd74c251720f57cc8504bbf797629f9b88eb1044b2a0465ca76c",
+    "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_eval/result.json": "703737ecc43b3bed2203b30ce42f2885fa07ed1c605d81ab54339914379d6b38"
+  }
+}

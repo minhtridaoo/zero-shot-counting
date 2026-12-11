@@ -1,0 +1,11 @@
+{
+  "status": "ORACLE_LOCKED",
+  "locked_at": "2026-12-09T18:48:51",
+  "sha256": {
+    "experiments/n_negative/oracle_manifest_v3.json": "0eb2890eff8505f20f21b318e2ec2417ea720528c9ae5f1b2dc2923ce8236d8d",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels.csv": "1c832b7e46639fa7a209f6420c9faae1848e289aa5586ededc472d73671d43b8",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/blind_key.json": "61fb59a90f31975c7fc2d86c3ea46fa92aecd117095733b51ee57301881d9881",
+    "results/countgdpp/p1_dev_kaggle_t4_20261111_1203_m5/candidates.jsonl": "c958870e0739d9e47458dacba361827f6556d688fcd104e0c0fb33dae85b917b"
+  },
+  "tool_sha256": "3b23d7b738cb77f93323c35ce8b00e61e94116f98390037a67f5c905da7131ce"
+}

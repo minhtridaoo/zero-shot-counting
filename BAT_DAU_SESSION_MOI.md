@@ -1,5 +1,11 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Bàn giao Git 09/12/2026 (Codex):** Đã chuẩn bị 26 file kết quả O0/N, hai file khóa oracle và hồ sơ kiểm tra để Triệu tự commit/push trên `codex/labels-n-artifacts-20261209`. Mốc chuẩn bị: local/remote nhánh cùng `63e94dd`; main `d2ac5cc`. Xem [báo cáo](reports/O0_N_V3_KET_QUA_20261209.md) và [handoff cho Trí](HANDOFF/O0_N_KET_QUA_GUI_TRI_20261209.md). Chưa chạy O1, chưa gọi lại evaluator; assistant không stage/commit/push. Bước kế: Triệu commit/push, gửi Trí ref mới có oracle.
+
+
+**Cập nhật 09/12/2026 — O0 và chấm N đã hoàn tất (Codex, AI):** Theo yêu cầu Triệu “làm phần 2,3 đi”, đã tổng hợp O0 một lần, khóa oracle từ 198 nhãn Triệu và chấm artifact N ngày 07/12. Nhãn/khóa/ZIP đạt kiểm hash. N± không đạt tiêu chí chính/thực dụng; ablation mẫu âm N± − N+ đạt trên dev. Oracle: Q_ok 33 query/19 ảnh, Q_change 3 query/3 ảnh. Xem [báo cáo kết quả](reports/O0_N_V3_KET_QUA_20261209.md). **O1 chưa chạy; chưa commit/push tự động.** Việc tiếp: nhóm rà, đưa artifact và hai file oracle vào commit để Trí chạy O1 theo runbook; không chạy lại N. Trí có tiếp xúc trước gán, κ không được gọi là đánh giá mù. Cập nhật này thay trạng thái “chưa O0/chưa chấm” ở các mục lịch sử dưới đây.
+
+
 **Cập nhật 09/12 — bàn giao file, chưa tổng hợp/chấm:** Đã thêm 198 nhãn Triệu + phiếu nộp nguyên byte, khớp cam kết 08/12; ZIP artifact N cùng bản ghi nguồn tại `results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_artifacts/` đã kiểm CRC/hash. Xem [bàn giao](HANDOFF/TRIEU_BAN_GIAO_NHAN_VA_N_20261209.md). **Chưa chạy O0, chưa chấm N, chưa dựng oracle manifest, O1 chưa chạy.** 40 nhãn Trí đã có; cần hợp nhất bản ghi tiếp xúc qua chat `24cdbfb` nếu chưa vào main và ghi rõ đánh giá của Trí có tiếp xúc. Các bước tổng hợp/chấm chờ yêu cầu tiếp theo.
 
 

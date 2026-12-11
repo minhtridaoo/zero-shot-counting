@@ -1,5 +1,25 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 09/12/2026 — Chuẩn bị kết quả O0/N và khóa oracle cho Triệu tự push (Codex)
+
+- Theo yêu cầu Triệu: chuẩn bị kết quả đã tính, lệnh Git và tin nhắn để Triệu tự gửi Trí. Chưa chạy O1 hoặc gọi lại evaluator.
+- Kiểm read-only remote: `codex/labels-n-artifacts-20261209` và local cùng `63e94dd`; main `d2ac5cc`; bản ghi tiếp xúc Trí `24cdbfb` vẫn ở nhánh của Trí.
+- Bàn giao 26 file: báo cáo, summary O0, oracle manifest/lock, result N + audit, bản ghi Trí qua chat, HANDOFF và 3 file trạng thái. Khóa/kết quả/nhãn/ZIP nguyên byte; không thêm trùng raw shard đã có trong ZIP.
+- Chép theo allowlist và kiểm hash; lệnh Git chỉ stage đúng allowlist. File untracked tên `pace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --cached --check` được giữ nguyên, không đưa vào gói.
+- Assistant không stage/commit/push hay gửi tin. Triệu tự push rồi gửi commit mới cho Trí; O1 vẫn chưa chạy.
+
+
+## 09/12/2026 — O0, khóa oracle và chấm N v3 hoàn tất (Codex)
+
+- Quyền chạy: Triệu yêu cầu “làm phần 2,3 đi”; O0 và chấm N trên artifact đã có. Không suy luận mới/O1/test, không sửa nhãn/tham số/freeze/code khóa, không commit/push.
+- Dựng snapshot từ `63e94dd`, thêm nguyên byte bản ghi tiếp xúc Trí từ `24cdbfb`. Kiểm 198+40 nhãn, khóa, CRC và 258 hash trong ZIP; đủ 60 query/20 ảnh/7 nhánh GPU. B0/B2/P replay khớp, max lệch CLIP 0.0. Hai nhánh F đọc freeze nguyên trạng.
+- O0: nguồn tốt 33/40 (33/37 có ứng viên); B2 88/111, P 90/111, PΔ và P-gate cùng 60/63; coverage lần lượt 33/40, 32/40, 24/40, 24/40. Đồng thuận 38/40, κ=0.8611; Trí khai đã xem candidates/selection, PΔ chi tiết và N nên không gọi là mù.
+- Oracle khóa từ nhãn Triệu: Q_ok=33/19 ảnh, Q_change=3/3 ảnh, Q_same=30/19 ảnh; manifest SHA `0eb2890eff85…`. Không sửa 2 bất đồng nhãn. O1 chưa chạy.
+- N dev: B0 6.28; B2 9.15; P 8.85; N0-img 4.55; N0-rand 5.70; N+ 6.50; N± 5.57; C6 4.02; P+F 3.53. Chính N±−N0-img +1.02 [−0.12; +2.27] FAIL; ablation âm −0.93 [−1.97; −0.08] PASS; thực dụng FAIL. Không đổi contrast theo nhánh tốt nhất.
+- Ba công cụ chính gọi một lần, exit 0; kiểm số học bổ sung đạt, không resample CI lần nữa. Runtime bổ sung phân biệt cache/fallback và peak theo record (2292.1 MiB), giữ nguyên output/script gốc.
+- Báo cáo AI: `reports/O0_N_V3_KET_QUA_20261209.md`; handoff `HANDOFF/O0_N_KET_QUA_GUI_TRI_20261209.md`; trạng thái/roadmap được cập nhật trong gói local. N suy luận trước nộp nhãn (07/12), lịch sử được giữ rõ.
+
+
 ## 09/12/2026 — Triệu bàn giao 198 nhãn và ZIP N; chưa tổng hợp/chấm (Codex)
 
 - Theo yêu cầu Triệu, thêm nguyên byte `labels.csv` (198 crop) + `phieu_nop_TRIEU.json` vào `results/countgdpp/p_delta_human_eval_dev_20261203_1651/`. Hash CSV `1c832b7e4663…`, phiếu `272c5f7d31ad…`, khớp cam kết 08/12. Không đổi nội dung nhãn.
@@ -2383,4 +2403,3 @@ Chỉ đọc main.tex local và kế hoạch trong worktree kind-chaplygin-249b8
 ## 25/11/2026 — sửa đường dẫn biên dịch slide trên VS Code
 
 Log XeLaTeX báo thiếu shared/macros.tex. Đã sửa đúng ba đường dẫn trong final/slides/main.tex: macros, graphicspath và pipeline; giữ nguyên nội dung người dùng sửa. Chạy latexmk -xelatex thành công, main.pdf có 42 trang. Chưa rà toàn bộ bố cục, không chạy thực nghiệm; chưa commit/push.
-

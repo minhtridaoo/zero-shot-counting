@@ -1,0 +1,9 @@
+Nguồn: 33/40 query có mặt có >= 1 single_target trong top-5
+bộ chọn   single/mẫu   tỉ lệ     phủ  bỏ sót  vắng mặt chọn
+B2         88/111      79.3%  33/40        0              4
+P          90/111      81.1%  32/40        1              3
+PDelta     60/63       95.2%  24/40        9              0
+P_gate     60/63       95.2%  24/40        9              0
+Đồng thuận: {'n': 40, 'observed_agreement': 0.95, 'kappa': 0.8611111111111109}
+Thăm dò |lỗi| P − B0: {'all_single_target': {'n': 28, 'mean': 2.642857142857143}, 'has_non_single': {'n': 9, 'mean': 7.111111111111111}}
+Saved: C:\Users\diosodumb\Documents\ChatGPT\CS331\o0_n_eval_20261209\repo\results\countgdpp\p_delta_human_eval_dev_20261203_1651\summary.json
