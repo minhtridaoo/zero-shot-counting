@@ -1,5 +1,30 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 13/12/2026 (khuya, tiếp) — sửa O1 theo rà soát của Triệu; slide dự phòng 2 trang; bản slide rút gọn 10 trang (assistant)
+
+Trí: "triển khai 1,2 trước. Trong lúc đó cử 1 agent nó nghĩ plan làm cái 3. Rồi triển khai giúp tôi".
+
+- **Rà soát của Triệu** được chép nguyên vào `reports/TRIEU_RA_SOAT_O1_VA_UU_TIEN_BAO_CAO_20261213.md` (sha256 `1621dd02…`). Assistant đã tính lại mọi số trong đó, đều khớp:
+  - bảng tổng lỗi 33/37/33, 157/252/252, 190/289/285;
+  - VRAM đỉnh 1623.8 MiB ở d04_2;
+  - test C6 4.63, P+F 5.82, CI C6 − P+F [−3.32; +0.24].
+- **(1) Sửa `reports/O1_KET_QUA_VA_KET_LUAN_O_N_20261213.md`:**
+  - sửa số VRAM; bỏ nhận xét "evaluator nói quá";
+  - "hai quan sát độc lập" đổi thành "hai phân tích nhất quán trên cùng dev"; gỡ kết luận đã xác định nguyên nhân chính;
+  - thêm bảng tách tổng lỗi; thêm độ phủ P 32/40, B2 33/40; thêm N+ − N0-img +1.95 và N0-img − N0-rand −1.15;
+  - giới hạn "P+F tốt nhất" ở dev và ghi số test; bỏ "sau buổi bảo vệ".
+- **(2) Slide dự phòng bổ sung** (`final/slides_bosung/bosung_odn.tex`): rút từ 7 trang còn bìa + 2 trang (O0 + O1, PΔ nói kèm; N). Bỏ các câu kết luận quá mạnh.
+- **(3) Bản rút gọn** `final/slides_rutgon/`:
+  - một agent lập plan (đối chiếu từng frame của `main.tex` với đề xuất 10 trang của Triệu, phát hiện số trang Triệu dẫn là của bản Overleaf 49 trang ngày 02/12, khác `main.tex`);
+  - assistant dựng `rutgon.tex` gồm 10 trang chính + 2 trang dự phòng, khoảng 9 phút 20 giây (Trí 5:20, Triệu 4:00), và `rutgon_notes.tex`;
+  - đã sửa câu "τ quá dễ" thành "108/120 query cùng bộ mẫu, chưa chứng minh τ là nguyên nhân"; bỏ trang Hướng phát triển; ghi rõ CI C6 − P+F chứa 0;
+  - xem ảnh 12 trang, sửa bảng tràn; chỉ còn cảnh báo trang bìa giống bản chính.
+- `final/slides/main.tex` không sửa.
+- **Còn:**
+  - Trí xem → push → Triệu duyệt;
+  - chốt Overleaf hay `main.tex` là bản mới nhất;
+  - có giữ trang Phân công không.
+
 ## 13/12/2026 (khuya) — slide dự phòng bổ sung PΔ + O → N, file riêng (assistant)
 
 - Trí: "làm phần slide dự phòng đó vô 1 cái file latex khác … tôi không muốn nó dính luôn vào phần slide chính".

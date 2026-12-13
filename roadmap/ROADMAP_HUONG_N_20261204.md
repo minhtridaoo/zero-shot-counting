@@ -39,7 +39,7 @@
 | S5 | Họ N + đối chứng cùng job T4 | ✅ Suy luận 07/12; chấm 09/12 đủ 60 query. Chính FAIL, ablation âm PASS, thực dụng FAIL; không đổi cấu hình | Nhóm rà báo cáo |
 | S3 | O0 và khóa oracle manifest | ✅ Nguồn tốt 33/40; Q_ok 33/19 ảnh, Q_change 3/3 ảnh; khóa từ 198 nhãn Triệu | Triệu đưa file lên commit |
 | S4 | O1 trên Kaggle | ✅ Trí chạy 13/12 (T4, commit `60bffd4`), mọi kiểm đạt. Δ_select −1.33 [−9.00; +5.00] (3 ảnh, 1/1/1); O-true − O-top1 trên Q_ok −0.12; Δ_use +2.88 [+0.66; +5.58] | — |
-| S6 | Báo cáo và slide | 🟡 Có báo cáo O0/N (09/12) + O1 và tổng kết O → N (13/12). Slide dự phòng **bản nháp** 13/12 ở file riêng `final/slides_bosung/bosung_odn.tex` (7 trang, không đụng slide chính) | Trí xem → Triệu duyệt |
+| S6 | Báo cáo và slide | 🟡 Có báo cáo O0/N (09/12) + O1 và tổng kết O → N (13/12). Báo cáo O1 đã sửa theo rà soát của Triệu. Slide dự phòng rút còn 2 trang (`final/slides_bosung/`). Bản rút gọn 10 trang + 2 dự phòng ở `final/slides_rutgon/`; slide chính không đổi. Chốt dừng thực nghiệm bản 3 | Trí xem → Triệu duyệt |
 
 ## Sơ đồ
 
