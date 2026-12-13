@@ -1,5 +1,26 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 13/12/2026 — O1 xong; kiểm kết quả N/O0 của Triệu; báo cáo tổng kết O → N (assistant)
+
+- **Rà công việc của Triệu** (nhánh `codex/labels-n-artifacts-20261209`, Trí đã merge PR #14 → `60bffd4`):
+  - 198 nhãn + phiếu app khớp cam kết 08/12; zip N 07/12;
+  - O0, oracle manifest và chấm N đều chạy bằng đúng code đã khóa (`tool_sha256` khớp);
+  - MAE tính lại từ count theo query khớp; B0/B2/P trùng run PΔ;
+  - `check_lock` và `check_oracle_lock` đạt trên commit `60b7f7b`.
+- **O1** (Trí chạy Kaggle T4 13/12 23:00, commit `60bffd4`, 0.96 phút):
+  - zip `o1_cs331.zip` sha256 `851493da…`, CRC đạt; 6 file khớp `FILES_20261213_2300.json`;
+  - khóa, oracle lock, manifest, code và script chấm khớp repo;
+  - B0 trùng run PΔ; mẫu đúng manifest; Q_same cho O-true = O-top1.
+- **Kết quả O1:**
+  - Δ_select −1.33 [−9.00; +5.00] (3 ảnh, 1 tốt / 1 kém / 1 bằng): câu tự động của evaluator nói quá, báo cáo ghi "không kết luận được";
+  - Q_ok O-true − O-top1 −0.12 [−0.82; +0.44];
+  - Δ_use **+2.88 [+0.66; +5.58]**.
+- **File mới:**
+  - `results/countgdpp/n_negative_o1_dev_kaggle_t4_20261213_2300{,_eval,_kaggle_meta}/`;
+  - `reports/O1_KET_QUA_VA_KET_LUAN_O_N_20261213.md` (O1 + tổng kết O → N + câu slide).
+- **Sửa:** roadmap (S4 ✅), BAT_DAU. Nhánh `claude/o1-ket-qua-20261213` từ main `60bffd4`.
+- Không chạy mô hình ở máy cá nhân. Không đụng test, freeze, kết quả chính.
+
 ## 09/12/2026 — Chuẩn bị kết quả O0/N và khóa oracle cho Triệu tự push (Codex)
 
 - Theo yêu cầu Triệu: chuẩn bị kết quả đã tính, lệnh Git và tin nhắn để Triệu tự gửi Trí. Chưa chạy O1 hoặc gọi lại evaluator.

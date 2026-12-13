@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "mode": "o1",
+  "runner": "experiments/n_negative/run_oracle_o1.py",
+  "protocol_sha256": "6bb3e7c5b732948342a022de01e7959ad2ac8c577090aa7547e61f561fec84c6",
+  "lock_sha256": "f17a18ec527f957645459c2f3be2549e5829dcc98b08243d2ea3de9e76392ddf",
+  "oracle_lock_sha256": "8994de69b42ebd74c251720f57cc8504bbf797629f9b88eb1044b2a0465ca76c",
+  "oracle_manifest_sha256": "0eb2890eff8505f20f21b318e2ec2417ea720528c9ae5f1b2dc2923ce8236d8d",
+  "checkpoint_sha256": "b89395d79711c9b9f13f3ef80cd2e528386fb1d70453f99443be4eccab33592f",
+  "tool_sha256": {
+    "common_n.py": "8ca64609bab6fdc05b0c9ae70a22af18c22c4fdf82611e2836182cf97575aa08",
+    "evaluate_n.py": "542abba432e9a17548cd089487372ac77ef67f9ab86e3b5cbd4df6e8fde7f694",
+    "evaluate_o1.py": "ea6f39f3b48e4a32ae1f08ba5225f5577fb2042a9a690befdab69e5bc0716386",
+    "make_lock.py": "093e93c9e805b3ec77c3b5c98a26ea790fd0cab581f8e5d89ab70966e3482ee6",
+    "make_negative_names.py": "95c867a6dc312475580922ef0a89aaad6c201aea33e9017296e617caf6a205e1",
+    "make_oracle_manifest.py": "3b23d7b738cb77f93323c35ce8b00e61e94116f98390037a67f5c905da7131ce",
+    "model_io.py": "2663c4d839b800f0fb61d7bd3eb09675d040c9cb798fd125ad33365b3ef487c7",
+    "run_n_negative.py": "56213f2b653e7aaff2d76844d01838e3d0aee7387b466487d860cf4f7ef1f415",
+    "run_oracle_o1.py": "3267954d99699d5b3d798d34d4b1bf32bc208af03a3ebe554cc9b53c81558587",
+    "selftest_fake.py": "1522a54505e0f4f43935280c68790f1b2dda7699d0d1705476d7c887bda99d4f"
+  },
+  "seed": 42,
+  "tau": 0.23,
+  "variants": [
+    "B0",
+    "O_top1",
+    "O_true"
+  ],
+  "uses_human_labels": true,
+  "note": "Can thiệp chẩn đoán có thông tin đúng (nhãn người). Không phải zero-shot, không phải cận trên.",
+  "device": "Tesla T4",
+  "torch_version": "2.5.1+cu121",
+  "completed_queries": 33,
+  "elapsed_minutes": 0.96,
+  "peak_gpu_memory_mb": 1515.6
+}

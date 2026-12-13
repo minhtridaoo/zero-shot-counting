@@ -1,0 +1,36 @@
+{
+  "commit": "60bffd47bc056f4499c158a390d5e111a062d8d1",
+  "stamp": "20261213_2300",
+  "files": [
+    {
+      "path": "n_negative_o1_dev_kaggle_t4_20261213_2300/predictions_B0.jsonl",
+      "bytes": 70582,
+      "sha256": "6301d23925feeed546dea57480b64a142e681d86911799ffc69aa588351df932"
+    },
+    {
+      "path": "n_negative_o1_dev_kaggle_t4_20261213_2300/predictions_O_top1.jsonl",
+      "bytes": 88495,
+      "sha256": "044090540dca1dddb44b1547c56474a45285c696b330c8ec78e95841498c1434"
+    },
+    {
+      "path": "n_negative_o1_dev_kaggle_t4_20261213_2300/predictions_O_true.jsonl",
+      "bytes": 87939,
+      "sha256": "57580e114170e49e35e77a2efa3946a12bf4f477bf134376dc0aea9d72f407ec"
+    },
+    {
+      "path": "n_negative_o1_dev_kaggle_t4_20261213_2300/run_config.json",
+      "bytes": 1880,
+      "sha256": "c7fb1644c36e0e207fd13643c927bb23ec276783c1aca8732da7c0a8bd135347"
+    },
+    {
+      "path": "n_negative_o1_dev_kaggle_t4_20261213_2300_eval/result.json",
+      "bytes": 4154,
+      "sha256": "0467c6d567fbdf496ecda64422c2bfd695688a59f9d0bbeb1a8be4ebbbf5f3a0"
+    },
+    {
+      "path": "packages.txt",
+      "bytes": 1346,
+      "sha256": "2b875a181385aee14152f3cacef78f04d0d7c46856af1dd026fb02e010e49fb5"
+    }
+  ]
+}

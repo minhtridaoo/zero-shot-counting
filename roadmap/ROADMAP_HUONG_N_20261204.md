@@ -1,5 +1,7 @@
 # Roadmap hướng thử tiếp sau PΔ: O (chẩn đoán mẫu) + N (negative prompting gốc)
 
+**Cập nhật 13/12 — O1 xong, toàn bộ thí nghiệm của bản 3 đã chạy.** Δ_select −1.33 [−9; +5] trên 3 ảnh (không kết luận được); Δ_use O-true − B0 **+2.88 [+0.66; +5.58]**: có mẫu đúng, lượt 2 vẫn kém B0. Kết luận và câu slide: [reports/O1_KET_QUA_VA_KET_LUAN_O_N_20261213.md](../reports/O1_KET_QUA_VA_KET_LUAN_O_N_20261213.md). Còn: nhóm rà, đưa vào slide dự phòng; không mở thêm thí nghiệm trên dev.
+
 **Bàn giao Git 09/12:** Đã chuẩn bị gói kết quả O0/N và oracle để Triệu tự commit/push nhánh `codex/labels-n-artifacts-20261209`. S3/S5 đã xong; S4 O1 chưa chạy. Không có evaluator hoặc inference mới trong phiên chuẩn bị Git.
 
 
@@ -25,7 +27,7 @@
 
 ## Tiến độ (cập nhật live — sửa mỗi khi xong một việc)
 
-*Cập nhật lần cuối: 09/12/2026 — O0/oracle và chấm N đã xong; chờ đưa artifact lên commit và chạy O1.*
+*Cập nhật lần cuối: 13/12/2026 — O1 đã chạy và chấm; mọi bước thí nghiệm S1–S5 xong.*
 
 | Bước | Việc | Trạng thái | Ai làm tiếp |
 |---|---|---|---|
@@ -36,8 +38,8 @@
 | S2 | Code `experiments/n_negative/` + `negative_names_v3.json` + notebook + README; tự kiểm dữ liệu giả | ✅ Xong 06/12; `selftest_fake.py` PASS (dựng lại B0 6.28, B2 9.15, P 8.85, C6 4.02, P+F 3.53). Chưa chạy được phần GPU | Triệu rà diff (không chặn) |
 | S5 | Họ N + đối chứng cùng job T4 | ✅ Suy luận 07/12; chấm 09/12 đủ 60 query. Chính FAIL, ablation âm PASS, thực dụng FAIL; không đổi cấu hình | Nhóm rà báo cáo |
 | S3 | O0 và khóa oracle manifest | ✅ Nguồn tốt 33/40; Q_ok 33/19 ảnh, Q_change 3/3 ảnh; khóa từ 198 nhãn Triệu | Triệu đưa file lên commit |
-| S4 | O1 trên Kaggle | ⬜ Chưa chạy; manifest đã khóa, cần commit có thể tải và ghim ref mới theo runbook | Trí |
-| S6 | Báo cáo và slide | 🟡 Đã có báo cáo O0/N riêng; O1 chưa có; báo cáo/slide chính chưa sửa | Nhóm rà; bổ sung O1 khi có |
+| S4 | O1 trên Kaggle | ✅ Trí chạy 13/12 (T4, commit `60bffd4`), mọi kiểm đạt. Δ_select −1.33 [−9.00; +5.00] (3 ảnh, 1/1/1); O-true − O-top1 trên Q_ok −0.12; Δ_use +2.88 [+0.66; +5.58] | — |
+| S6 | Báo cáo và slide | 🟡 Có báo cáo O0/N (09/12) + O1 và tổng kết O → N (13/12). Slide dự phòng chưa làm; báo cáo/slide chính chưa sửa | Trí + Triệu rà; assistant soạn slide khi được yêu cầu |
 
 ## Sơ đồ
 

@@ -1,5 +1,7 @@
 # Bắt đầu phiên mới — trạng thái CS331
 
+**Cập nhật 13/12 — O1 xong, hướng O → N bản 3 đã chạy đủ.** Trí chạy O1 trên Kaggle (commit `60bffd4`); assistant kiểm hash/khóa/tái lập: đạt. Kết quả: Δ_select −1.33 [−9; +5] trên 3 ảnh → không kết luận được; **Δ_use O-true − B0 = +2.88 [+0.66; +5.58]**: kể cả với mẫu người xác nhận đúng, lượt 2 vẫn kém B0. Cùng với N± FAIL (5.57 vs N0-img 4.55, P+F 3.53), kết luận thăm dò: nút thắt nằm ở cách lượt 2 dùng exemplar trên ảnh nhiều loại. Báo cáo: [reports/O1_KET_QUA_VA_KET_LUAN_O_N_20261213.md](reports/O1_KET_QUA_VA_KET_LUAN_O_N_20261213.md). **Việc kế tiếp:** (1) Trí push nhánh `claude/o1-ket-qua-20261213` + merge; (2) Trí và Triệu rà báo cáo O0/N và O1; (3) làm slide dự phòng PΔ + O → N; (4) không mở thêm thí nghiệm trên dev; muốn thử tiếp phải có dữ liệu mới và khai báo mới.
+
 **Bàn giao Git 09/12/2026 (Codex):** Đã chuẩn bị 26 file kết quả O0/N, hai file khóa oracle và hồ sơ kiểm tra để Triệu tự commit/push trên `codex/labels-n-artifacts-20261209`. Mốc chuẩn bị: local/remote nhánh cùng `63e94dd`; main `d2ac5cc`. Xem [báo cáo](reports/O0_N_V3_KET_QUA_20261209.md) và [handoff cho Trí](HANDOFF/O0_N_KET_QUA_GUI_TRI_20261209.md). Chưa chạy O1, chưa gọi lại evaluator; assistant không stage/commit/push. Bước kế: Triệu commit/push, gửi Trí ref mới có oracle.
 
 
