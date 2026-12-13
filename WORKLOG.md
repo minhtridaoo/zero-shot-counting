@@ -1,5 +1,10 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 14/12/2026 — chốt nguồn của bản rút gọn (assistant)
+
+- Trí: "main.tex là mới nhất". Bản Overleaf 49 trang ngày 02/12 là bản cũ hơn; bản rút gọn `final/slides_rutgon/` dựng từ `final/slides/main.tex`, không cần đối chiếu lại.
+- Đã ghi vào README của `slides_rutgon`, BAT_DAU, roadmap. Còn: có giữ trang Phân công không; Triệu duyệt.
+
 ## 13/12/2026 (khuya, tiếp) — sửa O1 theo rà soát của Triệu; slide dự phòng 2 trang; bản slide rút gọn 10 trang (assistant)
 
 Trí: "triển khai 1,2 trước. Trong lúc đó cử 1 agent nó nghĩ plan làm cái 3. Rồi triển khai giúp tôi".

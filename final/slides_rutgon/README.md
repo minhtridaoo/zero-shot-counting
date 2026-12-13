@@ -33,6 +33,6 @@ Biên dịch (trong thư mục này): `latexmk -xelatex rutgon.tex` và `latexmk
 
 ## Cần nhóm quyết định
 
-1. **Bản Overleaf ngày 02/12** (49 trang, bản Triệu dẫn số trang) khác `main.tex` trong repo ở vài chỗ: có trang "Từ pilot đến cải tiến v1, rồi đến v2", VĐ3 tách hai trang với ví dụ taxi 0.04/0.97. Bản rút gọn này dựng từ `main.tex`. Nếu Overleaf mới hơn thì cần đối chiếu lại.
+1. ~~Overleaf hay `main.tex`?~~ **Đã chốt (Trí, 14/12): `main.tex` trong repo là bản mới nhất.** Bản Overleaf 49 trang ngày 02/12 (bản Triệu dẫn số trang) là bản cũ hơn; bản rút gọn dựng từ `main.tex` là đúng.
 2. Có cần trang "Phân công" không: bản rút gọn đã bỏ, có thể thêm vào dự phòng nếu thầy chấm mục này.
 3. Câu chữ, chia người nói, và có giữ 2 trang dự phòng hay không.
