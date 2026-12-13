@@ -1,5 +1,17 @@
 # WORKLOG CS331 — nhật ký chung
 
+## 13/12/2026 (khuya) — slide dự phòng bổ sung PΔ + O → N, file riêng (assistant)
+
+- Trí: "làm phần slide dự phòng đó vô 1 cái file latex khác … tôi không muốn nó dính luôn vào phần slide chính".
+- Thư mục mới `final/slides_bosung/`:
+  - `bosung_odn.tex` gồm 7 trang: bìa; lộ trình 4 phép kiểm; PΔ (dùng số 14/24); O0; O1; N; tổng kết + giới hạn;
+  - `bosung_odn_notes.tex` (kịch bản nói);
+  - `README.md` (cách ghép vào `main.tex` nếu duyệt).
+- Giao diện chép từ `final/slides/main.tex`; **không sửa `main.tex`**.
+- XeLaTeX: 7 trang; bản kịch bản 7 trang. Đã xem ảnh từng trang, sửa sơ đồ tràn và bảng đè cột chữ. Còn 2 cảnh báo nhỏ (trang bìa, trang cuối), nhìn ảnh không thấy tràn.
+- Số lấy từ báo cáo PΔ, O0/N, O1, đã đối chiếu `result.json`.
+- **Còn:** Trí xem → push → Triệu duyệt câu chữ, ghi công, người nói.
+
 ## 13/12/2026 — O1 xong; kiểm kết quả N/O0 của Triệu; báo cáo tổng kết O → N (assistant)
 
 - **Rà công việc của Triệu** (nhánh `codex/labels-n-artifacts-20261209`, Trí đã merge PR #14 → `60bffd4`):

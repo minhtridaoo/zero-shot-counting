@@ -1,0 +1,281 @@
+% Slide dự phòng BỔ SUNG sau buổi 02/12: PΔ, O0, O1, N (hướng O → N bản 3) — CS331
+% File RIÊNG, không sửa final/slides/main.tex. Giao diện chép từ main.tex để ghép sau này chỉ cần chép các frame.
+% Biên dịch: latexmk -xelatex bosung_odn.tex      Kịch bản nói: latexmk -xelatex bosung_odn_notes.tex
+% Nguồn số: reports/P_DELTA_DEV_KET_QUA_20261204.md, reports/O0_N_V3_KET_QUA_20261209.md, reports/O1_KET_QUA_VA_KET_LUAN_O_N_20261213.md
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=none,sectionpage=progressbar]{metropolis}
+\ifdefined\withnotes
+  \setbeameroption{show only notes}
+  \setbeamerfont{note page}{size=\large}
+\fi
+
+\usepackage{fontspec}
+\usepackage[vietnamese]{babel}
+\setsansfont{TeX Gyre Heros}
+\setmainfont{TeX Gyre Heros}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage{booktabs,array,tabularx,multirow,adjustbox}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\graphicspath{{../../reports/figures/}{../shared/figures/}}
+\input{../shared/macros.tex}
+
+% ---------------------------------------------------------------- look (giống final/slides/main.tex)
+\setbeamercolor{frametitle}{bg=accent!92!black,fg=white}
+\setbeamercolor{progress bar}{fg=good,bg=accent!25}
+\setbeamercolor{alerted text}{fg=bad}
+\setbeamercolor{example text}{fg=good}
+\setbeamercolor{normal text}{fg=black!88,bg=white}
+\setbeamercolor{block title}{bg=accent!12,fg=accent!70!black}
+\setbeamercolor{block body}{bg=accent!4}
+\setbeamercolor{block title alerted}{bg=bad!12,fg=bad!80!black}
+\setbeamercolor{block body alerted}{bg=bad!4}
+\setbeamercolor{block title example}{bg=good!12,fg=good!70!black}
+\setbeamercolor{block body example}{bg=good!4}
+\metroset{block=fill}
+\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{itemize items}{\textcolor{accent}{\small$\blacktriangleright$}}
+\setlength{\leftmargini}{1.2em}
+
+\gdef\currentsource{}
+\newcommand{\source}[1]{\gdef\currentsource{#1}}
+\AtBeginEnvironment{frame}{\gdef\currentsource{}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4.2mm,dp=1.8mm,leftskip=3mm,rightskip=3mm]{footline}%
+    {\tiny\color{softgray}\currentsource}%
+    \hfill{\tiny\color{softgray}\insertframenumber/\inserttotalframenumber}%
+  \end{beamercolorbox}}
+
+\tikzset{
+  sb/.style={draw=black!55,rounded corners=2pt,fill=#1,align=center,minimum height=10mm,inner sep=3pt,font=\sffamily\scriptsize},
+  sa/.style={-{Stealth[length=1.8mm]},thick,black!70}}
+\newcommand{\takeaway}[1]{\par\vspace{1.5mm}{\centering\colorbox{accent!10}{\parbox{0.94\linewidth}{\centering\small\bfseries\color{accent!75!black}#1}}\par}}
+\newcommand{\Pd}{\textsf{P$\Delta$}}
+\newcommand{\Pg}{\textsf{P-gate}}
+\newcommand{\Nimg}{\textsf{N0-img}}
+\newcommand{\Nrand}{\textsf{N0-rand}}
+\newcommand{\Nplus}{\textsf{N+}}
+\newcommand{\Npm}{\textsf{N$\pm$}}
+\newcommand{\Otop}{\textsf{O-top1}}
+\newcommand{\Otrue}{\textsf{O-true}}
+\newcommand{\yes}{\textcolor{good}{\ding{51}}}
+\newcommand{\no}{\textcolor{bad}{\ding{55}}}
+
+\title{Slide dự phòng bổ sung: vì sao nhánh P chưa đóng góp?}
+\subtitle{Kiểm tiếp sau buổi 02/12: \Pd{}, gán nhãn mẫu (O0), thay mẫu đúng (O1), negative prompting gốc (N)}
+\author{Đào Xuân Minh Trí -- 24521826 \qquad Trần Đăng Khắc Triệu -- 24521857}
+\institute{CS331 · Bản nháp để nhóm duyệt · Mọi số là thăm dò trên dev (20 ảnh, 60 query), không thay kết quả test}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\note{Bộ slide này là phần dự phòng bổ sung, chỉ mở khi thầy hỏi vì sao nhánh P chưa đóng góp. Toàn bộ số ở đây là thăm dò trên tập dev 20 ảnh, không thay kết quả test đã khóa.}
+\end{frame}
+
+% ================================================================ 1. Lộ trình
+\begin{frame}{Dự phòng · Sau buổi 02/12: bốn phép kiểm tiếp về nhánh P}
+\source{Nguồn: reports/P\_DELTA\_DEV\_KET\_QUA\_20261204.md, O0\_N\_V3\_KET\_QUA\_20261209.md, O1\_KET\_QUA\_VA\_KET\_LUAN\_O\_N\_20261213.md}
+\centering
+\begin{tikzpicture}[node distance=4mm and 3.2mm]
+\node[sb=boxblue, text width=22mm] (q) {\textbf{Câu hỏi}\\P (CLIP kiểm\\pseudo-exemplar)\\gần như không giúp};
+\node[sb=boxyellow, text width=23.5mm, right=of q] (pd) {\textbf{1. Sửa bộ chọn}\\\Pd: chỉ nhận mẫu\\CLIP thấy giống class\\đích hơn 44 class khác};
+\node[sb=boxyellow, text width=23.5mm, right=of pd] (o0) {\textbf{2. Gán nhãn mẫu}\\O0: người xem\\198 mẫu top-5\\(đúng / sai / nhiều vật)};
+\node[sb=boxyellow, text width=23.5mm, right=of o0] (o1) {\textbf{3. Mẫu đúng}\\O1: thay mẫu top-1\\bằng mẫu người\\xác nhận đúng};
+\node[sb=boxyellow, text width=23.5mm, right=of o1] (n) {\textbf{4. Cơ chế có sẵn}\\N: negative prompt\\(tên + exemplar âm)\\của CountGD++};
+\draw[sa] (q) -- (pd); \draw[sa] (pd) -- (o0); \draw[sa] (o0) -- (o1); \draw[sa] (o1) -- (n);
+\node[sb=boxgray, text width=23.5mm, below=of pd] (r1) {Lợi ích chỉ do\\\textbf{tắt lượt 2}};
+\node[sb=boxgray, text width=23.5mm, below=of o0] (r2) {P chọn đúng \textbf{81\%}\\mẫu; top-5 có mẫu\\tốt ở 33/40 query};
+\node[sb=boxgray, text width=23.5mm, below=of o1] (r3) {Mẫu đúng, lượt 2\\vẫn \textbf{kém B0}\\$+2.88$ MAE};
+\node[sb=boxgray, text width=23.5mm, below=of n] (r4) {\Npm{} không vượt\\mốc chỉ thêm tên âm\\(FAIL tiêu chí chính)};
+\foreach \a/\b in {pd/r1,o0/r2,o1/r3,n/r4} \draw[sa] (\a) -- (\b);
+\end{tikzpicture}
+\vspace{2mm}
+\takeaway{Kết luận thăm dò: nút thắt nằm ở cách lượt 2 dùng exemplar trên ảnh nhiều class, không chủ yếu ở bộ chọn mẫu.}
+\note{Sau buổi 02/12, nhóm kiểm tiếp vì sao P chưa đóng góp, theo bốn bước. Một: sửa bộ chọn mẫu bằng PΔ. Hai: cho người gán nhãn 198 mẫu để biết mẫu đúng hay sai. Ba: thay mẫu bằng mẫu người xác nhận đúng. Bốn: dùng negative prompt có sẵn trong CountGD++. Cả bốn cùng chỉ về một hướng: vấn đề nằm ở lượt 2, không chủ yếu ở việc chọn mẫu.}
+\end{frame}
+
+% ================================================================ 2. PΔ
+\begin{frame}{Dự phòng · \Pd: sửa bộ chọn mẫu, nhưng lợi ích chỉ do tắt lượt 2}
+\source{Nguồn: results/countgdpp/p\_delta\_dev\_kaggle\_2xt4\_20261204\_0032\_eval/result.json · CI 95\% bootstrap ghép cặp theo 20 ảnh}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\small\centering
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cách & MAE & MAE present & Lượt 2 chạy\\
+\midrule
+\Bzero & \textbf{6.28} & 8.25 & 0/60\\
+\Pv & 8.85 & 11.70 & 40/60\\
+\Pd & 7.20 & 9.62 & 24/60\\
+\Pg{} (đối chứng) & 7.18 & 9.60 & 24/60\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\scriptsize \Pg: giữ \textbf{cùng số mẫu và cùng query} chạy lượt 2 như \Pd, nhưng lấy mẫu theo thứ tự của \Pv.
+\end{column}
+\begin{column}{0.5\textwidth}
+\small
+\begin{itemize}
+\item $\Pd - \Pv = -1.65\ci{-3.30}{-0.25}$: tốt hơn \Pv
+\item Nhưng $\Pd - \Pg = +0.02\ci{-0.08}{+0.12}$
+\item 94/99 phần giảm lỗi đến từ \textbf{16 query} mà \Pd{} không còn mẫu nào nên quay về \Bzero
+\item Ở 24 query thật sự chạy lượt 2, \Pd{} và \Pg{} cho cùng số đếm ở 14/24 query; tổng |lỗi|: \Bzero{} 141 · \Pv{} 201 · \Pd{} 196 · \Pg{} 195
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Chọn mẫu khác gần như không đổi kết quả; phần cải thiện đến từ việc không chạy lượt 2.}
+\note{PΔ chỉ nhận mẫu mà CLIP thấy giống class đích hơn mọi class khác. MAE giảm từ 8.85 xuống 7.20. Nhưng đối chứng P-gate, giữ đúng số mẫu và đúng các query chạy lượt 2, cho 7.18. Gần hết phần giảm đến từ 16 query mà PΔ không còn mẫu nên quay về B0. Ở các query vẫn chạy lượt 2, cả hai đều kém B0.}
+\end{frame}
+
+% ================================================================ 3. O0
+\begin{frame}{Dự phòng · O0: người gán nhãn 198 mẫu top-5 — P đã chọn phần lớn mẫu đúng}
+\source{Nguồn: results/countgdpp/p\_delta\_human\_eval\_dev\_20261203\_1651/summary.json · nhãn: Triệu 198 crop, Trí 40 crop đối chiếu}
+\begin{columns}[T]
+\begin{column}{0.53\textwidth}
+\small\centering
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Bộ chọn & Mẫu đúng / mẫu chọn & Query có $\ge$1 mẫu đúng\\
+\midrule
+\Btwo & 88/111 (79\%) & 33/40\\
+\Pv & \textbf{90/111 (81\%)} & 32/40\\
+\Pd & 60/63 (95\%) & 24/40\\
+\Pg & 60/63 (95\%) & 24/40\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+\scriptsize Mẫu đúng = \texttt{single\_target}: một vật của class đích. Chỉ tính query present.
+\end{column}
+\begin{column}{0.44\textwidth}
+\small
+\begin{itemize}
+\item Top-5 của lượt 1 có mẫu đúng ở \textbf{33/40} query present
+\item \Pv{} chỉ hơn \Btwo{} 2 mẫu đúng
+\item \Pd{} chọn chuẩn hơn nhưng bỏ trống nhiều query (24/40)
+\item Ở \textbf{28 query mà mọi mẫu \Pv{} chọn đều đúng}, lượt 2 vẫn tăng |lỗi| trung bình \textbf{+2.64} so với \Bzero
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{1mm}
+{\scriptsize\color{softgray} Đồng thuận 38/40, $\kappa = 0.86$ (Trí đã xem dữ liệu trước khi gán nên không gọi là mù). Bốn nhãn chưa tách hẳn ``đúng class'' và ``đúng một vật''.}
+\takeaway{Lỗi của P không chủ yếu do chọn sai mẫu: mẫu đúng rồi mà lượt 2 vẫn làm số đếm tệ hơn.}
+\note{Nhóm cho người xem 198 mẫu top-5. Top-5 có mẫu đúng ở 33 trên 40 query. P chọn đúng 81 phần trăm mẫu, chỉ hơn B2 một chút. Quan trọng nhất: ở 28 query mà mọi mẫu P chọn đều đúng, lượt 2 vẫn làm sai số tăng trung bình 2.64. Đây là quan sát, chưa phải can thiệp, nên nhóm làm tiếp O1.}
+\end{frame}
+
+% ================================================================ 4. O1
+\begin{frame}{Dự phòng · O1: đưa mẫu người xác nhận đúng vào lượt 2 — vẫn kém không dùng lượt 2}
+\source{Nguồn: results/countgdpp/n\_negative\_o1\_dev\_kaggle\_t4\_20261213\_2300\_eval/result.json · mỗi cách dùng đúng 1 mẫu, cùng ảnh, cùng seed}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\small\centering
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lr@{}}
+\toprule
+Cách (33 query có mẫu đúng, 19 ảnh) & MAE\\
+\midrule
+\Bzero: không lượt 2 & \textbf{5.76}\\
+\Otop: 1 mẫu xếp hạng cao nhất & 8.76\\
+\Otrue: 1 mẫu người xác nhận đúng & 8.64\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\footnotesize
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lr@{}}
+\toprule
+So sánh & $\Delta$MAE [CI 95\%]\\
+\midrule
+\Otrue{} $-$ \Bzero{} (33 query) & \textcolor{bad}{$+2.88\ci{+0.66}{+5.58}$}\\
+\Otrue{} $-$ \Otop{} (33 query) & $-0.12\ci{-0.82}{+0.44}$\\
+\Otrue{} $-$ \Otop{} (3 query đổi mẫu) & $-1.33\ci{-9.00}{+5.00}$\\
+\bottomrule
+\end{tabular}}
+\end{column}
+\begin{column}{0.47\textwidth}
+\small
+\begin{itemize}
+\item \textbf{Có mẫu đúng, lượt 2 vẫn kém \Bzero}: tệ hơn ở 12 query, tốt hơn ở 7; CI không chứa 0
+\item Chỉ \textbf{3 query} có mẫu top-1 sai và được thay: \textit{people} 17$\to$8 (GT 6), \textit{forks} 24$\to$29 (GT 6), \textit{rulers} không đổi $\Rightarrow$ không kết luận được về việc ``chọn mẫu tốt hơn''
+\item Đây là \textbf{chẩn đoán có nhãn người}, không phải phương pháp tự động; chỉ thử 1 mẫu
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Mẫu đúng vẫn không cứu được lượt 2 trên ảnh nhiều class.}
+\note{O1 là phép can thiệp: cùng ảnh, cùng seed, chỉ đổi mẫu đưa vào lượt 2. Trên 33 query có mẫu đúng, dùng mẫu người xác nhận đúng vẫn kém không chạy lượt 2: thêm 2.88 MAE, khoảng tin cậy không chứa 0. Việc thay mẫu chỉ áp được cho 3 query, một tốt một xấu, nên nhóm không kết luận gì về việc chọn mẫu tốt hơn.}
+\end{frame}
+
+% ================================================================ 5. N
+\begin{frame}{Dự phòng · N: negative prompt có sẵn của CountGD++ — chưa vượt mốc chỉ thêm tên âm}
+\source{Nguồn: results/countgdpp/n\_negative\_dev\_kaggle\_2xt4\_20261207\_0514\_eval/result.json · cùng job Kaggle 2$\times$T4, 60 query}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\footnotesize\centering
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cách & MAE & present & $\FPRabs$ & thừa / thiếu\\
+\midrule
+\Bzero & 6.28 & 8.25 & 0.20 & 286 / 44\\
+\Nimg: + tên 2 query kia & 4.55 & 6.40 & 0.05 & 109 / 147\\
+\Nrand: + 2 tên ngẫu nhiên & 5.70 & 7.50 & 0.15 & 252 / 48\\
+\Nplus: + mẫu dương (lượt 2) & 6.50 & 9.33 & 0.05 & 246 / 127\\
+\Npm: + mẫu dương và âm & 5.57 & 7.93 & 0.05 & 168 / 149\\
+\midrule
+\Csix{} (đã khóa) & 4.02 & 5.80 & 0.05 & 59 / 173\\
+\PF{} (pipeline chính) & \textbf{3.53} & \textbf{5.05} & 0.05 & 76 / 126\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\scriptsize thừa / thiếu: tổng số vật đếm thừa / thiếu trên 40 query present.
+\end{column}
+\begin{column}{0.45\textwidth}
+\footnotesize
+\begin{itemize}
+\item Tiêu chí chính $\Npm - \Nimg = +1.02\ci{-0.12}{+2.27}$: \no{} không đạt
+\item Exemplar âm có ích bên trong lượt 2: $\Npm - \Nplus = -0.93\ci{-1.97}{-0.08}$ \yes
+\item Tên âm (\Nimg) giảm đếm thừa nhưng tăng đếm thiếu; tệ hơn \Bzero{} ở 6 ảnh cặp khác hẳn (MAE 6.33$\to$8.61)
+\item \Nimg{} được biết tên các query khác của cùng ảnh: \textbf{thêm thông tin} so với \Bzero
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Không thay pipeline chính: \PF{} vẫn tốt nhất. Lượt 2 có thêm exemplar (dương hay âm) vẫn chưa vượt một lượt.}
+\note{Hướng N dùng cơ chế negative prompt có sẵn của CountGD++: thêm tên các class khác, và thêm exemplar âm. Tiêu chí chính so N± với N0-img không đạt. Exemplar âm có giúp so với N+, nhưng vẫn chưa vượt nhánh chỉ thêm tên âm. Thêm tên âm thì bớt đếm thừa nhưng đếm thiếu nhiều hơn, và tệ hơn ở cặp khác hẳn. P+F vẫn tốt nhất.}
+\end{frame}
+
+% ================================================================ 6. Tổng kết
+\begin{frame}{Dự phòng · Tổng kết phần kiểm tiếp và giới hạn}
+\source{Giao thức khóa trước khi chạy: reports/HUONG\_THU\_P\_DELTA\_V2\_20261203.md, reports/HUONG\_THU\_N\_NEGATIVE\_V3\_20261205.md}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{block}{Điều đã thấy (dev, thăm dò)}
+\small
+\begin{itemize}
+\item Sửa bộ chọn mẫu (\Pd) không giúp hơn đối chứng
+\item P đã chọn đúng phần lớn mẫu (81\%)
+\item Mẫu người xác nhận đúng: lượt 2 vẫn kém \Bzero{} ($+2.88$)
+\item Negative prompt gốc: không vượt chỉ thêm tên âm; \PF{} vẫn tốt nhất
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{alertblock}{Giới hạn}
+\small
+\begin{itemize}
+\item Dev 20 ảnh, đã dùng nhiều lần; CI chỉ để thăm dò
+\item O1 chỉ 1 mẫu; phần thay mẫu chỉ có 3 query
+\item Chưa kiểm class thật của từng box output
+\item Chưa có dữ liệu mới để xác nhận
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\vspace{1mm}
+{\small\textbf{Hướng tiếp:} hạn chế hoặc thay lượt 2 khi ảnh có nhiều class; thử tên âm (\Nimg) — cả hai cần \textbf{tập ảnh mới} và khai báo trước.}
+\takeaway{Các phép kiểm sau buổi bảo vệ củng cố kết luận: lượt 2 là điểm yếu chính, không phải bộ chọn mẫu.}
+\note{Tóm lại, cả bốn phép kiểm đều cho cùng một hướng: lượt 2 của CountGD++ là điểm yếu chính trên ảnh nhiều class, không phải việc chọn mẫu. Nhóm nói rõ giới hạn: dev nhỏ và đã dùng nhiều, O1 chỉ thử một mẫu. Muốn đi tiếp, ví dụ hạn chế lượt 2 hay dùng tên âm, cần một tập ảnh mới.}
+\end{frame}
+
+\end{document}
