@@ -1,0 +1,38 @@
+{
+  "status": "INFERENCE_COMPLETE_ARTIFACTS_VERIFIED",
+  "checked_utc": "2026-12-07T07:23:57.084006+00:00",
+  "kernel": "dionotdumb/cs331-n-v3-private-20261206/1",
+  "started_vn": "2026-12-07T05:14:34.746580+07:00",
+  "finished_vn": "2026-12-07T05:28:29.819816+07:00",
+  "files_verified": 258,
+  "archive_bytes": 10771564,
+  "archive_sha256": "a4e0f1120ee34261e2a45bf9f3b10cad7712ab3c28158a92c6347e0f1df30b81",
+  "n_images": 20,
+  "n_queries": 60,
+  "n_shards": 2,
+  "variants": [
+    "B0",
+    "B2",
+    "N0_img",
+    "N0_rand",
+    "N_plus",
+    "N_pm",
+    "P"
+  ],
+  "devices": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "shard_completed_queries": [
+    30,
+    30
+  ],
+  "shard_elapsed_minutes": [
+    2.35,
+    2.61
+  ],
+  "empty_entry_contract_passed": true,
+  "selftest_passed": true,
+  "effectiveness_evaluation": "WITHHELD_PENDING_LABEL_LOCK",
+  "outcome_metrics_disclosed": false
+}

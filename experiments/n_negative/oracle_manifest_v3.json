@@ -1,0 +1,1016 @@
+{
+  "status": "ORACLE_MANIFEST_V3",
+  "protocol": "reports/HUONG_THU_N_NEGATIVE_V3_20261205.md",
+  "created": "2026-12-09T18:48:51",
+  "labeler_exposure": "Triệu: theo phieu_nop_TRIEU.json đã khóa 2026-12-08T04:52:39.019Z, tự khai chưa xem blind_key.json, candidates.jsonl, selection.jsonl, output PΔ chi tiết và outcome N trước khi gán (cả 5 trường exposure=no). Đây là lời khai của người gán, không phải xác minh độc lập. Oracle chỉ dùng 198 nhãn Triệu; 40 nhãn Trí không dùng chọn mẫu. Trí khai qua chat đã mở candidates/selection, output PΔ chi tiết và output N trước khi gán; đồng thuận không gọi là mù.",
+  "counts": {
+    "Q_present": 40,
+    "Q_cand": 37,
+    "Q_ok": 33,
+    "Q_change": 3,
+    "Q_same": 30,
+    "images_Q_ok": 19,
+    "images_Q_change": 3,
+    "images_Q_same": 19,
+    "coverage_over_present": "33/40",
+    "coverage_over_cand": "33/37"
+  },
+  "warnings": [],
+  "Q_ok": [
+    {
+      "query_id": "d01_1",
+      "image_id": "mcac_9",
+      "prompt": "plates",
+      "O_top1": {
+        "proposal_id": 2,
+        "rank": 1,
+        "box_xyxy": [
+          159.45687866210938,
+          178.2912139892578,
+          281.3273620605469,
+          185.1392364501953
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 2,
+        "rank": 1,
+        "box_xyxy": [
+          159.45687866210938,
+          178.2912139892578,
+          281.3273620605469,
+          185.1392364501953
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d01_2",
+      "image_id": "mcac_9",
+      "prompt": "cups",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          52.66390609741211,
+          136.19287109375,
+          144.4567108154297,
+          165.38211059570312
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          52.66390609741211,
+          136.19287109375,
+          144.4567108154297,
+          165.38211059570312
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d02_1",
+      "image_id": "mcac_43",
+      "prompt": "bananas",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          621.7880859375,
+          387.3829040527344,
+          1090.36865234375,
+          626.4942016601562
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          621.7880859375,
+          387.3829040527344,
+          1090.36865234375,
+          626.4942016601562
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d02_2",
+      "image_id": "mcac_43",
+      "prompt": "oranges",
+      "O_top1": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          361.5840148925781,
+          189.26971435546875,
+          513.7698974609375,
+          337.71136474609375
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          361.5840148925781,
+          189.26971435546875,
+          513.7698974609375,
+          337.71136474609375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d03_2",
+      "image_id": "mcac_60",
+      "prompt": "beach umbrellas",
+      "O_top1": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          397.22674560546875,
+          291.50164794921875,
+          429.54876708984375,
+          322.89447021484375
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          397.22674560546875,
+          291.50164794921875,
+          429.54876708984375,
+          322.89447021484375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d04_1",
+      "image_id": "mcac_79",
+      "prompt": "people",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          539.8544921875,
+          429.9917907714844,
+          588.749755859375,
+          488.3287658691406
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          539.8544921875,
+          429.9917907714844,
+          588.749755859375,
+          488.3287658691406
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d04_2",
+      "image_id": "mcac_79",
+      "prompt": "cars",
+      "O_top1": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          134.3589630126953,
+          320.79541015625,
+          511.49517822265625,
+          647.099853515625
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          134.3589630126953,
+          320.79541015625,
+          511.49517822265625,
+          647.099853515625
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d05_1",
+      "image_id": "mcac_85",
+      "prompt": "people",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          432.8218688964844,
+          303.3077697753906,
+          516.8634033203125,
+          411.0180358886719
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          432.8218688964844,
+          303.3077697753906,
+          516.8634033203125,
+          411.0180358886719
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d05_2",
+      "image_id": "mcac_85",
+      "prompt": "motorbikes",
+      "O_top1": {
+        "proposal_id": 5,
+        "rank": 1,
+        "box_xyxy": [
+          529.6943359375,
+          267.851806640625,
+          629.4154052734375,
+          406.06707763671875
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 5,
+        "rank": 1,
+        "box_xyxy": [
+          529.6943359375,
+          267.851806640625,
+          629.4154052734375,
+          406.06707763671875
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d06_1",
+      "image_id": "mcac_96",
+      "prompt": "people",
+      "O_top1": {
+        "proposal_id": 3,
+        "rank": 1,
+        "box_xyxy": [
+          316.80804443359375,
+          182.271728515625,
+          442.86907958984375,
+          414.6241455078125
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 3,
+        "rank": 1,
+        "box_xyxy": [
+          316.80804443359375,
+          182.271728515625,
+          442.86907958984375,
+          414.6241455078125
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d06_2",
+      "image_id": "mcac_96",
+      "prompt": "motorbikes",
+      "O_top1": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          317.334228515625,
+          186.1865997314453,
+          443.89111328125,
+          448.26995849609375
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          317.334228515625,
+          186.1865997314453,
+          443.89111328125,
+          448.26995849609375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d07_2",
+      "image_id": "mcac_99",
+      "prompt": "guitars",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          692.5639038085938,
+          267.3271789550781,
+          787.8098754882812,
+          598.1016845703125
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          692.5639038085938,
+          267.3271789550781,
+          787.8098754882812,
+          598.1016845703125
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d08_1",
+      "image_id": "mcac_116",
+      "prompt": "cats",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          600.786376953125,
+          335.9020080566406,
+          744.79736328125,
+          533.22265625
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          600.786376953125,
+          335.9020080566406,
+          744.79736328125,
+          533.22265625
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d08_2",
+      "image_id": "mcac_116",
+      "prompt": "dogs",
+      "O_top1": {
+        "proposal_id": 20,
+        "rank": 1,
+        "box_xyxy": [
+          610.695068359375,
+          724.469970703125,
+          809.0858154296875,
+          1016.5013427734375
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 20,
+        "rank": 1,
+        "box_xyxy": [
+          610.695068359375,
+          724.469970703125,
+          809.0858154296875,
+          1016.5013427734375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d09_1",
+      "image_id": "mcac_119",
+      "prompt": "people",
+      "O_top1": {
+        "proposal_id": 7,
+        "rank": 1,
+        "box_xyxy": [
+          70.04275512695312,
+          149.98538208007812,
+          130.06820678710938,
+          201.78414916992188
+        ],
+        "label": "wrong_class"
+      },
+      "O_true": {
+        "proposal_id": 1,
+        "rank": 3,
+        "box_xyxy": [
+          125.20216369628906,
+          97.75482940673828,
+          146.5499725341797,
+          123.60822296142578
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": true,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 3; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d09_2",
+      "image_id": "mcac_119",
+      "prompt": "dogs",
+      "O_top1": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          61.84260559082031,
+          110.29888916015625,
+          87.60482788085938,
+          179.68707275390625
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 1,
+        "rank": 1,
+        "box_xyxy": [
+          61.84260559082031,
+          110.29888916015625,
+          87.60482788085938,
+          179.68707275390625
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d10_1",
+      "image_id": "mcac_130",
+      "prompt": "balconies",
+      "O_top1": {
+        "proposal_id": 21,
+        "rank": 1,
+        "box_xyxy": [
+          66.55148315429688,
+          132.36962890625,
+          614.841064453125,
+          221.41326904296875
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 21,
+        "rank": 1,
+        "box_xyxy": [
+          66.55148315429688,
+          132.36962890625,
+          614.841064453125,
+          221.41326904296875
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d10_2",
+      "image_id": "mcac_130",
+      "prompt": "windows",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          628.62744140625,
+          124.65867614746094,
+          682.015380859375,
+          185.2070770263672
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          628.62744140625,
+          124.65867614746094,
+          682.015380859375,
+          185.2070770263672
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d11_2",
+      "image_id": "mcac_145",
+      "prompt": "desks",
+      "O_top1": {
+        "proposal_id": 3,
+        "rank": 1,
+        "box_xyxy": [
+          12.81350326538086,
+          83.94434356689453,
+          39.60260009765625,
+          97.1712417602539
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 3,
+        "rank": 1,
+        "box_xyxy": [
+          12.81350326538086,
+          83.94434356689453,
+          39.60260009765625,
+          97.1712417602539
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d12_1",
+      "image_id": "mcac_146",
+      "prompt": "chairs",
+      "O_top1": {
+        "proposal_id": 41,
+        "rank": 1,
+        "box_xyxy": [
+          226.4810333251953,
+          123.92276000976562,
+          351.9622802734375,
+          231.43695068359375
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 41,
+        "rank": 1,
+        "box_xyxy": [
+          226.4810333251953,
+          123.92276000976562,
+          351.9622802734375,
+          231.43695068359375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d12_2",
+      "image_id": "mcac_146",
+      "prompt": "desks",
+      "O_top1": {
+        "proposal_id": 8,
+        "rank": 1,
+        "box_xyxy": [
+          12.051721572875977,
+          45.65785217285156,
+          66.38939666748047,
+          61.17344665527344
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 8,
+        "rank": 1,
+        "box_xyxy": [
+          12.051721572875977,
+          45.65785217285156,
+          66.38939666748047,
+          61.17344665527344
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d14_1",
+      "image_id": "mcac_164",
+      "prompt": "keys",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          3.7647705078125,
+          168.92308044433594,
+          48.83039093017578,
+          227.8795623779297
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          3.7647705078125,
+          168.92308044433594,
+          48.83039093017578,
+          227.8795623779297
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d15_1",
+      "image_id": "mcac_190",
+      "prompt": "cars",
+      "O_top1": {
+        "proposal_id": 2,
+        "rank": 1,
+        "box_xyxy": [
+          166.2619171142578,
+          150.46249389648438,
+          225.0461883544922,
+          188.7481689453125
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 2,
+        "rank": 1,
+        "box_xyxy": [
+          166.2619171142578,
+          150.46249389648438,
+          225.0461883544922,
+          188.7481689453125
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d15_2",
+      "image_id": "mcac_190",
+      "prompt": "trucks",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          414.5022888183594,
+          152.27230834960938,
+          527.660888671875,
+          251.72793579101562
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          414.5022888183594,
+          152.27230834960938,
+          527.660888671875,
+          251.72793579101562
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d16_1",
+      "image_id": "mcac_191",
+      "prompt": "people",
+      "O_top1": {
+        "proposal_id": 30,
+        "rank": 1,
+        "box_xyxy": [
+          142.58502197265625,
+          267.64532470703125,
+          250.56088256835938,
+          324.424072265625
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 30,
+        "rank": 1,
+        "box_xyxy": [
+          142.58502197265625,
+          267.64532470703125,
+          250.56088256835938,
+          324.424072265625
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d17_1",
+      "image_id": "mcac_197",
+      "prompt": "cars",
+      "O_top1": {
+        "proposal_id": 5,
+        "rank": 1,
+        "box_xyxy": [
+          723.5681762695312,
+          490.4065856933594,
+          923.9597778320312,
+          638.3241577148438
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 5,
+        "rank": 1,
+        "box_xyxy": [
+          723.5681762695312,
+          490.4065856933594,
+          923.9597778320312,
+          638.3241577148438
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d17_2",
+      "image_id": "mcac_197",
+      "prompt": "trucks",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          247.07760620117188,
+          230.3192138671875,
+          565.54736328125,
+          676.04052734375
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          247.07760620117188,
+          230.3192138671875,
+          565.54736328125,
+          676.04052734375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d18_1",
+      "image_id": "mcac_206",
+      "prompt": "rulers",
+      "O_top1": {
+        "proposal_id": 13,
+        "rank": 1,
+        "box_xyxy": [
+          146.45204162597656,
+          359.21514892578125,
+          164.8177947998047,
+          645.9268188476562
+        ],
+        "label": "wrong_class"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 2,
+        "box_xyxy": [
+          163.9714813232422,
+          360.31536865234375,
+          186.59779357910156,
+          646.0442504882812
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": true,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 2; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d18_2",
+      "image_id": "mcac_206",
+      "prompt": "pencils",
+      "O_top1": {
+        "proposal_id": 6,
+        "rank": 1,
+        "box_xyxy": [
+          231.6479949951172,
+          237.04122924804688,
+          246.11390686035156,
+          400.5509338378906
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 6,
+        "rank": 1,
+        "box_xyxy": [
+          231.6479949951172,
+          237.04122924804688,
+          246.11390686035156,
+          400.5509338378906
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d19_1",
+      "image_id": "mcac_212",
+      "prompt": "forks",
+      "O_top1": {
+        "proposal_id": 7,
+        "rank": 1,
+        "box_xyxy": [
+          71.53671264648438,
+          256.5201110839844,
+          137.2729034423828,
+          698.87255859375
+        ],
+        "label": "wrong_class"
+      },
+      "O_true": {
+        "proposal_id": 23,
+        "rank": 2,
+        "box_xyxy": [
+          254.6817169189453,
+          238.458984375,
+          311.50555419921875,
+          713.538818359375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": true,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 2; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d19_2",
+      "image_id": "mcac_212",
+      "prompt": "knives",
+      "O_top1": {
+        "proposal_id": 26,
+        "rank": 1,
+        "box_xyxy": [
+          64.19189453125,
+          263.1419982910156,
+          129.23406982421875,
+          647.002685546875
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 26,
+        "rank": 1,
+        "box_xyxy": [
+          64.19189453125,
+          263.1419982910156,
+          129.23406982421875,
+          647.002685546875
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d20_1",
+      "image_id": "mcac_228",
+      "prompt": "lemons",
+      "O_top1": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          1031.917724609375,
+          570.30126953125,
+          1292.8759765625,
+          831.20068359375
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 0,
+        "rank": 1,
+        "box_xyxy": [
+          1031.917724609375,
+          570.30126953125,
+          1292.8759765625,
+          831.20068359375
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    },
+    {
+      "query_id": "d20_2",
+      "image_id": "mcac_228",
+      "prompt": "apples",
+      "O_top1": {
+        "proposal_id": 5,
+        "rank": 1,
+        "box_xyxy": [
+          294.42059326171875,
+          497.55487060546875,
+          581.7134399414062,
+          807.8670043945312
+        ],
+        "label": "single_target"
+      },
+      "O_true": {
+        "proposal_id": 5,
+        "rank": 1,
+        "box_xyxy": [
+          294.42059326171875,
+          497.55487060546875,
+          581.7134399414062,
+          807.8670043945312
+        ],
+        "label": "single_target"
+      },
+      "in_Q_change": false,
+      "reason": "single_target hợp lệ rank nhỏ nhất = rank 1; top-1 hợp lệ = rank 1"
+    }
+  ],
+  "Q_change": [
+    "d09_1",
+    "d18_1",
+    "d19_1"
+  ],
+  "Q_same": [
+    "d01_1",
+    "d01_2",
+    "d02_1",
+    "d02_2",
+    "d03_2",
+    "d04_1",
+    "d04_2",
+    "d05_1",
+    "d05_2",
+    "d06_1",
+    "d06_2",
+    "d07_2",
+    "d08_1",
+    "d08_2",
+    "d09_2",
+    "d10_1",
+    "d10_2",
+    "d11_2",
+    "d12_1",
+    "d12_2",
+    "d14_1",
+    "d15_1",
+    "d15_2",
+    "d16_1",
+    "d17_1",
+    "d17_2",
+    "d18_2",
+    "d19_2",
+    "d20_1",
+    "d20_2"
+  ],
+  "note": "Nhãn người chỉ dùng cho O1 (chẩn đoán có thông tin đúng). Không đưa sang runner N."
+}

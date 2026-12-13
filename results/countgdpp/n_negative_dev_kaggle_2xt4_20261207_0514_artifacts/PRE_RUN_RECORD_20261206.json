@@ -1,0 +1,15 @@
+{
+  "source_notebook_sha256": "a63aba22b5542d88bd6e8b92156e07ec03b17fb675617c96fa856f4a53a35007",
+  "script_sha256": "c9f79f41d2d13679d24398e02effa5a097945cdbb7a1b5816c02c7ef1c6da936",
+  "repo_ref": "c0a55b796ea7cae1dccac7fe3adf8910f970dc85",
+  "changes": [
+    "private orchestration logs",
+    "always export partial artifacts",
+    "external structural validator",
+    "60-minute inference watchdog",
+    "defer evaluation until human labels are locked"
+  ],
+  "locked_repo_files_modified": false,
+  "human_approval": "Triệu: chạy thực nghiệm đi, trí bảo thế; use local Kaggle API",
+  "human_labels": "not started; results must not be disclosed"
+}

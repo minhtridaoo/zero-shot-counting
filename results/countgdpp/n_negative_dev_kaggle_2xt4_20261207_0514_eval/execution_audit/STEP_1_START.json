@@ -1,0 +1,12 @@
+{
+  "started_vn": "2026-12-09T18:48:51+07:00",
+  "argv": [
+    "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\tmp\\kaggle_api_env\\Scripts\\python.exe",
+    "experiments/n_negative/make_oracle_manifest.py",
+    "--labels",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels.csv",
+    "--labeler-exposure",
+    "Triệu: theo phieu_nop_TRIEU.json đã khóa 2026-12-08T04:52:39.019Z, tự khai chưa xem blind_key.json, candidates.jsonl, selection.jsonl, output PΔ chi tiết và outcome N trước khi gán (cả 5 trường exposure=no). Đây là lời khai của người gán, không phải xác minh độc lập. Oracle chỉ dùng 198 nhãn Triệu; 40 nhãn Trí không dùng chọn mẫu. Trí khai qua chat đã mở candidates/selection, output PΔ chi tiết và output N trước khi gán; đồng thuận không gọi là mù."
+  ],
+  "cwd": "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\o0_n_eval_20261209\\repo"
+}

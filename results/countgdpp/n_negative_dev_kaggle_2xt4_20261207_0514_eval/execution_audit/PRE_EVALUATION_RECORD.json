@@ -1,0 +1,87 @@
+{
+  "created_vn": "2026-12-09T18:48:26+07:00",
+  "author": "Codex (AI execution record, not human signature)",
+  "authorization": "Triệu, chat 09/12/2026: làm phần 2,3 đi — O0/oracle và chấm N đã có",
+  "scope": "CPU only; no inference, O1, retest, tuning, commit or push",
+  "baseline_commit": "63e94dd63d791bf199d69163d00ff65ff5d19d2a",
+  "n_inference_commit": "c0a55b796ea7cae1dccac7fe3adf8910f970dc85",
+  "n_inference_before_labels": true,
+  "chronology_note": "N suy luận 07/12; Triệu khóa nhãn 08/12; Trí nộp 09/12; nay mới chấm N.",
+  "tri_exposure_source": "results/countgdpp/p_delta_human_eval_dev_20261203_1651/phieu_nop_TRI_ghi_nhan_chat_20261209.json",
+  "tri_receipt_is_app_export": false,
+  "tri_n_output_identity_and_access_time_independently_verified": false,
+  "trieu_exposure_self_report": {
+    "blind_key": "no",
+    "candidates": "no",
+    "selection": "no",
+    "pdelta_details": "no",
+    "n_outcomes": "no"
+  },
+  "oracle_exposure_argument": "Triệu: theo phieu_nop_TRIEU.json đã khóa 2026-12-08T04:52:39.019Z, tự khai chưa xem blind_key.json, candidates.jsonl, selection.jsonl, output PΔ chi tiết và outcome N trước khi gán (cả 5 trường exposure=no). Đây là lời khai của người gán, không phải xác minh độc lập. Oracle chỉ dùng 198 nhãn Triệu; 40 nhãn Trí không dùng chọn mẫu. Trí khai qua chat đã mở candidates/selection, output PΔ chi tiết và output N trước khi gán; đồng thuận không gọi là mù.",
+  "protocols_verified": [
+    "PDelta v2",
+    "N v3"
+  ],
+  "archive_crc": "PASS",
+  "archive_files_verified": 258,
+  "structural_validation": {
+    "status": "ARTIFACT_STRUCTURE_VALID",
+    "n_shards": 2,
+    "n_queries": 60,
+    "n_images": 20
+  },
+  "structural_validator_sha256": "700c7b3a39a80b94b2bea3cd9e6a8eef660ce494e5adb535612fb352c444a30f",
+  "labels": {
+    "trieu_rows": 198,
+    "tri_rows": 40,
+    "exact_fixed_crop_ids": true,
+    "valid_values": true
+  },
+  "frozen_n_primary": [
+    "N_pm",
+    "N0_img"
+  ],
+  "frozen_n_bootstrap": {
+    "draws": 10000,
+    "seed": 20261204,
+    "unit": "image_id"
+  },
+  "frozen_n_guardrail": {
+    "MAE_gap": -0.3,
+    "present_slack": 0.25,
+    "no_increase_in_absent_FPR_and_mean": true
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\tmp\\kaggle_api_env\\Scripts\\python.exe",
+  "cwd": "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\o0_n_eval_20261209\\repo",
+  "commands_argv": [
+    [
+      "experiments/p_delta/summarize_human_eval.py",
+      "--key-dir",
+      "results/countgdpp/p_delta_human_eval_dev_20261203_1651",
+      "--labels",
+      "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels.csv",
+      "--labels-subset",
+      "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels_subset.csv",
+      "--selection",
+      "results/countgdpp/p_delta_step0_dev_20261204_0020/selection.jsonl"
+    ],
+    [
+      "experiments/n_negative/make_oracle_manifest.py",
+      "--labels",
+      "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels.csv",
+      "--labeler-exposure",
+      "Triệu: theo phieu_nop_TRIEU.json đã khóa 2026-12-08T04:52:39.019Z, tự khai chưa xem blind_key.json, candidates.jsonl, selection.jsonl, output PΔ chi tiết và outcome N trước khi gán (cả 5 trường exposure=no). Đây là lời khai của người gán, không phải xác minh độc lập. Oracle chỉ dùng 198 nhãn Triệu; 40 nhãn Trí không dùng chọn mẫu. Trí khai qua chat đã mở candidates/selection, output PΔ chi tiết và output N trước khi gán; đồng thuận không gọi là mù."
+    ],
+    [
+      "experiments/n_negative/evaluate_n.py",
+      "--runs",
+      "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_g0",
+      "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_g1",
+      "--out",
+      "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_eval"
+    ]
+  ],
+  "no_evaluation_outputs_before_run": true,
+  "preflight_setup_retry": "First structural check stopped because snapshot lacked make_lock.py. Added exact committed file; no evaluator had run; preflight resumed without replacing any bytes."
+}

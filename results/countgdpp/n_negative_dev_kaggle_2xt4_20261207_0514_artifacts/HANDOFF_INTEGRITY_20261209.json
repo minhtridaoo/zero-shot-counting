@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "prepared_at_utc": "2026-12-09T08:18:41.036743+00:00",
+  "scope": "Handoff only. Original bytes preserved. No O0/O1/N evaluator, no new inference, no Git commit/push.",
+  "source_repo_ref": "c0a55b796ea7cae1dccac7fe3adf8910f970dc85",
+  "tri_csv_on_main": "f295cbd04156632734ee9e2b31b1f4b0026b8e9bbbfc46cfd752baea234689c4",
+  "tri_exposure_record_commit": "24cdbfb6bc813f9f54a6eceff319cb0f55e84124",
+  "original_files": {
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels.csv": {
+      "sha256": "1c832b7e46639fa7a209f6420c9faae1848e289aa5586ededc472d73671d43b8",
+      "bytes": 9596
+    },
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/phieu_nop_TRIEU.json": {
+      "sha256": "272c5f7d31add2c4a0d7ee42f2125a5d0ed87118fe84eeb8a768193c96a1e6df",
+      "bytes": 690
+    },
+    "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_artifacts/private_n_artifacts.zip": {
+      "sha256": "a4e0f1120ee34261e2a45bf9f3b10cad7712ab3c28158a92c6347e0f1df30b81",
+      "bytes": 10771564
+    },
+    "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_artifacts/TECHNICAL_COMPLETION_20261207.json": {
+      "sha256": "7879466467359d8251bf520ed2da4691a7286f8f538a8e759a82cdbbb91a4ac9",
+      "bytes": 926
+    },
+    "results/countgdpp/n_negative_dev_kaggle_2xt4_20261207_0514_artifacts/PRE_RUN_RECORD_20261206.json": {
+      "sha256": "b93041b71fd78e591c5b04a8e7e27e6c69c10bb7789a27e5fe18abec4e0dbd93",
+      "bytes": 678
+    }
+  },
+  "checks": {
+    "csv_rows": 198,
+    "unique_crop_ids": 198,
+    "csv_receipt_public_commitment_match": true,
+    "archive_crc": "PASS",
+    "archive_manifest_files_verified": 258
+  },
+  "O0_run_in_this_handoff": false,
+  "N_evaluated_in_this_handoff": false,
+  "human_approvals_added": false
+}

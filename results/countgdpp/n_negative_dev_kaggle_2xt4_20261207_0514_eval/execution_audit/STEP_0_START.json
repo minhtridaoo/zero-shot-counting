@@ -1,0 +1,16 @@
+{
+  "started_vn": "2026-12-09T18:48:50+07:00",
+  "argv": [
+    "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\tmp\\kaggle_api_env\\Scripts\\python.exe",
+    "experiments/p_delta/summarize_human_eval.py",
+    "--key-dir",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651",
+    "--labels",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels.csv",
+    "--labels-subset",
+    "results/countgdpp/p_delta_human_eval_dev_20261203_1651/labels_subset.csv",
+    "--selection",
+    "results/countgdpp/p_delta_step0_dev_20261204_0020/selection.jsonl"
+  ],
+  "cwd": "C:\\Users\\diosodumb\\Documents\\ChatGPT\\CS331\\o0_n_eval_20261209\\repo"
+}

@@ -1,0 +1,25 @@
+cách         MAE   RMSE  có mặt   FPR TB vắng  thừa thiếu
+B0          6.28  11.71    8.25  0.20    2.35   286    44
+B2          9.15  15.43   12.00  0.20    3.45   455    25
+P           8.85  15.20   11.70  0.20    3.15   441    27
+N0_img      4.55   9.77    6.40  0.05    0.85   109   147
+N0_rand     5.70  10.89    7.50  0.15    2.10   252    48
+N_plus      6.50  12.49    9.32  0.05    0.85   246   127
+N_pm        5.57  11.71    7.92  0.05    0.85   168   149
+C6          4.02   6.98    5.80  0.05    0.45    59   173
+P+F         3.53   6.20    5.05  0.05    0.50    76   126
+N_pm - N0_img    +1.02 CI [-0.12; +2.27] tốt/kém/bằng 6/16/38
+N_pm - N_plus    -0.93 CI [-1.97; -0.08] tốt/kém/bằng 8/5/47
+N_plus - N0_img  +1.95 CI [+0.40; +3.75] tốt/kém/bằng 4/16/40
+N0_img - B0      -1.73 CI [-3.70; +0.20] tốt/kém/bằng 22/11/27
+N0_rand - B0     -0.58 CI [-1.05; -0.18] tốt/kém/bằng 17/6/37
+N0_img - N0_rand -1.15 CI [-2.93; +0.60] tốt/kém/bằng 20/11/29
+N_pm - C6        +1.55 CI [-0.23; +3.62] tốt/kém/bằng 12/14/34
+N_pm - P+F       +2.03 CI [-0.27; +4.83] tốt/kém/bằng 13/21/26
+main_signal: {'state': 'FAIL', 'rule': 'MAE(N±) − MAE(N0-img) ≤ −0.30 và guardrail so N0-img', 'note': None}
+negative_exemplar_signal: {'state': 'PASS', 'rule': 'MAE(N±) − MAE(N+) ≤ −0.30 và guardrail so N+', 'note': None}
+practical_signal: {'state': 'FAIL', 'rule': 'main_signal và N± hơn cả C6, P+F ≥ 0.30 MAE, guardrail so từng mốc'}
+text_only_signal: {'state': 'PASS', 'rule': 'N0-img tốt hơn B0 nhưng main hoặc negative_exemplar không đạt'}
+tradeoff: {'flag': False, 'rule': 'MAE(N±) < MAE(N0-img) nhưng vi phạm guardrail so N0-img'}
+incomplete_variants: []
+Saved: C:\Users\diosodumb\Documents\ChatGPT\CS331\o0_n_eval_20261209\repo\results\countgdpp\n_negative_dev_kaggle_2xt4_20261207_0514_eval

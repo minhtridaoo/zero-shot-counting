@@ -1,0 +1,188 @@
+{
+  "status": "HUMAN_EVAL_DEV_EXPLORATORY",
+  "labelers": [
+    "Triệu"
+  ],
+  "n_crops": 198,
+  "label_counts": {
+    "single_target": 142,
+    "wrong_class": 43,
+    "uncertain": 11,
+    "multi_object": 2
+  },
+  "label_counts_present": {
+    "single_target": 142,
+    "uncertain": 11,
+    "wrong_class": 25,
+    "multi_object": 2
+  },
+  "source_coverage": {
+    "num": 33,
+    "den_present": 40,
+    "den_present_with_candidates": 37
+  },
+  "selectors": {
+    "B2": {
+      "exemplars_present": 111,
+      "label_counts": {
+        "single_target": 88,
+        "uncertain": 6,
+        "wrong_class": 16,
+        "multi_object": 1
+      },
+      "strict_quality": {
+        "num": 88,
+        "den": 111,
+        "rate": 0.7927927927927928
+      },
+      "uncertain": 6,
+      "selector_coverage": {
+        "num": 33,
+        "den": 40
+      },
+      "good_available_but_not_chosen": [],
+      "k_distribution": {
+        "3": 41,
+        "0": 19
+      },
+      "absent_with_exemplars": {
+        "queries": 4,
+        "exemplars": 12,
+        "den": 20
+      }
+    },
+    "P": {
+      "exemplars_present": 111,
+      "label_counts": {
+        "single_target": 90,
+        "uncertain": 6,
+        "wrong_class": 14,
+        "multi_object": 1
+      },
+      "strict_quality": {
+        "num": 90,
+        "den": 111,
+        "rate": 0.8108108108108109
+      },
+      "uncertain": 6,
+      "selector_coverage": {
+        "num": 32,
+        "den": 40
+      },
+      "good_available_but_not_chosen": [
+        "d16_1"
+      ],
+      "k_distribution": {
+        "3": 38,
+        "0": 20,
+        "1": 2
+      },
+      "absent_with_exemplars": {
+        "queries": 3,
+        "exemplars": 5,
+        "den": 20
+      }
+    },
+    "PDelta": {
+      "exemplars_present": 63,
+      "label_counts": {
+        "single_target": 60,
+        "uncertain": 1,
+        "wrong_class": 2
+      },
+      "strict_quality": {
+        "num": 60,
+        "den": 63,
+        "rate": 0.9523809523809523
+      },
+      "uncertain": 1,
+      "selector_coverage": {
+        "num": 24,
+        "den": 40
+      },
+      "good_available_but_not_chosen": [
+        "d01_1",
+        "d04_1",
+        "d05_1",
+        "d06_1",
+        "d11_2",
+        "d12_2",
+        "d16_1",
+        "d19_1",
+        "d19_2"
+      ],
+      "k_distribution": {
+        "0": 36,
+        "1": 4,
+        "3": 19,
+        "2": 1
+      },
+      "absent_with_exemplars": {
+        "queries": 0,
+        "exemplars": 0,
+        "den": 20
+      }
+    },
+    "P_gate": {
+      "exemplars_present": 63,
+      "label_counts": {
+        "single_target": 60,
+        "wrong_class": 3
+      },
+      "strict_quality": {
+        "num": 60,
+        "den": 63,
+        "rate": 0.9523809523809523
+      },
+      "uncertain": 0,
+      "selector_coverage": {
+        "num": 24,
+        "den": 40
+      },
+      "good_available_but_not_chosen": [
+        "d01_1",
+        "d04_1",
+        "d05_1",
+        "d06_1",
+        "d11_2",
+        "d12_2",
+        "d16_1",
+        "d19_1",
+        "d19_2"
+      ],
+      "k_distribution": {
+        "0": 36,
+        "1": 4,
+        "3": 19,
+        "2": 1
+      },
+      "absent_with_exemplars": {
+        "queries": 0,
+        "exemplars": 0,
+        "den": 20
+      }
+    }
+  },
+  "agreement": {
+    "n": 40,
+    "observed_agreement": 0.95,
+    "kappa": 0.8611111111111109
+  },
+  "exploratory_P_minus_B0_abs_error": {
+    "all_single_target": {
+      "n": 28,
+      "mean": 2.642857142857143
+    },
+    "has_non_single": {
+      "n": 9,
+      "mean": 7.111111111111111
+    }
+  },
+  "note": "Dev, thăm dò. Nhãn người chỉ để đánh giá, không đưa vào bộ chọn.",
+  "inputs_sha256": {
+    "labels": "1c832b7e46639fa7a209f6420c9faae1848e289aa5586ededc472d73671d43b8",
+    "blind_key": "61fb59a90f31975c7fc2d86c3ea46fa92aecd117095733b51ee57301881d9881",
+    "candidates": "c958870e0739d9e47458dacba361827f6556d688fcd104e0c0fb33dae85b917b"
+  },
+  "tool_sha256": "01b1fcf9c4291893a5b084865562ee684cc89f919a8a8e62d0eb5ae0762f7d99"
+}
