@@ -1,6 +1,6 @@
 # CS331 — Zero-shot counting: CountGD++ và lỗi đếm nhầm loại (X/Y)
 
-**Nhóm:** Trí, Triệu · **Repo:** github.com/minhtridaoo/zero-shot-counting · **Hạn báo cáo:** 02/12/2026
+**Nhóm:** Trí, Triệu · **Repo:** github.com/minhtridaoo/zero-shot-counting · **Hạn báo cáo:** ĐÃ BÁO CÁO XONG ( CÒN REPORT CHƯA NỘP: DEADLINE 10.1.2026
 **Trạng thái và việc tiếp theo:** đọc [BAT_DAU_SESSION_MOI.md](BAT_DAU_SESSION_MOI.md) trước tiên.
 
 **Bài toán:** cùng một ảnh có hai loại X và Y. Hỏi X thì phải đếm X; đổi sang Y thì phải đếm Y, không đếm lại vật của X. Hỏi loại không có trong ảnh thì phải trả 0.
